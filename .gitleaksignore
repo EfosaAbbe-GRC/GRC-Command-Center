@@ -1,0 +1,39 @@
+# gitleaks ignore list for .github/workflows/security.yml: one fingerprint per line
+# (commit:path:rule:line). Every entry is a finding in git history from before the 2026-10-25
+# rotation, registered with owner, reason and expiry in docs/security/accepted-findings.md;
+# tests/test_accepted_findings.py fails on an unregistered or expired entry.
+# Fingerprints, not gitleaks' JSON baseline: that format needs the commit author's email to match.
+
+43cefc97448049b4a33065d7def2a179bbb39c80:backend/tests/test_security_config.py:assigned-password:50
+74b1f18bd976746481b56a37fb2c21140b080b4d:backend/tests/smoke_test.py:assigned-password:194
+74b1f18bd976746481b56a37fb2c21140b080b4d:backend/tests/smoke_test.py:assigned-password:24
+7b87616816b4612fe2f46f453337453d560a7529:backend/pytest_output.txt:assigned-password:29
+7b87616816b4612fe2f46f453337453d560a7529:backend/pytest_output.txt:assigned-password:60
+7b87616816b4612fe2f46f453337453d560a7529:backend/pytest_output.txt:jwt:77
+7b87616816b4612fe2f46f453337453d560a7529:pytest_results.txt:assigned-password:39
+7b87616816b4612fe2f46f453337453d560a7529:pytest_results.txt:assigned-password:56
+7b87616816b4612fe2f46f453337453d560a7529:pytest_results.txt:assigned-password:72
+83ce300cb0d0a2dd398e63ba98915471b9dde390:HANDOFF.md:assigned-password:98
+8758286c2f777db84623606977698b8a79e339c9:backend/tests/smoke_test.py:assigned-password:398
+ae37fc7d5773ddfb322eff05eca79d35b88bc415:backend/tests/test_iam_05.py:assigned-password:68
+ae37fc7d5773ddfb322eff05eca79d35b88bc415:backend/tests/test_iam_05.py:assigned-password:69
+ae37fc7d5773ddfb322eff05eca79d35b88bc415:backend/tests/test_iam_07.py:assigned-password:17
+ae37fc7d5773ddfb322eff05eca79d35b88bc415:backend/tests/test_iam_08.py:assigned-password:13
+ae37fc7d5773ddfb322eff05eca79d35b88bc415:backend/tests/test_iam_08.py:assigned-password:40
+b252ee45ef4aa1dfd2ceefbda637faaf02b61e44:.env.example:assigned-password:16
+b252ee45ef4aa1dfd2ceefbda637faaf02b61e44:.env.example:assigned-password:25
+b252ee45ef4aa1dfd2ceefbda637faaf02b61e44:.env.example:assigned-password:28
+b252ee45ef4aa1dfd2ceefbda637faaf02b61e44:.env.example:assigned-password:31
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/smoke_test.py:assigned-password:203
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_05.py:assigned-password:12
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_05.py:assigned-password:52
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_05.py:assigned-password:53
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_05.py:assigned-password:60
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_07.py:assigned-password:17
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_07.py:assigned-password:38
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_08.py:assigned-password:13
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_08.py:assigned-password:39
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_09.py:assigned-password:11
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_09.py:assigned-password:37
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_10.py:assigned-password:11
+f3db1cac38a3e9d7a67d89fdeac56bcfa9c51816:backend/tests/test_iam_10.py:assigned-password:17
