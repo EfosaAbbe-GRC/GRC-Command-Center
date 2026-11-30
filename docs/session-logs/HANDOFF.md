@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-11-22 (v13.1 EXECUTED: risk-tiers card fix in PR #11 with v13's results; the Groq run waits for the owner's merge). 2026-11-21 (v13 run done: golden-text fix confirmed, checklist outcome A; D5 decided (a)). 2026-11-15 (v12 after samples done: outcome C final; v13 golden-text fix executed). 2026-11-08 (v12 full run done, provisional; after samples Sat 11-14; golden-text errors found; risk register Phase 1 executed). 2026-11-01 (PR #2 merged; owner's credential clean-up done: bot token regenerated, Groq key reissued, old `.env` purged from OneDrive's recycle bin, owner `gh` login removed). 2026-10-31: secrets out of OneDrive, least-privilege DB roles, hash-chained audit tables; §0's Groq checks green. 2026-10-28: D1a done: the AI now works as the bot account `Grcbot2026`. 2026-10-27: DevSecOps Phase 0 executed; PII outage found and fixed; reviewed and re-verified the same morning. Last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-11-30 (pipeline **Phase 1 EXECUTED**: PR #12 all 10 checks green, awaits the owner's merge; v13.1 run **moved to Sat 2026-12-05**, owner unwell the weekend of 11-28). 2026-11-23 (PR #11 merged). 2026-11-22 (v13.1 EXECUTED: risk-tiers card fix in PR #11 with v13's results; the Groq run waits for the owner's merge). 2026-11-21 (v13 run done: golden-text fix confirmed, checklist outcome A; D5 decided (a)). 2026-11-15 (v12 after samples done: outcome C final; v13 golden-text fix executed). 2026-11-08 (v12 full run done, provisional; after samples Sat 11-14; golden-text errors found; risk register Phase 1 executed). 2026-11-01 (PR #2 merged; owner's credential clean-up done: bot token regenerated, Groq key reissued, old `.env` purged from OneDrive's recycle bin, owner `gh` login removed). 2026-10-31: secrets out of OneDrive, least-privilege DB roles, hash-chained audit tables; §0's Groq checks green. 2026-10-28: D1a done: the AI now works as the bot account `Grcbot2026`. 2026-10-27: DevSecOps Phase 0 executed; PII outage found and fixed; reviewed and re-verified the same morning. Last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -26,7 +26,8 @@ reports `pii_redaction`.
 | `smoke_test.py` (dev, `:8001`) | **47/47** (3 read-only risk-register checks added) | 2026-11-08 |
 | `test_pii.py` (in the container) | **23/23** on dev | 2026-10-31 |
 | `pytest` (from `backend/`) | **307 passed, 6 skipped** with `--ignore=tests/test_interview_sim.py` (its 12 Groq tests left out; v13.1's 2 new tests in). Last full run incl. Groq: 305/6 on 11-15 | 2026-11-22 |
-| `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** on the Phase 0 image | 2026-10-27 |
+| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **216 passed, 1 skipped** (PII, run in the image job), 5 deselected | 2026-11-30 (PR #12) |
+| `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** in CI on a fresh build; `test_pii.py` inside that image **23/23**, no network | 2026-11-30 (PR #12) |
 | RAG, citable | **42% → 92%** (v8, 46/50) | 2026-09-27 |
 | RAG, latest full run | v12: legacy 96% (48/50), graded 96% (48/50), identical to v11 — **not citable as accuracy**; 3-v-3 verdict final 11-15 | 2026-11-08 / 11-15 |
 | RAG, latest subset | v13 (golden-text fix): 15/15, every card error gone 3/3, #16 COMPLETE 3/3; no score | 2026-11-21 |
@@ -49,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v13.1 executed 2026-11-22; owner merges PR #11, then the v13.1 run (weekend)
+## ▶ Benchmark: v13.1 run Sat 2026-12-05 (PR #11 merged 2026-11-23)
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -69,12 +70,13 @@ weekdays. Weekdays are for drafting.
   tests) 307 passed / 6 skipped; **both backends rebuilt, mapping hash `a45ad960…`**, readiness 6/6
   (test stack was stopped since 11-15, now back up). Committed to **PR #11's branch** (one merge
   for v13 results + D5 + v13.1). No Groq used on 11-22.
-- **▶ 1. Owner: merge PR #11** in the browser. **▶ 2. Then, on a weekend day:** pre-flight
+- ~~**▶ 1. Owner: merge PR #11** in the browser.~~ **Merged 2026-11-23** (`598f8b8`); `main`, dev and test all hash `a45ad960…`. **▶ Sat 2026-12-05** (moved from 11-28): pre-flight
   (checkout = `origin/main`, repo and container hash `a45ad960…`, readiness, Groq probe), run
   `GRC_BENCH_ONLY=16,17 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v13_1_after` (10 calls, ≈ 35k tokens),
   read against draft §5 (error pooled over 10 must be 0) → `RAG_Benchmark_Report_v13.1.md`.
-  Sequential: 2 needs 1. Until the merge, the running containers serve a card that isn't on `main`
-  yet (they were built from the PR branch).
+  ~~Sequential: 2 needs 1. Until the merge, the running containers serve a card that isn't on `main`
+  yet (they were built from the PR branch).~~ **No image or runtime change before this run** (the
+  post-Saturday queue in the pipeline section below waits for it).
 - **Found, pre-existing:** #21 lists Art. 100's EDPS fines on Union institutions (€1.5M / €750k)
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
@@ -95,7 +97,7 @@ there were **fixed the same night** (`Client_Export_Hardening_refactor.md`): exp
 every CSV (TPRM export touched, export function only), viewer lands on the Risk Register, safe
 retries (writes never resent), readable errors, and uploads/exports now survive a 15-minute idle.
 
-## ▶ DevSecOps pipeline: Phase 0 DONE 2026-10-27; Phases 1–2 next (weekday work, no Groq)
+## ▶ DevSecOps pipeline: Phase 0 DONE 2026-10-27; Phase 1 EXECUTED 2026-11-30 (PR #12); Phase 2 next
 
 `docs/refactors/DevSecOps_Pipeline_refactor.md`. Phase 0 (owner's go, 2026-10-26): hash-locked
 Python deps (`requirements.in` → `requirements.txt`, compiled with `uv` inside python:3.11-slim;
@@ -107,19 +109,37 @@ markers, and 17 new policy/hygiene tests (red-verified). The same-day review add
 just the start-up probe (§11 rows 25–28). Both stacks redeployed on it. Findings
 during execution, including the PII outage: §11 rows 15–24.
 
-**Next, in order (sequential):**
+**Next:** 1 and 2 are done/awaiting merge. **3 and 4 are independent of each other; both start
+after PR #12 is merged, and 3's items wait for Saturday's run** (no runtime change before it).
 1. ~~D1a~~ **DONE 2026-10-28.** The AI now acts on GitHub as **`Grcbot2026`** (write, not admin;
    classic token, regenerated 2026-11-01, **expires 2027-01-31**). The owner's admin login is gone from this machine (**logged out 2026-11-01**), so
    the owner approves, merges and changes settings **in the browser**. Commits from this clone
    carry the bot's identity. **Until Phase 2's branch protection is on, nothing enforces "no
    direct pushes to `main`" yet: the AI pushes branches and opens PRs only.** Why classic, not
    fine-grained: pipeline draft §11 rows 29–31.
-2. **EXECUTE Phase 1** (`.github/workflows/security.yml`) — needs the owner's go.
-3. **EXECUTE Phase 2** (Dependabot, branch protection, CODEOWNERS, SECURITY.md, private
+2. ~~**EXECUTE Phase 1**~~ **EXECUTED 2026-11-30** (owner's go; D6a, D7a): **PR #12**, all 10 checks
+   green on GitHub (image job 11m39s). Draft §12 rows 32–50: gitleaks + custom password rule
+   (defaults caught 1 of 4), 33 history findings ignored by fingerprint (`.gitleaksignore`; the JSON
+   baseline would have needed the owner's email), every CRITICAL blocks unless accepted with an
+   expiry (`docs/security/accepted-findings.md`). E3: 13 bad changes red for the right reason
+   locally; on GitHub, throwaway PR #13 went red on `secrets` and `unit`, closed unmerged.
+   E4: Trivy 0.76.2's Sigstore signature verified. **▶ Owner: review and merge PR #12.**
+   **After the merge:** the first `main` run is the first to create attestations (E5: record what
+   their subject names; images aren't pushed).
+3. **Dated by the register (each expiry turns CI red if missed), all after Saturday's run:**
+   - **by 2026-12-15:** bump the `nginx:alpine` digest (frontend CRITICAL `brotli-libs`, row 47);
+   - **by 2026-12-31:** add the two public historical passwords to the startup deny-list, failing
+     test first (row 41; one was the April admin password);
+   - **by 2027-01-15:** PyJWT replaces `python-jose` (CRITICAL, no fix; row 36);
+   - dependency-remediation draft: 32 HIGH-with-fix Python + 8 npm (`python-multipart` path
+     traversal first), Node 20 EOL (rows 35, 44); then HIGH-with-fix becomes blocking (D6a).
+4. **EXECUTE Phase 2** (Dependabot, branch protection, CODEOWNERS, SECURITY.md, private
    vulnerability reporting, non-provider secret patterns) — owner approves each setting.
    **Proof it's needed (2026-11-01):** PR #2 was merged from a browser still signed in as the bot,
    and GitHub allowed it. Branch protection must require the owner's approval before a merge.
-4. ~~Saturday's security change then goes through the pipeline as its first gated PR.~~ Phases 1–2
+   Also (§12): make the PR #12 checks required, the code-scanning merge rule for CodeQL, and the
+   owner checks in the browser whether Dependabot alerts are on (the bot can't see it).
+5. ~~Saturday's security change then goes through the pipeline as its first gated PR.~~ Phases 1–2
    weren't done midweek, so it went in as an ordinary bot PR on 2026-10-31 (its tests run locally).
 
 **Rebuild note:** a cold backend build now takes ~10 min on this connection (pip downloads ~3 GB
