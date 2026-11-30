@@ -98,7 +98,7 @@ services:
       db-migrate:
         condition: service_completed_successfully
     ports:
-      - "127.0.0.1:8001:8001"
+      - "8001:8001"
     environment:
       # grc_app: can add and read evidence, never alter or un-protect it (startup checks this).
       - DATABASE_URL=postgresql+asyncpg://grc_app:${GRC_APP_DB_PASSWORD:?set GRC_APP_DB_PASSWORD in the secrets file (COMPOSE_ENV_FILES)}@db:5432/grc_audit
