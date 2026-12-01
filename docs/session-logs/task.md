@@ -4,14 +4,15 @@
 
 ---
 
-## ✅ 2026-11-30 — DevSecOps pipeline Phase 1 EXECUTED (PR #12, awaiting merge)
+## ✅ 2026-11-30 — DevSecOps pipeline Phase 1 EXECUTED (PR #12, merged 2026-11-30)
 
 - [x] Draft re-verified against the repo (§12 rows 32–40), same-day QA pass (rows 41–47, six claims corrected in place), executed (rows 48–50). Owner's go: D6a (two acceptances), D7a.
 - [x] Red first: 2 new test files (26 tests) red on 6/6 real-file checks, then 26/26; CI unit command 216 passed / 1 skipped / 5 deselected.
 - [x] PR #12: all 10 checks green (secrets, unit, sast ×2, deps, frontend, image incl. hygiene 5/5 + PII 23/23 in the image).
 - [x] E3: 13 bad changes red for the right reason locally (controls green); throwaway PR #13 red on `secrets` + `unit` on GitHub, closed unmerged, branch deleted.
 - [x] E4: Trivy 0.76.2 Sigstore signature verified (negative control rejected).
-- [ ] **Owner: merge PR #12.** Then E5: first `main` run creates attestations; record their subject.
+- [x] Owner merged PR #12 (`cf980bb`); first `main` run 7/7 green. E5: attestations name `grc-backend` at the CI-built image ID `sha256:9980f2f7…` (draft §12 row 54); laptop image ID differs, as expected.
+- [ ] Phase 2 question: attest the frontend image too (scanned, not attested today).
 - [ ] By 2026-12-15: nginx digest bump (frontend CRITICAL `brotli-libs`). After Sat 12-05's run.
 - [ ] By 2026-12-31: two public historical passwords onto the startup deny-list, failing test first (row 41).
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).

@@ -1,6 +1,6 @@
 # Security gates: secrets, unit + policy tests, SAST, dependencies, frontend lint, images, SBOM.
 # Design, findings and decisions: docs/refactors/DevSecOps_Pipeline_refactor.md (Phase 1, §4, §12).
-# Exceptions live in .gitleaks-baseline.json / .trivyignore.yaml, each registered with an owner,
+# Exceptions live in .gitleaksignore / .trivyignore.yaml, each registered with an owner,
 # reason and expiry in docs/security/accepted-findings.md (enforced by tests/test_accepted_findings.py).
 
 name: security

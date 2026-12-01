@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-11-30 (pipeline **Phase 1 EXECUTED**: PR #12 all 10 checks green, awaits the owner's merge; v13.1 run **moved to Sat 2026-12-05**, owner unwell the weekend of 11-28). 2026-11-23 (PR #11 merged). 2026-11-22 (v13.1 EXECUTED: risk-tiers card fix in PR #11 with v13's results; the Groq run waits for the owner's merge). 2026-11-21 (v13 run done: golden-text fix confirmed, checklist outcome A; D5 decided (a)). 2026-11-15 (v12 after samples done: outcome C final; v13 golden-text fix executed). 2026-11-08 (v12 full run done, provisional; after samples Sat 11-14; golden-text errors found; risk register Phase 1 executed). 2026-11-01 (PR #2 merged; owner's credential clean-up done: bot token regenerated, Groq key reissued, old `.env` purged from OneDrive's recycle bin, owner `gh` login removed). 2026-10-31: secrets out of OneDrive, least-privilege DB roles, hash-chained audit tables; §0's Groq checks green. 2026-10-28: D1a done: the AI now works as the bot account `Grcbot2026`. 2026-10-27: DevSecOps Phase 0 executed; PII outage found and fixed; reviewed and re-verified the same morning. Last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-11-30 evening (**PR #12 merged** by the owner, `cf980bb`; first `main` run green, E5 recorded: attestations name the CI-built backend image ID, draft §12 row 54). 2026-11-30 (pipeline **Phase 1 EXECUTED**: PR #12 all 10 checks green; v13.1 run **moved to Sat 2026-12-05**, owner unwell the weekend of 11-28). 2026-11-23 (PR #11 merged). 2026-11-22 (v13.1 EXECUTED: risk-tiers card fix in PR #11 with v13's results; the Groq run waits for the owner's merge). 2026-11-21 (v13 run done: golden-text fix confirmed, checklist outcome A; D5 decided (a)). 2026-11-15 (v12 after samples done: outcome C final; v13 golden-text fix executed). 2026-11-08 (v12 full run done, provisional; after samples Sat 11-14; golden-text errors found; risk register Phase 1 executed). 2026-11-01 (PR #2 merged; owner's credential clean-up done: bot token regenerated, Groq key reissued, old `.env` purged from OneDrive's recycle bin, owner `gh` login removed). 2026-10-31: secrets out of OneDrive, least-privilege DB roles, hash-chained audit tables; §0's Groq checks green. 2026-10-28: D1a done: the AI now works as the bot account `Grcbot2026`. 2026-10-27: DevSecOps Phase 0 executed; PII outage found and fixed; reviewed and re-verified the same morning. Last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -109,8 +109,8 @@ markers, and 17 new policy/hygiene tests (red-verified). The same-day review add
 just the start-up probe (§11 rows 25–28). Both stacks redeployed on it. Findings
 during execution, including the PII outage: §11 rows 15–24.
 
-**Next:** 1 and 2 are done/awaiting merge. **3 and 4 are independent of each other; both start
-after PR #12 is merged, and 3's items wait for Saturday's run** (no runtime change before it).
+**Next:** 1 and 2 are done (PR #12 merged 2026-11-30). **3 and 4 are independent of each other;
+3's items wait for Saturday's run** (no runtime change before it); 4 can start any weekday.
 1. ~~D1a~~ **DONE 2026-10-28.** The AI now acts on GitHub as **`Grcbot2026`** (write, not admin;
    classic token, regenerated 2026-11-01, **expires 2027-01-31**). The owner's admin login is gone from this machine (**logged out 2026-11-01**), so
    the owner approves, merges and changes settings **in the browser**. Commits from this clone
@@ -123,9 +123,11 @@ after PR #12 is merged, and 3's items wait for Saturday's run** (no runtime chan
    baseline would have needed the owner's email), every CRITICAL blocks unless accepted with an
    expiry (`docs/security/accepted-findings.md`). E3: 13 bad changes red for the right reason
    locally; on GitHub, throwaway PR #13 went red on `secrets` and `unit`, closed unmerged.
-   E4: Trivy 0.76.2's Sigstore signature verified. **▶ Owner: review and merge PR #12.**
-   **After the merge:** the first `main` run is the first to create attestations (E5: record what
-   their subject names; images aren't pushed).
+   E4: Trivy 0.76.2's Sigstore signature verified. ~~Owner: merge PR #12~~ **merged 2026-11-30
+   (`cf980bb`)**; first `main` run 7/7 green. **E5 (row 54):** both attestations name `grc-backend`
+   at the Docker image ID CI built (`sha256:9980f2f7…`), logged in Sigstore; the laptop's image ID
+   differs, as expected (they prove what CI built, not what runs locally). Open for Phase 2: the
+   frontend image is scanned but not attested.
 3. **Dated by the register (each expiry turns CI red if missed), all after Saturday's run:**
    - **by 2026-12-15:** bump the `nginx:alpine` digest (frontend CRITICAL `brotli-libs`, row 47);
    - **by 2026-12-31:** add the two public historical passwords to the startup deny-list, failing

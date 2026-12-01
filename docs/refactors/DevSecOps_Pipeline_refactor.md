@@ -3,7 +3,7 @@
 **Status:** DRAFT 2026-10-26, **revised the same day after a gap re-assessment (§11)**. **Phase 0
 EXECUTED 2026-10-27** (owner's go; findings in §11). **D1 = (a), bot account set up
 2026-10-28** (§5 item 5). **Phase 1 re-verified and revised 2026-11-30 (§12; workflow in
-Appendix A); EXECUTED 2026-11-30 (owner's go; D6a, D7a; rows 48–50).** Phase 2 awaits EXECUTE after it (GOVERNANCE.md §A). Needs **no Groq**, so it can run on a weekday. **Principle: shift left,
+Appendix A); EXECUTED 2026-11-30 (owner's go; D6a, D7a; rows 48–50); PR #12 merged by the owner 2026-11-30 (`cf980bb`); E5 done (row 54).** Phase 2 awaits EXECUTE after it (GOVERNANCE.md §A). Needs **no Groq**, so it can run on a weekday. **Principle: shift left,
 security first** (owner's standing rule): every gate is a test that fails before the fix, and
 blocks merges after it.
 
@@ -142,7 +142,7 @@ account.)*
 
 | Job | Tool | Blocks the merge when | Evidence produced |
 | --- | --- | --- | --- |
-| `secrets` | **gitleaks 8.30.1** CLI, full history, default rules **plus one custom rule** (`assigned-password`, §12 row 33) | any finding not in the reviewed **baseline** (`.gitleaks-baseline.json`, 34 historical entries, all from before the 2026-10-25 rotation, reasons in `docs/security/accepted-findings.md`) | SARIF in the Security tab |
+| `secrets` | **gitleaks 8.30.1** CLI, full history, default rules **plus one custom rule** (`assigned-password`, §12 row 33) | any finding not in the reviewed **ignore list** (~~`.gitleaks-baseline.json`, 34 historical entries~~ `.gitleaksignore`, 33 fingerprints for 34 findings, row 48; all from before the 2026-10-25 rotation, reasons in `docs/security/accepted-findings.md`) | SARIF in the Security tab |
 | `unit` | pytest `-m "not integration and not image"`, Python 3.11, installing only a small hashed set (`backend/requirements-ci.txt`, D7) | any failure | JUnit report |
 | `sast` | **CodeQL** (python, javascript-typescript), `security-extended` | reports from day one; *blocking* on new high alerts needs Phase 2's code-scanning merge rule (a job can't block on its own alerts) | Security tab alerts |
 | `deps` | **Trivy 0.76.2** `fs` on `backend/requirements.txt` and `package-lock.json` (one tool with severities; replaces pip-audit and npm audit, §12 row 35) | **any CRITICAL**, fixed or not, unless accepted in `.trivyignore.yaml` with owner, reason and expiry (D6). HIGH and below: reported | SARIF + JSON |
@@ -412,6 +412,7 @@ reason next to them. New findings:
 | 51 | **E2, PR #12 on GitHub: 10 of 10 checks green.** Logs read, not just ticks: `unit` 216 passed / 1 skipped / 5 deselected (same as local); `secrets` 149 commits, no leaks, checksum OK; `image` hygiene **5 passed (none skipped)** and **PII 23/23 inside the fresh image, no network**, Trivy gate passed with the two acceptances, attestation steps **skipped on the PR as designed**; CodeQL extracted the source and reported 0 alerts for both languages (0 alerts isn't proof of no flaws). Image job 11m39s. The runner had **102 GB free** before the "free disk" step, so G13's disk worry doesn't apply to this runner; the step stays, as it's cheap insurance | — |
 | 52 | **E3.** Locally, on throwaway copies of the branch: **13 bad changes, each red for the right reason** (the script checks the failure text, not just the exit code), with the unchanged branch green as a control. *The first attempt was invalid:* the script deleted the folder it was standing in, so every "red" came from broken setup; the control (which should have been green) exposed it, and it was discarded, not counted. On GitHub: throwaway PR #13 (fake password + open port) went red on `secrets` (1 leak, `assigned-password`) and `unit` (`test_published_ports_are_loopback`); closed unmerged, branch deleted. Not yet testable: `CODEOWNERS` and the bot approving its own PR (Phase 2) | — |
 | 53 | **E4:** Trivy 0.76.2's tarball verified with cosign v3.1.4 against its Sigstore bundle: signed by `aquasecurity/trivy`'s GitHub Actions release workflow at tag `v0.76.2`. Negative control: a different file against the same bundle is rejected. gitleaks 8.30.1 publishes no signature, so its pin rests on the checksum alone | — |
+| 54 | **E5, first `main` run** (run 46568695965 on merge `cf980bb`; all 7 jobs green). Two attestations created, each signed and entered in the public Sigstore log (Rekor index 4194551470 provenance, 4194551594 SBOM; GitHub attestation IDs 74421082, 74421093). **Both name `grc-backend` at `sha256:9980f2f731a7…07e11f6`: the Docker image ID of the image CI built in that run**, not a registry digest (nothing is pushed). Decoded: provenance is SLSA v1 and records `.github/workflows/security.yml` on `refs/heads/main`; the SBOM is CycloneDX. The laptop's `grc_command_center-backend:latest` has a different ID (`191ec8ff41e2`), as §4's honest limit predicts: the attestation proves what CI built and scanned, not what runs locally. **Open:** the frontend image is built and scanned but not attested (Appendix A attests only the backend); decide in Phase 2. Also found: two `.gitleaks-baseline.json` mentions (workflow header comment, §4 table) outlived row 48's switch; corrected | `security.yml` line 3, §4 |
 
 ### What changed from the original §4
 
@@ -454,7 +455,7 @@ file, no image rebuild.**
   merges and that job isn't made "required" in Phase 2 until it's green on three runs in a row.
 - **E3:** §9's bad PRs on throwaway branches; each must go red on its named gate, then be closed.
 - **E4:** verify Trivy 0.76.2's Sigstore signature once (cosign in a throwaway container).
-- **E5:** record what the attestations actually name as their subject (the images aren't pushed).
+- **E5:** record what the attestations actually name as their subject (the images aren't pushed). **Done 2026-11-30, row 54.**
 - **E6:** HANDOFF, task, SESSION; the owner merges in the browser.
 
 ## Rollback

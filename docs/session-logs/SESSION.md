@@ -1,3 +1,17 @@
+# Session Log — 2026-11-30 (evening; no Groq used): PR #12 merged, E5 recorded
+
+The owner merged PR #12 in the browser (`cf980bb`). The first `main` run went 7/7 green and was the
+first to create attestations. **E5 (draft §12 row 54):** both the provenance (SLSA v1, records
+`security.yml` on `refs/heads/main`) and the SBOM (CycloneDX) attestation name `grc-backend` at
+`sha256:9980f2f7…`, the Docker image ID of the image CI built in that run, and both are in the
+public Sigstore log. The laptop's backend image has a different ID, as §4's honest limit predicted:
+the evidence covers what CI built and scanned, not what runs locally. Open for Phase 2: the
+frontend image is scanned but not attested. The QA re-read also found two `.gitleaks-baseline.json`
+mentions (workflow header comment, §4 table) that outlived the switch to `.gitleaksignore`; fixed
+in the same small docs PR. Nothing runtime changed; Saturday's run is unaffected.
+
+---
+
 # Session Log — 2026-11-30 (Monday; no Groq used): pipeline Phase 1 executed
 
 The owner was unwell the weekend of 11-28, so the v13.1 run moves to **Sat 2026-12-05** (weekend-only
