@@ -1,0 +1,218 @@
+# Security gates: secrets, unit + policy tests, SAST, dependencies, frontend lint, images, SBOM.
+# Design, findings and decisions: docs/refactors/DevSecOps_Pipeline_refactor.md (Phase 1, §4, §12).
+# Exceptions live in .gitleaks-baseline.json / .trivyignore.yaml, each registered with an owner,
+# reason and expiry in docs/security/accepted-findings.md (enforced by tests/test_accepted_findings.py).
+
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read            # every job starts read-only; jobs below elevate only what they need
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # never cancel a main run: its record is the evidence
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  TRIVY_VERSION: "0.76.2"
+  TRIVY_SHA256: "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write          # SARIF upload only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0                # full history, every run
+          persist-credentials: false
+      - name: Install gitleaks (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gl.tgz" | sha256sum -c -
+          tar xzf gl.tgz gitleaks && sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+      - name: Scan full history; fail on anything not in the reviewed ignore list
+        run: >
+          gitleaks git . --config .gitleaks.toml
+          --gitleaks-ignore-path .gitleaksignore
+          --redact --no-banner
+          --report-format sarif --report-path gitleaks.sarif
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install the hashed CI subset (D7)
+        run: pip install --require-hashes --no-deps -r backend/requirements-ci.txt && pip check
+      - name: Unit + policy tests (no stack, no secrets)
+        working-directory: backend
+        run: python -m pytest -m "not integration and not image" -rs --junitxml=junit-unit.xml
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: junit-unit
+          path: backend/junit-unit.xml
+
+  sast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          category: codeql-${{ matrix.language }}
+
+  deps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Trivy (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy && sudo install -m 0755 trivy /usr/local/bin/trivy
+      - name: Full report (all severities, never fails)
+        run: trivy fs --scanners vuln --format sarif -o deps.sarif --exit-code 0 .
+      - name: Gate - any CRITICAL not accepted in .trivyignore.yaml (D6)
+        run: >
+          trivy fs --scanners vuln --severity CRITICAL
+          --ignorefile .trivyignore.yaml --exit-code 1 .
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: deps.sarif
+          category: trivy-deps
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "20"
+      - run: npm ci --ignore-scripts      # no install scripts from the dependency tree
+      - run: npx eslint .
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write                 # attestations only
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free runner disk (backend image is ~7.3 GB)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+      - name: Build both images
+        run: |
+          docker build -f Dockerfile.backend  -t grc-backend:ci .
+          docker build -f Dockerfile.frontend -t grc-frontend:ci .
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install --require-hashes --no-deps -r backend/requirements-ci.txt
+      - name: Image hygiene (no .env/db/tests, non-root, models offline, PII probe)
+        working-directory: backend
+        env:
+          GRC_IMAGE: grc-backend:ci
+        run: python -m pytest -m image tests/test_image_hygiene.py -rs
+      - name: PII tests inside the built image, no network (row 34)
+        run: >
+          docker run --rm --network none
+          -v "$PWD/backend/tests:/app/tests:ro"
+          grc-backend:ci python -m pytest -q -p no:cacheprovider tests/test_pii.py
+      - name: Install Trivy (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy && sudo install -m 0755 trivy /usr/local/bin/trivy
+      - name: Image and config scan reports (never fail)
+        run: |
+          trivy image --scanners vuln,secret --format sarif -o image-backend.sarif --exit-code 0 grc-backend:ci
+          trivy config --format sarif -o config.sarif --exit-code 0 .
+      - name: Gate - secrets in images, or a CRITICAL not accepted
+        run: |
+          for img in grc-backend:ci grc-frontend:ci; do
+            trivy image --scanners secret --exit-code 1 "$img"
+            trivy image --scanners vuln --severity CRITICAL --ignorefile .trivyignore.yaml --exit-code 1 "$img"
+          done
+      - name: CycloneDX SBOM per image
+        run: |
+          trivy image --format cyclonedx -o sbom-backend.cdx.json  grc-backend:ci
+          trivy image --format cyclonedx -o sbom-frontend.cdx.json grc-frontend:ci
+          echo "BACKEND_ID=$(docker image inspect grc-backend:ci --format '{{.Id}}')" >> "$GITHUB_ENV"
+      # Attestations only for what reaches main (a PR run would publish one per push to the public log)
+      - name: Build provenance attestation
+        if: github.event_name == 'push'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: grc-backend          # E5: images aren't pushed; record what this names
+          subject-digest: ${{ env.BACKEND_ID }}
+      - name: SBOM attestation
+        if: github.event_name == 'push'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: grc-backend
+          subject-digest: ${{ env.BACKEND_ID }}
+          sbom-path: sbom-backend.cdx.json
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: image-backend.sarif
+          category: trivy-image
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sbom-and-scans
+          path: |
+            sbom-*.cdx.json
+            *.sarif
+          retention-days: 90

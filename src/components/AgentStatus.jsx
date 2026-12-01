@@ -17,7 +17,7 @@ export default function AgentStatus() {
                 status: data.result?.status === 'success' ? 'PASSED' : 'FAILED',
                 lastRun: new Date().toLocaleTimeString('en-US', { hour12: false })
             } : a));
-        } catch (err) {
+        } catch {
             setAgents(prev => prev.map(a => a.id === agentId ? { ...a, status: 'ERROR' } : a));
         }
     };

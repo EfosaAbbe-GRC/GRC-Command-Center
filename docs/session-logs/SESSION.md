@@ -1,3 +1,22 @@
+# Session Log — 2026-11-30 (Monday; no Groq used): pipeline Phase 1 executed
+
+The owner was unwell the weekend of 11-28, so the v13.1 run moves to **Sat 2026-12-05** (weekend-only
+Groq; PR #11 had merged 11-23). Then: "start the pipeline draft". The five-week-old Phase 1 draft
+was re-verified in throwaway containers on a fresh clone (§12 rows 32–40): gitleaks' defaults caught
+1 of 4 plain-text passwords (so §9's own first bad PR would have passed), `test_pii.py` silently
+skips outside the image, `python-jose` has a CRITICAL with no fix (the original "CRITICAL with a
+fix" rule would have let it through), 32 HIGH-with-fix Python findings, 1 ESLint error. The owner
+asked for a QA pass: every claim re-checked (rows 41–47), six corrected in place with
+strikethrough; new: two public historical passwords not on the startup deny-list (one the April
+admin password), a CRITICAL in the frontend image, a deprecated attest action, two workflow
+mistakes (cancelling `main` runs; attesting every PR push), Node 20 EOL. **"Execute"** (taken as
+D6a, D7a): red first, then files; gitleaks' JSON baseline turned out to need the owner's email to
+match, so `.gitleaksignore` fingerprints instead (row 48). **PR #12: 10/10 checks green.** E3: 13
+bad changes red for the right reason locally (the first E3 attempt was invalid, a script that
+deleted its own working folder; the green control caught it, so it was discarded and re-run);
+throwaway PR #13 red on GitHub, closed. E4: Trivy's signature verified. No runtime code, image or
+container changed. Awaiting the owner's merge of PR #12.
+
 # Session Log — 2026-11-22 (Sunday; no Groq used): v13.1 executed
 
 The owner: "Execute". E1–E3 taken as recommended (text approved; 5 samples; name v13.1). Per draft

@@ -4,6 +4,20 @@
 
 ---
 
+## ✅ 2026-11-30 — DevSecOps pipeline Phase 1 EXECUTED (PR #12, awaiting merge)
+
+- [x] Draft re-verified against the repo (§12 rows 32–40), same-day QA pass (rows 41–47, six claims corrected in place), executed (rows 48–50). Owner's go: D6a (two acceptances), D7a.
+- [x] Red first: 2 new test files (26 tests) red on 6/6 real-file checks, then 26/26; CI unit command 216 passed / 1 skipped / 5 deselected.
+- [x] PR #12: all 10 checks green (secrets, unit, sast ×2, deps, frontend, image incl. hygiene 5/5 + PII 23/23 in the image).
+- [x] E3: 13 bad changes red for the right reason locally (controls green); throwaway PR #13 red on `secrets` + `unit` on GitHub, closed unmerged, branch deleted.
+- [x] E4: Trivy 0.76.2 Sigstore signature verified (negative control rejected).
+- [ ] **Owner: merge PR #12.** Then E5: first `main` run creates attestations; record their subject.
+- [ ] By 2026-12-15: nginx digest bump (frontend CRITICAL `brotli-libs`). After Sat 12-05's run.
+- [ ] By 2026-12-31: two public historical passwords onto the startup deny-list, failing test first (row 41).
+- [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
+- [ ] Dependency-remediation draft (32 HIGH-with-fix Python, 8 npm, Node 20 EOL); then HIGH-with-fix blocks.
+- [ ] Phase 2 (branch protection + required checks, code-scanning rule, CODEOWNERS, Dependabot, SECURITY.md).
+
 ## 2026-11-16 — Linked data model §2a: control assessment (planning only)
 
 - [x] §2a drafted: risk → control links with design/operating assessment, evidence required for "effective", `deficiency_type` on issues, reporting tier in Phase 4.
@@ -91,7 +105,7 @@ See the v13 items at the end of the v12 entry below (same draft).
   **Corrected 2026-10-31:** `gh auth status` still lists the owner's account (inactive; the bot is
   active). Owner: `gh auth logout -u <owner>` to finish D1a. **Done 2026-11-01:** only the bot remains.
 - [ ] Renew the bot token before **2027-01-31** (regenerated 2026-11-01; was 2027-01-26).
-- [ ] EXECUTE Phase 1 (CI workflow), then Phase 2 (repo guardrails).
+- [x] ~~EXECUTE Phase 1 (CI workflow)~~ done 2026-11-30 (PR #12; see top). - [ ] Phase 2 (repo guardrails).
 - [ ] Later: CPU-only `torch` (unblocked: the v12 verdict landed 11-15); pip 24.0 in the image.
 
 ## ✅ DONE 2026-10-25 — v11 benchmark: personal files removed (criterion not met, by design)
@@ -118,7 +132,7 @@ See the v13 items at the end of the v12 entry below (same draft).
   on disk after a rebuild, and the container reaches huggingface.co. Fix in
   `DevSecOps_Pipeline_refactor.md` Phase 0 (bake a pinned revision into the image, HF offline at
   runtime).
-- [ ] **DevSecOps pipeline drafted 2026-10-26**: Phase 0 done 2026-10-27 (above); Phases 1–2 await EXECUTE + D1.
+- [ ] **DevSecOps pipeline drafted 2026-10-26**: Phase 0 done 2026-10-27 (above); ~~Phases 1–2 await EXECUTE + D1.~~ Phase 1 executed 2026-11-30 (PR #12); Phase 2 next.
 - [ ] *(Original question, kept for history)* Where the embedding model `all-MiniLM-L6-v2` comes
   from at runtime. It's not in the image (`Dockerfile.backend` has no model step) and there's no HF
   cache readable by `grcuser`. A second process loading it inside the container hangs at about

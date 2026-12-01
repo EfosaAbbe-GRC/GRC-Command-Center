@@ -2,7 +2,8 @@
 
 **Status:** DRAFT 2026-10-26, **revised the same day after a gap re-assessment (§11)**. **Phase 0
 EXECUTED 2026-10-27** (owner's go; findings in §11). **D1 = (a), bot account set up
-2026-10-28** (§5 item 5). Phases 1–2 await EXECUTE (GOVERNANCE.md §A). Needs **no Groq**, so it can run on a weekday. **Principle: shift left,
+2026-10-28** (§5 item 5). **Phase 1 re-verified and revised 2026-11-30 (§12; workflow in
+Appendix A); EXECUTED 2026-11-30 (owner's go; D6a, D7a; rows 48–50).** Phase 2 awaits EXECUTE after it (GOVERNANCE.md §A). Needs **no Groq**, so it can run on a weekday. **Principle: shift left,
 security first** (owner's standing rule): every gate is a test that fails before the fix, and
 blocks merges after it.
 
@@ -118,19 +119,40 @@ Each step is verified to change **nothing** at runtime, so the benchmark series 
 
 ## 4. Phase 1: the CI workflow (`.github/workflows/security.yml`)
 
-Workflow default `permissions: contents: read` (the repo default is already read-only, verified).
-Each job elevates only what it needs. **Every third-party action is pinned to a full commit SHA**
-(a tag can be moved; an SHA can't). Also: `actions/checkout` with `persist-credentials: false`;
-no `pull_request_target` trigger; outside contributors' PRs need approval before workflows run.
+**Revised 2026-11-30 after a re-verification run against the real repo (§12).** The original
+table is kept in §12's "what changed" list. Full proposed workflow: **Appendix A**.
+
+Workflow default `permissions: contents: read`. Each job elevates only what it needs. **Every
+action is pinned to a full commit SHA** (a tag can be moved; an SHA can't). Also:
+`actions/checkout` with `persist-credentials: false`; no `pull_request_target` trigger; a fixed
+runner image (`ubuntu-24.04`, not `-latest`); a timeout on every job.
+
+**Scanners run as checksum-pinned binaries, not marketplace actions.** In March 2026 an attacker
+rewrote all but one of the version tags of `aquasecurity/trivy-action` (sources count 75 of 76 or
+76 of 77) to point at a credential stealer
+(GHSA-69fq-xp46-6x23 / CVE-2026-33634). Anyone who pinned a tag ran it; anyone who pinned a commit
+SHA didn't. So Trivy and gitleaks are downloaded from their official GitHub releases at a fixed
+version and the workflow checks a sha256 written into the workflow itself (a re-published file
+fails). The only actions used are GitHub's own (`actions/*`, `github/codeql-action`).
+`gitleaks-action` is also out on its own terms: since v2 it's under a commercial licence (free for
+repos owned by a personal account, like this one, but its terms would need tracking, and a licence
+key is checked with a third party, keygen.sh, when one is needed); the gitleaks CLI is MIT.
+*(QA 2026-11-30: first wording said it "sends licence data", which overstated it for a personal
+account.)*
 
 | Job | Tool | Blocks the merge when | Evidence produced |
 | --- | --- | --- | --- |
-| `secrets` | **gitleaks** (full history on the first run, diff after) | any **new** finding. The full-history run *will* find the passwords removed on 2026-10-25: git history keeps them. They are already public, rotated, and refused at startup by the deny-list, so they're recorded in a reviewed **baseline file** (one justification each), not a broad allowlist that could hide future ones. History isn't rewritten, since that wouldn't un-publish them. The deny-list strings in `security_config.py` and its tests are allowlisted per entry. | SARIF in the Security tab |
-| `unit` | pytest `-m "not integration"`, Python 3.11 | any failure | JUnit report |
-| `sast` | **CodeQL** (python, javascript-typescript), default + security-extended | a new high-severity alert | Security tab alerts |
-| `deps` | **pip-audit** on `requirements.lock`; `npm audit --omit=dev` | CRITICAL/HIGH **with a fix available** | report artifact |
-| `image` | free runner disk first (G13) → build both images (cache) → `test_image_hygiene` → **Trivy** image (vuln + secret + misconfig) + Trivy config (Dockerfiles, compose) | hygiene failure; secret finding; CRITICAL vuln with a fix | SARIF + JSON |
-| `sbom` | Trivy → **CycloneDX SBOM** per image; **`actions/attest-build-provenance`** + `attest-sbom` | — (always produced) | signed attestations, SBOM artifacts (90-day retention) |
+| `secrets` | **gitleaks 8.30.1** CLI, full history, default rules **plus one custom rule** (`assigned-password`, §12 row 33) | any finding not in the reviewed **baseline** (`.gitleaks-baseline.json`, 34 historical entries, all from before the 2026-10-25 rotation, reasons in `docs/security/accepted-findings.md`) | SARIF in the Security tab |
+| `unit` | pytest `-m "not integration and not image"`, Python 3.11, installing only a small hashed set (`backend/requirements-ci.txt`, D7) | any failure | JUnit report |
+| `sast` | **CodeQL** (python, javascript-typescript), `security-extended` | reports from day one; *blocking* on new high alerts needs Phase 2's code-scanning merge rule (a job can't block on its own alerts) | Security tab alerts |
+| `deps` | **Trivy 0.76.2** `fs` on `backend/requirements.txt` and `package-lock.json` (one tool with severities; replaces pip-audit and npm audit, §12 row 35) | **any CRITICAL**, fixed or not, unless accepted in `.trivyignore.yaml` with owner, reason and expiry (D6). HIGH and below: reported | SARIF + JSON |
+| `image` | free runner disk → build both images → `test_image_hygiene` (`-m image`) → **`test_pii.py` inside the built image** (§12 row 34) → Trivy image (vuln + secret) + Trivy config (Dockerfiles, compose) | hygiene or PII failure; any secret; any CRITICAL not accepted | SARIF + JSON |
+| `sbom` | Trivy → **CycloneDX SBOM** per image; **`actions/attest`** (provenance + SBOM; it replaced `attest-build-provenance` and `attest-sbom`, which are now wrappers/deprecated, row 42), **on pushes to `main` only** | — (always produced) | signed attestations, SBOM artifacts (90-day retention) |
+| `policy` | inside `unit`: new `test_ci_policy.py` (every `uses:` is a 40-hex SHA; default permissions read-only; no `pull_request_target`; `persist-credentials: false`; CI requirement pins equal the main lock) and `test_accepted_findings.py` (every exception has owner, reason, future expiry) | any failure | JUnit report |
+
+**Phase 1 alone doesn't enforce anything.** Until Phase 2 turns on branch protection with
+required checks, a red job is a warning a person can ignore. Phase 1 makes the evidence; Phase 2
+makes it binding.
 
 **Honest limit on attestations:** the images aren't published anywhere. The laptop builds its own,
 so the attestations describe what *CI* built, not byte-for-byte what runs locally. The lock file
@@ -149,12 +171,19 @@ TPRM module's `risk_acceptances`. Expired entries fail the build. Trivy enforces
 (`exp:` in `.trivyignore`); gitleaks has no expiry field, so a small checker test reads the
 owner, reason and expiry from each allowlist entry and fails on any missing or past date.
 
-**Baseline policy:**
-- secrets, unit, policy and hygiene gates **block from day one**;
-- vulnerability gates block **CRITICAL-with-fix** from day one;
-- HIGH is reported for the first week, reviewed with the owner, then promoted to blocking.
+**Baseline policy** (revised 2026-11-30, D6; the original is in §12):
 
-That avoids alert fatigue without leaving the gate open-ended.
+- secrets, unit, policy and hygiene gates **block from day one**;
+- vulnerability gates block **every CRITICAL** from day one. The original rule, "CRITICAL *with a
+  fix*", would have let today's only critical through silently: `python-jose` (the JWT library)
+  has an unfixed critical (§12 row 36). A finding with no fix now needs a written, expiring
+  acceptance instead of passing by default;
+- HIGH is reported, not blocking, **until the dependency-remediation draft lands** (§12 row 35:
+  32 HIGH-with-fix Python findings and 8 npm today). Then HIGH-with-fix becomes blocking. That's a
+  dated condition, not "the first week", because a week wouldn't fix 40 findings.
+
+That avoids a gate that is red on every PR (which teaches everyone to ignore it) without leaving
+it open-ended.
 
 ## 5. Phase 2: repository guardrails (owner approves each; applied via `gh api`)
 
@@ -162,7 +191,8 @@ That avoids alert fatigue without leaving the gate open-ended.
    github-actions, weekly, grouped.
    **Benchmark rule:** a runtime dependency bump changes what the benchmark measures. So security
    fixes merge any time and are logged in the benchmark history; non-security bumps wait until
-   between benchmark series (not during v12: 10-31 to 11-07).
+   between benchmark series (~~not during v12: 10-31 to 11-07~~; *updated 2026-11-30:* not before
+   the v13.1 run on Sat 2026-12-05).
 2. **Branch protection on `main`:** require a PR; required status checks = the §4 jobs; 1
    approving review from a code owner; dismiss stale approvals; approval of the most recent push
    required; no force-push; no deletion; **admins included**. Break-glass means the owner
@@ -246,7 +276,10 @@ On a throwaway branch, open **deliberately bad PRs**. Each must go **red**, then
 
 | Bad change | Gate that must fail |
 | --- | --- |
-| add `API_PASSWORD=Sup3rS3cret!x9` to a tracked file | `secrets` |
+| add `API_PASSWORD=Sup3rS3cret!x9` to a tracked file | `secrets` (**default rules alone pass it**, verified 2026-11-30; needs the custom rule, §12 row 33) |
+| add `ADMIN_PASSWORD=…` (`.txt`), `POSTGRES_PASSWORD: …` (`.yml`) | `secrets` (same) |
+| add a GitHub action by tag (`uses: x/y@v1`) | `unit` (`test_ci_policy.py`) |
+| a CRITICAL finding with no acceptance entry | `deps` |
 | change a compose port to `"8001:8001"` | `unit` (`test_published_ports_are_loopback`) |
 | add a `:-defaultpw` fallback to a secret | `unit` (`test_secrets_are_required`) |
 | copy benchmark #16 into a trigger | `unit` (golden hygiene) |
@@ -264,10 +297,18 @@ Then:
 
 ## 10. Order and timing
 
-**Phase 0 → 1 → 2 this week (no Groq).** Then **Saturday's security change becomes the first change
-to go through the pipeline as a PR**, which proves the gates on a real change.
+**Updated 2026-11-30:** Phase 0 done (10-27). **Phase 1 on a weekday this week**, as its own
+PR from the bot. It changes no runtime code (one lint-only line in `AgentStatus.jsx`, §12 row 37,
+which needs no redeploy), so Saturday's v13.1 run (2026-12-05) still measures exactly what's
+deployed. Saturday's run PR is then the first real change to go through the workflow (reporting
+only). **Phase 2** after that, with the owner in the browser. **Dependency remediation** and the
+**`python-jose` → PyJWT** move get their own drafts after Saturday (both touch runtime).
 
-Phase 0 rebuilds the images, but with identical Python packages and models pinned to the revision
+~~**Phase 0 → 1 → 2 this week (no Groq).** Then **Saturday's security change becomes the first change
+to go through the pipeline as a PR**, which proves the gates on a real change.~~ *(Original
+2026-10-26 plan; Phases 1–2 didn't happen that week, see HANDOFF.)*
+
+*Original 2026-10-26 note, still true for Phase 0:* Phase 0 rebuilds the images, but with identical Python packages and models pinned to the revision
 served today (verified, §3), so the v12 benchmark series isn't disturbed. If the bot account
 (D1a) isn't ready by Saturday, Saturday's change goes in under documented break-glass rather than
 waiting.
@@ -325,8 +366,352 @@ The owner asked for a gap check before EXECUTE. Read-only checks against the liv
 | 30 | A `public_repo`-only classic token would still fail: `gh auth login` requires `repo` and `read:org` (`HeaderHasMinimumScopes` in the gh source). The only way round it is a plain-text `GH_TOKEN` environment variable. | `repo` + `read:org` (the bot owns no repos and is in no orgs, so the real reach is unchanged) and `workflow`, which Phase 1 needs to push `.github/workflows/`; Phase 2's `CODEOWNERS` gates those files |
 | 31 | `gh auth logout` for the owner left a `gh:github.com:<owner>` entry in Windows Credential Manager, and a second owner token from another GitHub client sat there too | both deleted (the second only via the Windows API; `cmdkey` rejects targets containing `/`); `gh api user` → `Grcbot2026`. Not airtight: the AI runs as the owner's Windows user, so this removes the stored path to admin rather than every path |
 
+## 12. Phase 1 re-verification (2026-11-30, before EXECUTE)
+
+The draft was five weeks old, so each Phase 1 claim was checked against the real repo before
+asking for EXECUTE. All checks were **read-only or in throwaway containers**: a fresh clone of
+`main` (`598f8b8`) in a scratch folder, the pinned `python:3.11-slim` base image, no secrets file.
+Nothing was committed, pushed or changed on GitHub.
+
+### Findings
+
+| # | Finding | Draft change |
+| --- | --- | --- |
+| 32 | **Repo state unchanged since October:** no `.github/`; `main` unprotected (`protected: false`, no rulesets); private vulnerability reporting off. ~~Dependabot alerts endpoint 404~~ *(QA: a 404 there is also what a non-admin gets, so it doesn't prove Dependabot is off)*. The bot gets 403 on the Actions settings (write access can't read them) | Phase 2 still needed as drafted. Owner checks in the browser: Dependabot alerts on/off; Actions → "workflow permissions: read" and "require approval for outside contributors" |
+| 33 | **The secrets gate as drafted would have missed the main thing it was for.** gitleaks' default rules on the full history (148 commits) found 5 items, all from April. Probed with four plain-text passwords, **defaults caught 1 of 4** (only a quoted Python string). §9's first bad PR, `API_PASSWORD=Sup3rS3cret!x9`, would have gone **green**. A custom rule (Appendix B) catches **4 of 4**; on today's tree it flags 1 line (`test_security_config.py:58`, a deliberately public, deny-listed old password used to test the deny-list) and on history 34 lines ~~(the passwords from before the 2026-10-25 rotation)~~ *(QA 2026-11-30, each hit checked against the deny-list, values masked: 26 are deny-listed values; 2 are April test-run JWTs signed with a key rotated since; **6 are two values the deny-list doesn't contain**, row 41)*. A first, simpler version of the rule flagged 72 lines of ordinary code in today's tree; the second filters out variable names, `true`/`false` and constants. **Baseline checked:** with the 34 recorded as a redacted baseline, the history scan is clean, and a new probe password committed on top is caught | custom rule; baseline of 34 with reasons; three more bad PRs in §9. ~~one inline `gitleaks:allow` for the test line~~ *(QA: not needed. The commit that added that line is already in the history baseline, so CI won't re-flag it; an inline allow only matters for a Phase 3 pre-commit scan)* |
+| 34 | **Unit job simulated with no secrets:** 17 packages (the exact hashed lines from `requirements.txt` that the unit tests need) → **190 passed, 1 skipped, 5 deselected in 12 s**; `pip check` clean. **The one skip is all of `test_pii.py`** (it skips when Presidio isn't installed), so the module guarding the October PII outage would never run in CI. Run inside the built image instead: **23/23 passed in 26 s, with no network** (checked today on the dev image) | `unit` installs `backend/requirements-ci.txt`; `image` job runs `test_pii.py` inside the image (D7) |
+| 35 | **Dependencies on day one** (Trivy 0.76.2, cross-checked with pip-audit 2.10.1). **Python: 94 findings**: 1 CRITICAL, 33 HIGH, 51 MEDIUM, 9 LOW. HIGH with a fix: **32**, in `pypdf` 20, `pyasn1` 4, `python-multipart` 4, `cryptography` 2, `starlette` 2. ~~Two matter most for this app because it takes uploads~~ The app does take uploads (`tprm.py` evidence upload, FastAPI `UploadFile`), so two go first in the remediation draft: `python-multipart` arbitrary file write by path traversal (CVE-2026-24486, fixed in 0.0.22; we run 0.0.9) and a `starlette` form-size limit that's silently ignored (DoS). *(QA: whether either is reachable through our upload route isn't verified; the first wording implied it was.)* pip-audit agrees (93 unique) but gives **no severities**, so it can't drive a severity gate. **npm: 11** (8 HIGH, 3 MEDIUM), all fixable, all build-time tools (`nanoid`, `browserslist`, `postcss`, `source-map-js`) that aren't shipped to the browser. ~~The base image's own `pip` 24.0 and `setuptools` 79 add 15 more~~ *(QA: 15 counted duplicates, and `setuptools` 79.0.1 is in `requirements.txt`, so it's already in the 94.)* The base image's own `pip` 24.0 adds 6 more (predicted in §7) | Trivy alone for `deps` (pip-audit and npm audit dropped: same data, no severity). HIGH reported until a **dependency-remediation draft** (own draft, after Saturday). `pypdf` is used only when the index is built (`rag.py` `initialize_index`), so a bump changes answers only after a re-ingest; and `starlette` 0.50 → 1.x is a major version, so both get care in that draft |
+| 36 | **`python-jose` 3.5.0, the JWT library behind every login:** CRITICAL CVE-2026-85394 (algorithm confusion: an attacker signs a token using a public key as if it were the HMAC secret), **no fixed version exists**; its `ecdsa` dependency adds a HIGH with no fix (Minerva timing attack). `auth.py` uses one HMAC secret and a fixed `algorithms=[…]` list and has no public key, so it's *likely* not exploitable here. **Likely isn't verified:** that check belongs in its own draft. ~~The library is unmaintained~~ Its last release is 3.5.0 (2025-05-28, PyPI) and this critical has no fix, so the real fix is moving to PyJWT | the original rule ("CRITICAL **with a fix** blocks") would have let this pass silently. New rule: every CRITICAL blocks unless it has an expiring acceptance (D6). One entry: owner Efosa, expiry 2027-01-15, tied to the PyJWT draft |
+| 37 | **ESLint: 1 error today** (`src/components/AgentStatus.jsx:20`, an unused `err` in a `catch`). The frontend job would be red on its first run | fix in the Phase 1 PR (`catch {`); behaviour identical, no redeploy |
+| 38 | **Versions pinned** (looked up 2026-11-30; each at least 2 weeks old when pinned, so the community has time to spot a bad release; the trivy-action tag hijack was live for about 12 hours): `actions/checkout` v7.0.1, `setup-python` v7.1.0, `setup-node` v7.1.0, `upload-artifact` v7.0.2, `codeql-action` **v4.39.3** (v4.39.4/.5 skipped, under 2 weeks old), ~~`attest-build-provenance` v4.2.2, `attest-sbom` v4.1.0~~ **`actions/attest` v4.2.2 (2026-08-04)** (row 42), gitleaks 8.30.1, Trivy 0.76.2. Both binaries' sha256 matched their release checksums on download | Appendix A. **Limit:** a checksum from the same release page proves the file isn't swapped *later*; it doesn't prove today's file is clean. E4 checks Trivy's Sigstore signature once |
+| 39 | Stale text: the `deps` row named `requirements.lock`, a file Phase 0 decided against (`.in` → `.txt`) | fixed |
+| 40 | CodeQL can't fail a job on its own alerts; blocking on a new high alert is a repository rule (code-scanning merge protection) | `sast` row says so; Phase 2 item |
+
+### QA pass on this section (2026-11-30, same day, owner asked for a gap check)
+
+Every claim above was re-checked, not re-read. Corrections are struck through in place, with the
+reason next to them. New findings:
+
+| # | Finding | Draft change |
+| --- | --- | --- |
+| 41 | **Older gap the new rule surfaced: the 2026-10-25 deny-list is incomplete.** Two values that are public in git history aren't in `KNOWN_PUBLIC_PASSWORDS`, and the backend's own `password_problem()` would **accept both** (each is 12+ characters and not listed). One was **the admin password in the April IAM tests** (`test_iam_07.py`/`test_iam_08.py` at `f3db1ca`, 2026-04-04, used in logins that assert HTTP 200; replaced two days later in `ae37fc7`). The other is a placeholder from the April `.env.example` (since deleted). The deny-list's comment says it holds "every password value that has ever been public", which isn't true. Every account was rotated on 10-25, so this is no known current exposure, but nothing stops someone setting one of these again. *Not checked against the live password hashes; that's the owner's call.* | **Not in Phase 1** (it changes a runtime file and needs a rebuild, so after Saturday): add both values to the deny-list, failing test first, and correct the comment. This is the custom rule's first real catch |
+| 42 | `actions/attest-sbom` is **deprecated** in favour of `actions/attest` (warning in its README), and `attest-build-provenance` v4 is "simply a wrapper on top" of it | one action, `actions/attest` v4.2.2 (`1e69f48a…`, 2026-08-04), used twice (provenance, then SBOM) |
+| 43 | Two workflow mistakes found on re-read: `cancel-in-progress: true` would cancel a running `main` run when the next push lands, losing that run's evidence; and attestations ran on **every PR push**, each one written to the public Sigstore transparency log | cancel only PR runs; attest on pushes to `main` only (Appendix A) |
+| 44 | **Node 20 reached end of life on 2026-04-30** (nodejs/Release schedule): no security fixes since. It builds the frontend (`Dockerfile.frontend`'s builder stage), and the CI lint job uses the same version | dependency-remediation draft: Node 22 (supported to 2027-04-30) or 24 (to 2028-04-30); CI follows the Dockerfile |
+| 45 | Frontend job simulated on a clean clone in the pinned `node:20-alpine`: `npm ci --ignore-scripts` works and ESLint gives the same single error as row 37 | confirms row 37 in CI conditions |
+| 46 | **Trivy's expiry check, tested:** with a valid acceptance (expiry 2027-01-15) the CRITICAL gate passes; with the same entry dated 2026-11-01 it fails; with no file it fails. §4's "expired entries fail the build" is true for Trivy; gitleaks still needs the checker test | — |
+| 47 | **The image gate would have been red on day one; the draft expected green.** Both deployed images scanned with Trivy 0.76.2 (from saved image files, offline). **Backend** (Debian 13.7): 370 findings (268 OS packages, 102 Python), **0 secrets**, and its only CRITICAL is `python-jose` (row 36, already accepted). **Frontend** (`nginx:alpine` pinned 2026-10-26, Alpine 3.24.3): 84 findings, 0 secrets, and **1 CRITICAL with a fix: `brotli-libs` CVE-2026-111497**, plus HIGHs with fixes in `curl`/`libcurl`, `libexpat`, `libxml2`, `libxslt`. CI builds from the same pinned digest, so it would find the same. *Process note: a timed-out scan left its container running and holding Trivy's cache, the same trap as row 26; containers are now named and stopped explicitly* | **D6 now means two acceptances:** `python-jose` (to 2027-01-15) and `brotli-libs` (**short expiry, 2026-12-15**: a fix exists, so this is a deferral, not a risk acceptance). Fix = bump the `nginx:alpine` digest, first runtime change after Saturday (the frontend doesn't affect benchmark answers, but no image changes before the run). E2's expectation corrected below |
+
+### Found during Phase 1 execution (2026-11-30, owner's "Execute" = D6a with two acceptances, D7a)
+
+| # | Finding | Action |
+| --- | --- | --- |
+| 48 | **gitleaks' JSON baseline only matches if it stores each commit's author name and email.** Tested: the same 34 entries with `Author`/`Email` (or more) removed stop matching, and all 34 come back. Committing the baseline would have copied the owner's personal email into a file in a public repo | switched to **`.gitleaksignore`**: 33 bare fingerprints (`commit:path:rule:line`; the two JWTs share one line). Tested: all suppressed; remove one line and exactly that finding returns; a new password committed on top is still caught. No email, no secret. `.gitleaks-baseline.json` is not created |
+| 49 | Red first: the two new test files (26 tests) failed 6 of 6 checks on the real files before those files existed; the 20 checks that feed the checkers bad examples passed (they prove each checker can fail). After adding the files: **26/26**, and the CI unit command in a clean container: **216 passed, 1 skipped (PII, row 34), 5 deselected** (190 before + 26) | — |
+| 50 | Register expiries: history findings whose values are deny-listed expire **2027-11-30** (yearly review); the 5 groups holding a value **not** on the deny-list (row 41) expire **2026-12-31**, so the unit job goes red if the deny-list fix hasn't landed by then | `docs/security/accepted-findings.md` G01–G16, T01–T02 |
+| 51 | **E2, PR #12 on GitHub: 10 of 10 checks green.** Logs read, not just ticks: `unit` 216 passed / 1 skipped / 5 deselected (same as local); `secrets` 149 commits, no leaks, checksum OK; `image` hygiene **5 passed (none skipped)** and **PII 23/23 inside the fresh image, no network**, Trivy gate passed with the two acceptances, attestation steps **skipped on the PR as designed**; CodeQL extracted the source and reported 0 alerts for both languages (0 alerts isn't proof of no flaws). Image job 11m39s. The runner had **102 GB free** before the "free disk" step, so G13's disk worry doesn't apply to this runner; the step stays, as it's cheap insurance | — |
+| 52 | **E3.** Locally, on throwaway copies of the branch: **13 bad changes, each red for the right reason** (the script checks the failure text, not just the exit code), with the unchanged branch green as a control. *The first attempt was invalid:* the script deleted the folder it was standing in, so every "red" came from broken setup; the control (which should have been green) exposed it, and it was discarded, not counted. On GitHub: throwaway PR #13 (fake password + open port) went red on `secrets` (1 leak, `assigned-password`) and `unit` (`test_published_ports_are_loopback`); closed unmerged, branch deleted. Not yet testable: `CODEOWNERS` and the bot approving its own PR (Phase 2) | — |
+| 53 | **E4:** Trivy 0.76.2's tarball verified with cosign v3.1.4 against its Sigstore bundle: signed by `aquasecurity/trivy`'s GitHub Actions release workflow at tag `v0.76.2`. Negative control: a different file against the same bundle is rejected. gitleaks 8.30.1 publishes no signature, so its pin rests on the checksum alone | — |
+
+### What changed from the original §4
+
+Scanners as pinned binaries, not marketplace actions; gitleaks gets a custom rule; `deps` uses
+Trivy only and blocks every un-accepted CRITICAL (was: CRITICAL with a fix); HIGH stays
+report-only until remediation (was: one week); PII tests move into the image job; the unit job
+installs a 17-package hashed subset; a `policy` test file guards the workflow itself.
+
+### Decisions for the owner
+
+- **D6, day-one vulnerability rule.**
+  **(a) Recommended:** every CRITICAL blocks unless accepted in writing with an expiry; HIGH is
+  reported until the remediation draft lands, then HIGH-with-fix blocks. Today that means ~~one
+  acceptance~~ two (`python-jose`, expiry 2027-01-15; `brotli-libs` in the frontend image, expiry 2026-12-15, row 47).
+  **(b) The original rule:** CRITICAL-with-fix blocks, HIGH blocks after a week. `python-jose`
+  passes silently, and a week later every PR is red until 40 findings are fixed.
+  **(c) Strict:** HIGH-with-fix blocks now. Every PR is red, Saturday's included.
+- **D7, what the unit job installs.**
+  **(a) Recommended:** `backend/requirements-ci.txt`, the 17 exact hashed lines copied from
+  `requirements.txt` (a policy test fails if they ever differ). 12 seconds.
+  **(b) The full lock:** about 3 GB (CUDA `torch`), roughly 10 minutes per PR, for the same 190
+  tests. The PII tests run in the image job either way.
+
+### Files the EXECUTE adds or changes
+
+`.github/workflows/security.yml` · `.gitleaks.toml` · ~~`.gitleaks-baseline.json` (34, redacted)~~ `.gitleaksignore` (33 fingerprints, row 48) ·
+`.trivyignore.yaml` ~~(1)~~ (2, row 47) · `docs/security/accepted-findings.md` (owner, reason and expiry for every
+exception) · `backend/requirements-ci.txt` · `backend/tests/test_ci_policy.py` ·
+`backend/tests/test_accepted_findings.py` · one line in `src/components/AgentStatus.jsx` ~~and in
+`test_security_config.py` (the inline allow)~~. **No backend runtime code, no Dockerfile, no compose
+file, no image rebuild.**
+
+### EXECUTE steps
+
+- **E1 (red first):** write the two new test files and run them before the files they check
+  exist: red. Add the files: green. Full unit run in the clean container = 190 + the new tests.
+- **E2:** the bot pushes a branch and opens the PR. **Expected (written down before the run):**
+  `secrets` green, `unit` green, `deps` green (one acceptance), `sast` reports, `frontend` green
+  after the lint fix, `image` ~~green~~ green **only with row 47's second acceptance** (without it, red on `brotli-libs`). If `image` fails only on runner disk or time, Phase 1 still
+  merges and that job isn't made "required" in Phase 2 until it's green on three runs in a row.
+- **E3:** §9's bad PRs on throwaway branches; each must go red on its named gate, then be closed.
+- **E4:** verify Trivy 0.76.2's Sigstore signature once (cosign in a throwaway container).
+- **E5:** record what the attestations actually name as their subject (the images aren't pushed).
+- **E6:** HANDOFF, task, SESSION; the owner merges in the browser.
+
 ## Rollback
 
 Workflow and policy files: `git revert`. Branch protection: removed by the owner in the repo's
 browser settings (no admin login is stored on this machine since D1a). Lock and
 digest pinning: revert plus rebuild returns to tag- and range-based resolution (not recommended).
+
+## Appendix A: proposed `.github/workflows/security.yml` (as drafted)
+
+*Executed 2026-11-30: the live file is `.github/workflows/security.yml`. Only difference: the gitleaks step uses `--gitleaks-ignore-path .gitleaksignore` instead of `--baseline-path` (row 48).*
+
+SHAs resolved from the release tags on 2026-11-30 (row 38). E1/E2 run it for real; anything that
+doesn't behave as written here gets a §12 row, not a silent fix.
+
+```yaml
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read            # every job starts read-only; jobs below elevate only what they need
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # never cancel a main run: its record is the evidence
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  TRIVY_VERSION: "0.76.2"
+  TRIVY_SHA256: "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write          # SARIF upload only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0                # full history, every run
+          persist-credentials: false
+      - name: Install gitleaks (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gl.tgz" | sha256sum -c -
+          tar xzf gl.tgz gitleaks && sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+      - name: Scan full history; fail on anything not in the reviewed baseline
+        run: >
+          gitleaks git . --config .gitleaks.toml
+          --baseline-path .gitleaks-baseline.json
+          --redact --no-banner
+          --report-format sarif --report-path gitleaks.sarif
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install the hashed CI subset (D7)
+        run: pip install --require-hashes --no-deps -r backend/requirements-ci.txt && pip check
+      - name: Unit + policy tests (no stack, no secrets)
+        working-directory: backend
+        run: python -m pytest -m "not integration and not image" -rs --junitxml=junit-unit.xml
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: junit-unit
+          path: backend/junit-unit.xml
+
+  sast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          category: codeql-${{ matrix.language }}
+
+  deps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Trivy (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy && sudo install -m 0755 trivy /usr/local/bin/trivy
+      - name: Full report (all severities, never fails)
+        run: trivy fs --scanners vuln --format sarif -o deps.sarif --exit-code 0 .
+      - name: Gate - any CRITICAL not accepted in .trivyignore.yaml (D6)
+        run: >
+          trivy fs --scanners vuln --severity CRITICAL
+          --ignorefile .trivyignore.yaml --exit-code 1 .
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: deps.sarif
+          category: trivy-deps
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "20"
+      - run: npm ci --ignore-scripts      # no install scripts from the dependency tree
+      - run: npx eslint .
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write                 # attestations only
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free runner disk (backend image is ~7.3 GB)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+      - name: Build both images
+        run: |
+          docker build -f Dockerfile.backend  -t grc-backend:ci .
+          docker build -f Dockerfile.frontend -t grc-frontend:ci .
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install --require-hashes --no-deps -r backend/requirements-ci.txt
+      - name: Image hygiene (no .env/db/tests, non-root, models offline, PII probe)
+        working-directory: backend
+        env:
+          GRC_IMAGE: grc-backend:ci
+        run: python -m pytest -m image tests/test_image_hygiene.py -rs
+      - name: PII tests inside the built image, no network (row 34)
+        run: >
+          docker run --rm --network none
+          -v "$PWD/backend/tests:/app/tests:ro"
+          grc-backend:ci python -m pytest -q -p no:cacheprovider tests/test_pii.py
+      - name: Install Trivy (pinned version, checksum-verified)
+        run: |
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy && sudo install -m 0755 trivy /usr/local/bin/trivy
+      - name: Image and config scan reports (never fail)
+        run: |
+          trivy image --scanners vuln,secret --format sarif -o image-backend.sarif --exit-code 0 grc-backend:ci
+          trivy config --format sarif -o config.sarif --exit-code 0 .
+      - name: Gate - secrets in images, or a CRITICAL not accepted
+        run: |
+          for img in grc-backend:ci grc-frontend:ci; do
+            trivy image --scanners secret --exit-code 1 "$img"
+            trivy image --scanners vuln --severity CRITICAL --ignorefile .trivyignore.yaml --exit-code 1 "$img"
+          done
+      - name: CycloneDX SBOM per image
+        run: |
+          trivy image --format cyclonedx -o sbom-backend.cdx.json  grc-backend:ci
+          trivy image --format cyclonedx -o sbom-frontend.cdx.json grc-frontend:ci
+          echo "BACKEND_ID=$(docker image inspect grc-backend:ci --format '{{.Id}}')" >> "$GITHUB_ENV"
+      # Attestations only for what reaches main (a PR run would publish one per push to the public log)
+      - name: Build provenance attestation
+        if: github.event_name == 'push'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: grc-backend          # E5: images aren't pushed; record what this names
+          subject-digest: ${{ env.BACKEND_ID }}
+      - name: SBOM attestation
+        if: github.event_name == 'push'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: grc-backend
+          subject-digest: ${{ env.BACKEND_ID }}
+          sbom-path: sbom-backend.cdx.json
+      - if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066  # v4.39.3
+        with:
+          sarif_file: image-backend.sarif
+          category: trivy-image
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sbom-and-scans
+          path: |
+            sbom-*.cdx.json
+            *.sarif
+          retention-days: 90
+```
+
+**Open at E1/E2 (not assumed):** whether `config.sarif` should be uploaded too (a second
+`category`); whether `actions/attest` accepts a local image ID as the digest; whether the image job fits the runner's disk and the 60-minute limit (a cold backend
+build is ~10 min here, pip downloads ~3 GB).
+
+## Appendix B: the custom gitleaks rule (`.gitleaks.toml`)
+
+Tested 2026-11-30 against 4 probes (4/4), today's tree (1 hit, row 33) and full history (34).
+
+```toml
+[extend]
+useDefault = true            # keep every built-in rule
+
+[[rules]]
+id = "assigned-password"
+description = "A literal assigned to a *PASSWORD* / *SECRET* / *PASSWD* name (env, YAML, Python, JSON)"
+regex = '''(?i)\b[a-z0-9_]*(?:password|passwd|secret)[a-z0-9_]*["']?\s*[:=]\s*["']?([A-Za-z0-9!@#%^&*+\-_.~]{8,})(?:["']|\s|,|$)'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["password", "passwd", "secret"]
+
+[[rules.allowlists]]
+regexTarget = "secret"
+# variable names, CONSTANT_NAMES and booleans are code, not secrets
+regexes = ['''^[a-z_][a-z0-9_.]*$''', '''^[A-Z][A-Z0-9_]*$''', '''^(?i)(true|false|none|null)$''']
+```
+
+Known blind spot, recorded rather than hidden: a password made only of lower-case letters,
+underscores and dots (`hunter_two_xyz`) looks like a variable name and passes. The deny-list and
+the startup length/placeholder checks still refuse weak values at runtime.

@@ -1,0 +1,10 @@
+# Trivy exceptions for .github/workflows/security.yml. Each one is registered with owner, reason
+# and expiry in docs/security/accepted-findings.md; Trivy stops honouring an entry after
+# expired_at, and tests/test_accepted_findings.py checks the owner, date and register row.
+vulnerabilities:
+  - id: CVE-2026-85394
+    statement: "owner: Efosa; python-jose 3.5.0 JWT algorithm confusion, no fixed version; PyJWT draft (register T01)"
+    expired_at: 2027-01-15
+  - id: CVE-2026-111497
+    statement: "owner: Efosa; brotli-libs in nginx:alpine, fix exists; digest bump after 2026-12-05 (register T02)"
+    expired_at: 2026-12-15
