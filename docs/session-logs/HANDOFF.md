@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-05 (Sat; **v13.1 run done, outcome A**; owner decision F1 open; register-dated pipeline items unblocked). 2026-11-30 evening (**PR #12 merged** by the owner, `cf980bb`; first `main` run green, E5 recorded: attestations name the CI-built backend image ID, draft §12 row 54). 2026-11-30 (pipeline **Phase 1 EXECUTED**: PR #12 all 10 checks green; v13.1 run **moved to Sat 2026-12-05**, owner unwell the weekend of 11-28). 2026-11-23 (PR #11 merged). 2026-11-22 (v13.1 EXECUTED: risk-tiers card fix in PR #11 with v13's results; the Groq run waits for the owner's merge). 2026-11-21 (v13 run done: golden-text fix confirmed, checklist outcome A; D5 decided (a)). 2026-11-15 (v12 after samples done: outcome C final; v13 golden-text fix executed). 2026-11-08 (v12 full run done, provisional; after samples Sat 11-14; golden-text errors found; risk register Phase 1 executed). 2026-11-01 (PR #2 merged; owner's credential clean-up done: bot token regenerated, Groq key reissued, old `.env` purged from OneDrive's recycle bin, owner `gh` login removed). 2026-10-31: secrets out of OneDrive, least-privilege DB roles, hash-chained audit tables; §0's Groq checks green. 2026-10-28: D1a done: the AI now works as the bot account `Grcbot2026`. 2026-10-27: DevSecOps Phase 0 executed; PII outage found and fixed; reviewed and re-verified the same morning. Last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-05 evening (Sat): **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -50,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v13.1 DONE Sat 2026-12-05 (outcome A); next is F1, then v14
+## ▶ Benchmark: v13.1 DONE Sat 2026-12-05 (outcome A; F1 decided (a)); next is v14
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -60,7 +60,9 @@ weekdays. Weekdays are for drafting.
   error in the changed sentences → **outcome A**. 4 of 5 #17 answers now give the Art. 43 routes
   correctly. **Last Groq call ≈ 13:14 EST 12-05** (draft's estimate ≈ 35k tokens; Groq has no
   daily-usage header, so not measured).
-- **▶ Owner: F1.** Outside the change's scope as written: #17 s2/s3 summary lines turn Art. 6(3)'s
+- **✅ F1 decided (a), 2026-12-05** (owner, after merging PR #15): keep v13.1; the 6(3) card edit
+  gets its own draft after v14, with the new-error row's scope stated explicitly. The finding:
+  ~~**▶ Owner: F1.**~~ Outside the change's scope as written: #17 s2/s3 summary lines turn Art. 6(3)'s
   exception into a condition ("provided it presents a significant risk"), bodies correct; and the
   card's unchanged 6(3) sentence omits the profiling override and 6(4). Read broadly, row 4 would
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
@@ -125,8 +127,9 @@ just the start-up probe (§11 rows 25–28). Both stacks redeployed on it. Findi
 during execution, including the PII outage: §11 rows 15–24.
 
 **Next:** 1 and 2 are done (PR #12 merged 2026-11-30). **3 and 4 are independent of each other;
-3's items are unblocked** (Saturday's run is done, 12-05); **the nginx bump is the first deadline
-(12-15)**. 4 can start any weekday.
+3's items are unblocked** (Saturday's run is done, 12-05); ~~the nginx bump is the first deadline
+(12-15)~~ **nginx done 12-05; the deny-list (12-31) is now the first deadline**. 4 can start any
+weekday.
 1. ~~D1a~~ **DONE 2026-10-28.** The AI now acts on GitHub as **`Grcbot2026`** (write, not admin;
    classic token, regenerated 2026-11-01, **expires 2027-01-31**). The owner's admin login is gone from this machine (**logged out 2026-11-01**), so
    the owner approves, merges and changes settings **in the browser**. Commits from this clone
@@ -145,7 +148,11 @@ during execution, including the PII outage: §11 rows 15–24.
    differs, as expected (they prove what CI built, not what runs locally). Open for Phase 2: the
    frontend image is scanned but not attested.
 3. **Dated by the register (each expiry turns CI red if missed), unblocked since the 12-05 run:**
-   - **by 2026-12-15:** bump the `nginx:alpine` digest (frontend CRITICAL `brotli-libs`, row 47);
+   - ~~**by 2026-12-15:** bump the `nginx:alpine` digest (frontend CRITICAL `brotli-libs`, row 47);~~
+     **DONE 2026-12-05** (`Frontend_Base_Digest_refactor.md`, row 55): nginx 1.31.10, 0 CRITICAL,
+     register T02 closed, dev frontend rebuilt. 13 HIGH remain (base image) → dependency draft.
+     Small follow-up found: `backend/.pytest_cache/` leaks into locally built backend images
+     (`.dockerignore` matches it at the root only); use `--no-deps` for single-service rebuilds;
    - **by 2026-12-31:** add the two public historical passwords to the startup deny-list, failing
      test first (row 41; one was the April admin password);
    - **by 2027-01-15:** PyJWT replaces `python-jose` (CRITICAL, no fix; row 36);

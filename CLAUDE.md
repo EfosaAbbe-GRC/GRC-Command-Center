@@ -157,7 +157,7 @@ GRC_Command_Center/
 
 ## Audit History
 
-- **Dec 2026**: **v13.1** (Dec 5 run): the risk-tiers card now says who carries out the conformity assessment (Art. 43(1)–(3), 16(f)); the "notified body for every high-risk system" error went from 2 of 6 samples to 0 of 10 (`RAG_Benchmark_Report_v13.1.md`).
+- **Dec 2026**: **v13.1** (Dec 5 run): the risk-tiers card now says who carries out the conformity assessment (Art. 43(1)–(3), 16(f)); the "notified body for every high-risk system" error went from 2 of 6 samples to 0 of 10 (`RAG_Benchmark_Report_v13.1.md`). Frontend base `nginx:alpine` bumped (Dec 5): CRITICAL `brotli-libs` cleared, register exception T02 closed (`Frontend_Base_Digest_refactor.md`).
 - **Nov 2026**: v12 benchmark (Nov 8, provisional; golden reference texts found wrong vs the EU AI Act); **risk register** (Nov 8, linked data model phase 1: entities, risks, hash-chained `risk_events`, owner acceptance; `Risk_Register_refactor.md`); v12 final (Nov 15, outcome C); **v13** (Nov 15 data change, Nov 21 run): the three EU AI Act golden entries corrected against the Regulation, every pre-registered error gone in 3 of 3 samples (`RAG_Benchmark_Report_v13.md`); **DevSecOps pipeline Phase 1** (Nov 30, PR #12: secret scanning, SAST, dependency and image scans, attestations).
 - **Aug–Oct 2026**: Groq migration (Aug 13); benchmark v8–v11 with an honest grader (citable
   figure **42% → 92%**, v8); PII redaction live (Oct 4); security hardening (Oct 25: loopback-only
