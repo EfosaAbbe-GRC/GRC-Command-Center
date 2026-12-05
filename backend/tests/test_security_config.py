@@ -1,4 +1,5 @@
 """Startup fail-closed checks (core.security_config). Pure unit tests: no stack, no Groq."""
+import hashlib
 from types import SimpleNamespace
 
 import pytest
@@ -21,6 +22,32 @@ def cfg(**overrides):
 def test_good_config_passes():
     assert config_problems(cfg()) == []
     assert_secure_config(cfg())  # does not raise
+
+
+# Every distinct password value the full-history gitleaks scan found (2026-11-30; register
+# G01-G16 in docs/security/accepted-findings.md), as fingerprints, never the values: first place
+# each appeared, and how many findings carry it. The test above only loops over the deny-list, so
+# it can't notice a value that is missing from it; this one can (2026-12-05, two were missing).
+# A fingerprint is PBKDF2-SHA256 with a fixed public salt: the values are public, so it only
+# identifies. Inventory method: docs/refactors/Deny_List_Completion_refactor.md section 1.
+HISTORY_INVENTORY = {
+    "c5237281a5840507b6b9ecb59ceaebcc457200e316d0010e3cf6009ba1d179b2": "43cefc9:backend/tests/test_security_config.py:50 (18 findings)",
+    "0bf7dd6bfb045a880237a07d55f53e47e65408015d4983914511eff270ee28bd": "7b87616:pytest_results.txt:39 (5; April admin password, f3db1ca IAM tests)",
+    "2c856c9a5bdc609f47d9f3717a735a5e422fed2e2c2a4a144c6ebbe68e2ab6a6": "ae37fc7:backend/tests/test_iam_05.py:68 (3)",
+    "2436f928e772630ae4af92cd605354774b1dbf447d192a9db6769db88f46ed75": "b252ee4:.env.example:16 (1)",
+    "f97fe5210964492962767f5694b42be9ab8c3d77b327fa2ce8b17e1a1f761f0e": "b252ee4:.env.example:28 (3)",
+    "98ec52194c7d29ccb712b57aec51d8598ae8b329f33d63dfebc2808ffa301cd9": "b252ee4:.env.example:31 (2)",
+}
+
+
+def _fingerprint(value: str) -> str:
+    return hashlib.pbkdf2_hmac("sha256", value.encode(), b"grc-deny-list-inventory", 1000).hex()
+
+
+def test_deny_list_covers_every_public_value_in_history():
+    listed = {_fingerprint(pw) for pw in KNOWN_PUBLIC_PASSWORDS}
+    missing = sorted(where for fp, where in HISTORY_INVENTORY.items() if fp not in listed)
+    assert missing == [], f"public in history but not on the deny-list: {missing}"
 
 
 @pytest.mark.parametrize("pw", sorted(KNOWN_PUBLIC_PASSWORDS))

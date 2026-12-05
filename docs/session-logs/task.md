@@ -25,8 +25,11 @@
 - [ ] Phase 2 question: attest the frontend image too (scanned, not attested today).
 - [x] ~~By 2026-12-15: nginx digest bump~~ **DONE 2026-12-05** (owner "Execute", G1–G3): nginx 1.31.10, CRITICAL gate red→green, T02 → Closed list, dev frontend rebuilt + verified. `Frontend_Base_Digest_refactor.md`, row 55.
 - [x] PR #16 merged 2026-12-05 (`6589398`, owner's account). Owner's QA pass the same day: corrected the backend comparison (first run against the db-migrate image by mistake; same result) and, on the owner's go, `Dockerfile.frontend` line 2, which said "Dependabot proposes bumps" though no `dependabot.yml` exists yet (Phase 2).
+- [x] PR #17 (that comment fix) merged 2026-12-05 (`3ded01b`, owner's account); `main` run 7/7 green.
 - [ ] Small follow-up (own change, red test first): `**/.pytest_cache/` in `.dockerignore` (local backend builds copy `backend/.pytest_cache/`).
-- [ ] By 2026-12-31: two public historical passwords onto the startup deny-list, failing test first (row 41).
+- [x] ~~By 2026-12-31: deny-list~~ **DONE 2026-12-05** (owner "Execute", H1–H3): inventory 6 values, 2 missing; new fingerprint test red → green (3 files 81 passed); list 5 → 7 (plain strings, H1); dev backend rebuilt `--no-deps`, readiness 6/6, no `PUBLIC_PASSWORD_DETECTED`, no account flagged (H2); test-stack image rebuilt; register G03/G04/G08/G13/G14 → 2027-11-30 (H3). `Deny_List_Completion_refactor.md`, row 56. Branch `security/deny-list-completion`.
+- [ ] Owner: merge the deny-list PR.
+- [ ] Owner's call: a unit test for the startup account scan (throwaway account + hash). Found 12-05: it has no test and no recorded firing.
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
 - [ ] Dependency-remediation draft (32 HIGH-with-fix Python, 8 npm, Node 20 EOL); then HIGH-with-fix blocks.
 - [ ] Phase 2 (branch protection + required checks, code-scanning rule, CODEOWNERS, Dependabot, SECURITY.md).
