@@ -58,11 +58,14 @@ weekdays. Weekdays are for drafting.
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
   error in the changed sentences → **outcome A**. 4 of 5 #17 answers now give the Art. 43 routes
-  correctly. **Last Groq call ≈ 13:14 EST 12-05** (≈ 35k tokens).
-- **▶ Owner: F1.** Outside the change's scope: #17 s2/s3 summary lines turn Art. 6(3)'s exception
-  into a condition ("provided it presents a significant risk"), bodies correct; and the card's
-  unchanged 6(3) sentence omits the profiling override and 6(4). Recommended **(a)**: keep v13.1,
-  queue a one-variable 6(3) card edit after v14. (b): leave it for v15 to measure.
+  correctly. **Last Groq call ≈ 13:14 EST 12-05** (draft's estimate ≈ 35k tokens; Groq has no
+  daily-usage header, so not measured).
+- **▶ Owner: F1.** Outside the change's scope as written: #17 s2/s3 summary lines turn Art. 6(3)'s
+  exception into a condition ("provided it presents a significant risk"), bodies correct; and the
+  card's unchanged 6(3) sentence omits the profiling override and 6(4). Read broadly, row 4 would
+  trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
+  one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
+  broadly and revert (not recommended).
 - **Next run:** v14 (GDPR re-extract + re-ingest, ~36.5 min, no Groq for the re-ingest itself),
   drafted on a weekday, run on a weekend.
 

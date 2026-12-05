@@ -9,8 +9,9 @@
 - [x] Pre-flight: checkout = `origin/main` (`b14c329`), mapping hash `a45ad960…` repo = container, readiness 6/6, Groq 999/1000.
 - [x] Run `GRC_BENCH_ONLY=16,17` × 5: 10/10, 0 errors. `audit_logs` 544–553: new sentence in 10/10 contexts; #16 one block, #17 two.
 - [x] Checklist (draft §5): row 1 **0 of 10**, row 3 **5/5**, row 4 **0** → **outcome A**. Row 2: 4 of 5 #17 answers give the Art. 43 routes, all correct. `RAG_Benchmark_Report_v13.1.md`; archive `rag_benchmark_repeats_v13_1_after.json`.
-- [ ] **Owner: F1** — #17 s2/s3 summary lines invert Art. 6(3) (2 of 5, bodies correct; outside row 4's scope); the card's 6(3) sentence omits the profiling override + 6(4). Recommended (a): keep v13.1, queue a one-variable 6(3) card edit after v14.
-- [ ] Owner: merge this run's PR (docs + archive only).
+- [ ] **Owner: F1** — #17 s2/s3 summary lines invert Art. 6(3) (2 of 5, bodies correct; outside row 4's scope as written — read broadly it would trip, but a revert doesn't touch 6(3)); the card's 6(3) sentence omits the profiling override + 6(4). Recommended (a): keep v13.1, queue a one-variable 6(3) card edit after v14. (b) leave for v15; (c) revert.
+- [ ] Owner: merge **PR #15** (docs + archive only).
+- [ ] Next pre-registration: state whether the new-error row covers only the changed sentences or any new error in answers that got the changed card, with a threshold for each.
 
 ## ✅ 2026-11-30 — DevSecOps pipeline Phase 1 EXECUTED (PR #12, merged 2026-11-30)
 

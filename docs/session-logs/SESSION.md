@@ -9,11 +9,17 @@ the "notified body / third party for all high-risk systems" error **0 of 10** (v
 COMPLETE 5/5, no new error in the changed sentences, 4 of 5 #17 answers give the Art. 43 routes
 correctly → **outcome A**. Checked against the Regulation on the way (p54): #17 s2 and s3 end with
 summaries that make Art. 6(3)'s exception a condition ("provided it presents a significant risk of
-harm"), bodies correct; outside row 4's scope, so reported as a lead rather than counted, to avoid
-moving the goalposts after the run. The card's unchanged 6(3) sentence omits the profiling
-override and 6(4): owner decision **F1** (recommended: keep v13.1, queue a one-variable 6(3) card
-edit after v14). Report `RAG_Benchmark_Report_v13.1.md`; archive in `docs/reports/`. Docs-only PR.
-The register-dated pipeline items are now unblocked (nginx digest by 12-15 first).
+harm"), bodies correct; outside row 4's scope as written, so reported as a lead rather than
+counted. Read broadly ("Annex III routes"), row 4 would trip at 2 of 5, though a revert wouldn't
+touch the 6(3) sentence; the reading is put to the owner, not settled by the AI. The card's
+unchanged 6(3) sentence omits the profiling override and 6(4): owner decision **F1** (recommended:
+keep v13.1, queue a one-variable 6(3) card edit after v14). Report `RAG_Benchmark_Report_v13.1.md`;
+archive in `docs/reports/`. Docs-only **PR #15**, 10/10 checks green. The owner asked for a review
+before merging: every claim re-checked against its source (log control for the 0-401/0-429 claim,
+tier-1 quotes re-extracted, v13 card and answers re-read); corrections made in the same PR (row 4
+scope disclosed as an interpretation with option (c); token figure marked as an estimate; three
+uncounted nits listed; a misplaced CLAUDE.md line). The register-dated pipeline items are now
+unblocked (nginx digest by 12-15 first).
 
 ---
 

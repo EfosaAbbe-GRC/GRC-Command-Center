@@ -219,6 +219,8 @@ PR #11 merged 2026-11-23 (`598f8b8`). The run moved from 11-28 to 12-05 (owner u
 7. **Run** (§5): 10/10, 0 errors, 13:10–13:14 EST. `audit_logs` rows 544–553: #16 one
    verified-reference block, #17 two; the marker "does not involve a notified body" in 10 of 10.
 8. **Read** against §5 and §2: row 1 **0 of 10** (was 2 of 6); row 2: 4 of 5 #17 answers give
-   the routes, all correct; row 3 **5 of 5**; row 4 **0**; row 5 absent 5 of 5. **Outcome A.**
-   Outside row 4's scope: #17 s2 and s3 summary lines invert Art. 6(3) (bodies correct), and the
-   card's unchanged 6(3) sentence omits the profiling override; owner decision **F1** in the report.
+   the routes, all correct; row 3 **5 of 5**; row 4 **0** as written; row 5 absent 5 of 5.
+   **Outcome A.** Outside row 4's scope as written: #17 s2 and s3 summary lines invert Art. 6(3)
+   (bodies correct); read broadly ("Annex III routes"), row 4 would trip at 2 of 5, though §8's
+   revert doesn't touch the 6(3) sentence. The card's unchanged 6(3) sentence also omits the
+   profiling override. Owner decision **F1** in the report (including which reading applies).
