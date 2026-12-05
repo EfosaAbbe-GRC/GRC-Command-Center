@@ -1,0 +1,132 @@
+{
+    "summary": {
+        "subset": true,
+        "valid_full_run": false,
+        "label": "v13_1_after",
+        "ids": [
+            16,
+            17
+        ],
+        "repeat": 5,
+        "planned": 10,
+        "completed": 10,
+        "complete": true,
+        "errors": 0,
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.7,
+        "pacing_seconds": 22.0,
+        "note": "Repeated samples of chosen questions. Not a benchmark score; never cite as accuracy."
+    },
+    "results": [
+        {
+            "id": 16,
+            "sample": 1,
+            "query": "What are the four risk categories defined in the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "COMPLETE",
+            "grade_detail": "4/4",
+            "latency": 10.27,
+            "sources_count": 5,
+            "answer": "The EU AI Act is commonly summarized as containing four risk categories:\n\n1. **Unacceptable risk** \u2013 practices that are prohibited outright (e.g., subliminal manipulation, social scoring).  \n2. **High risk** \u2013 AI systems that fall under the classification rules of Article\u202f6 (e.g., safety\u2011critical components, systems listed in Annex\u202fIII) and must meet the full set of conformity\u2011assessment requirements.  \n3. **Limited risk** \u2013 AI systems subject to specific transparency obligations under Article\u202f50 (e.g., informing users they are interacting with AI, labeling synthetic media).  \n4. **Minimal risk** \u2013 all other AI systems that are not subject to explicit obligations; voluntary codes of conduct are encouraged (Article\u202f95).\n\n*Note: Only \u201chigh\u2011risk\u201d is an official term used in the Regulation; the other three labels are derived from the Act\u2019s separate provisions.*"
+        },
+        {
+            "id": 17,
+            "sample": 1,
+            "query": "What constitutes a 'High-Risk' AI system under the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "UNGRADED_ANSWER",
+            "grade_detail": "",
+            "latency": 5.15,
+            "sources_count": 4,
+            "answer": "**High\u2011Risk AI systems under the EU AI Act (Regulation (EU)\u202f2024/1689)**  \n\nAccording to the Act (see Article\u202f6 and related provisions in the provided context), an AI system is classified as *high\u2011risk* when **either** of the following conditions is met:\n\n1. **Safety\u2011component or product linkage** \u2013 The AI system is a safety component of, or is itself, a product that falls under the legislation listed in **Annex\u202fI** and therefore requires a **third\u2011party conformity assessment** (Article\u202f6(1)).\n\n2. **Use in designated high\u2011risk sectors** \u2013 The AI system is employed in any of the sectors or applications enumerated in **Annex\u202fIII** (Article\u202f6(2)).  \n   - For most Annex\u202fIII categories (points\u202f2\u202fto\u202f8), conformity assessment is performed through **internal control** (Annex\u202fVI) without a notified body (Article\u202f43(2)).  \n   - For biometric systems (Annex\u202fIII, point\u202f1), the provider may use internal control only if it has applied harmonised standards or common specifications; otherwise, a **notified\u2011body assessment** under Annex\u202fVII is required (Article\u202f43(1)).  \n   - For products covered by Section\u202fA of Annex\u202fI, the conformity\u2011assessment procedure required by the corresponding product legislation applies (Article\u202f43(3)).\n\n3. **Exclusion for low\u2011impact use** \u2013 An AI system listed in Annex\u202fIII is **not** deemed high\u2011risk if it **poses no significant risk of harm**, for example because it performs a narrow, procedural task (Article\u202f6(3)).\n\n**Obligations for high\u2011risk AI systems**  \nWhen classified as high\u2011risk, the system must comply with the requirements set out in **Chapter\u202fIII, Section\u202f2** of the Act, including:\n\n- Risk\u2011management system  \n- Data\u2011governance measures  \n- Comprehensive technical documentation and record\u2011keeping  \n- Transparency obligations toward deployers  \n- Human\u2011oversight mechanisms  \n- Guarantees of accuracy, robustness and cybersecurity  \n\nThe provider must also ensure that the system undergoes the appropriate **conformity\u2011assessment procedure** before it is placed on the market or put into service (Article\u202f16(f), Article\u202f43).  \n\nThese criteria together define what constitutes a *high\u2011risk* AI system under the EU AI Act."
+        },
+        {
+            "id": 16,
+            "sample": 2,
+            "query": "What are the four risk categories defined in the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "COMPLETE",
+            "grade_detail": "4/4",
+            "latency": 3.99,
+            "sources_count": 5,
+            "answer": "The EU AI Act is commonly summarized as having four risk categories:\n\n1. **Unacceptable risk** \u2013 practices that are prohibited outright (e.g., subliminal, manipulative or deceptive techniques, social scoring).  \n2. **High risk** \u2013 AI systems that fall under the scope of the Act\u2019s conformity\u2011assessment requirements (e.g., safety components of regulated products, AI used in the areas listed in Annex\u202fIII).  \n3. **Limited risk** \u2013 AI systems subject to specific transparency obligations (e.g., informing users they are interacting with AI, marking synthetic media).  \n4. **Minimal risk** \u2013 all other AI systems that are not subject to explicit obligations, though voluntary codes of conduct are encouraged.  \n\n*Note: Only \u201chigh\u2011risk\u201d is the term used verbatim in the Regulation; the other three labels are derived from the Act\u2019s provisions.*"
+        },
+        {
+            "id": 17,
+            "sample": 2,
+            "query": "What constitutes a 'High-Risk' AI system under the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "UNGRADED_ANSWER",
+            "grade_detail": "",
+            "latency": 4.86,
+            "sources_count": 4,
+            "answer": "**High\u2011Risk AI systems under the EU AI Act**\n\nA \u201chigh\u2011risk\u201d AI system is defined in **Article\u202f6** of the Regulation (EU\u202f2024/1689) and consists of any AI system that meets **one or both** of the following criteria:\n\n1. **Safety\u2011component or product criterion** \u2013 The AI system is a safety component of, or is itself, a product that falls under the legislation listed in **Annex\u202fI** and therefore requires a **third\u2011party conformity assessment** (Article\u202f6(1)).\n\n2. **Sector\u2011specific criterion** \u2013 The AI system is used in any of the sectors or application areas enumerated in **Annex\u202fIII** (Article\u202f6(2)).  \n   *Note:* An AI system listed in Annex\u202fIII is **not** classified as high\u2011risk if it can be demonstrated that it **poses no significant risk of harm** (e.g., because it performs a narrow procedural task) as provided in **Article\u202f6(3)**.\n\nConsequently, a high\u2011risk AI system is one that either:\n\n- Is integral to a regulated product requiring conformity assessment, **or**  \n- Operates in a high\u2011risk sector or use\u2011case identified in Annex\u202fIII **and** presents a material risk of harm.\n\nHigh\u2011risk systems must comply with the substantive obligations set out in **Chapter\u202fIII, Section\u202f2** (risk management, data governance, technical documentation, record\u2011keeping, transparency, human oversight, accuracy, robustness, and cybersecurity) and undergo the appropriate conformity\u2011assessment procedure under **Article\u202f43** before being placed on the market or put into service."
+        },
+        {
+            "id": 16,
+            "sample": 3,
+            "query": "What are the four risk categories defined in the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "COMPLETE",
+            "grade_detail": "4/4",
+            "latency": 4.18,
+            "sources_count": 5,
+            "answer": "The EU AI Act is commonly described as distinguishing four risk categories:\n\n1. **Unacceptable risk** \u2013 practices that are prohibited outright (e.g., subliminal, manipulative or deceptive techniques, social scoring).  \n2. **High risk** \u2013 AI systems that fall under the high\u2011risk classification rules (e.g., safety components of products in Annex\u202fI or AI used in the areas listed in Annex\u202fIII).  \n3. **Limited risk** \u2013 AI systems subject to specific transparency obligations (e.g., informing users they are interacting with AI, marking synthetic media, disclosing deep\u2011fakes).  \n4. **Minimal risk** \u2013 all other AI systems that are not subject to specific obligations, with voluntary codes of conduct encouraged.\n\n*Note: Only \u201chigh\u2011risk\u201d is an explicit term used by the Regulation; the other three labels are a widely\u2011adopted summary of separate provisions.*"
+        },
+        {
+            "id": 17,
+            "sample": 3,
+            "query": "What constitutes a 'High-Risk' AI system under the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "UNGRADED_ANSWER",
+            "grade_detail": "",
+            "latency": 5.22,
+            "sources_count": 4,
+            "answer": "**High\u2011Risk AI systems under the EU AI Act**\n\nA\u202fhigh\u2011risk AI system is defined in **Article\u202f6** of the Regulation (EU)\u202f2024/1689.  According to the provided context, a system is classified as high\u2011risk when **either** of the following conditions is met:\n\n1. **Safety\u2011component or product linkage** \u2013 The AI system is a safety component of, or is itself, a product that falls under the legislation listed in **Annex\u202fI** and therefore requires a **third\u2011party conformity assessment** (Article\u202f6(1)).\n\n2. **Use in specific high\u2011risk sectors** \u2013 The AI system is employed in one of the domains enumerated in **Annex\u202fIII** (Article\u202f6(2)).  \n   *Note:* An AI system listed in Annex\u202fIII is **not** considered high\u2011risk if it can be demonstrated that it poses **no significant risk of harm** (e.g., because it performs only a narrow procedural task) \u2013 see Article\u202f6(3).\n\n**Obligations for high\u2011risk AI systems**\n\n- Must comply with the requirements set out in **Chapter\u202fIII, Section\u202f2** of the Act, which include:\n  - Risk management  \n  - Data governance  \n  - Technical documentation and record\u2011keeping  \n  - Transparency obligations to deployers  \n  - Human\u2011oversight measures  \n  - Accuracy, robustness and cybersecurity safeguards  \n\n- The provider must ensure that the system undergoes the **relevant conformity\u2011assessment procedure** prescribed in **Article\u202f43** before it is placed on the market or put into service (Article\u202f16(f)).  \n  - For most Annex\u202fIII areas (points\u202f2\u202fto\u202f8), the assessment is performed by **internal control** (Annex\u202fVI) and does **not** involve a notified body (Article\u202f43(2)).  \n  - For biometric systems (Annex\u202fIII, point\u202f1), the provider may use internal control if it applies harmonised standards or common specifications; otherwise, a **notified\u2011body assessment** under **Annex\u202fVII** is required (Article\u202f43(1)).  \n  - For products covered by the legislation in **Section\u202fA of Annex\u202fI**, the conformity\u2011assessment procedure required by the corresponding sectoral act applies (Article\u202f43(3)).  \n\nIn summary, a high\u2011risk AI system is one that either (a) is a safety\u2011critical component of a regulated product, or (b) is used in a sector listed in Annex\u202fIII, provided it presents a significant risk of harm. Such systems must meet the comprehensive risk\u2011management, transparency, and conformity\u2011assessment obligations detailed in the Act."
+        },
+        {
+            "id": 16,
+            "sample": 4,
+            "query": "What are the four risk categories defined in the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "COMPLETE",
+            "grade_detail": "4/4",
+            "latency": 4.16,
+            "sources_count": 5,
+            "answer": "The EU AI Act is commonly summarized as containing four risk categories:\n\n1. **Unacceptable risk** \u2013\u202fPractices that are prohibited outright (e.g., subliminal or deceptive techniques, social\u2011scoring).\u202f(Article\u202f5)\n\n2. **High risk** \u2013\u202fAI systems that are safety components of products listed in Annex\u202fI or that are used in the high\u2011risk areas listed in Annex\u202fIII.\u202fThese systems must meet the Chapter\u202fIII requirements and undergo a conformity\u2011assessment procedure.\u202f(Article\u202f6)\n\n3. **Limited risk** \u2013\u202fAI systems subject to specific transparency obligations, such as informing users they are interacting with AI and labeling synthetic audio, image, video or text.\u202f(Article\u202f50)\n\n4. **Minimal risk** \u2013\u202fAll other AI systems that are not covered by the above categories; they have no mandatory obligations beyond the general AI\u2011literacy duty and optional voluntary codes of conduct.\u202f(Article\u202f95)"
+        },
+        {
+            "id": 17,
+            "sample": 4,
+            "query": "What constitutes a 'High-Risk' AI system under the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "UNGRADED_ANSWER",
+            "grade_detail": "",
+            "latency": 4.95,
+            "sources_count": 4,
+            "answer": "**High\u2011Risk AI systems under the EU AI Act**\n\nA \u201chigh\u2011risk\u201d AI system is defined in **Article\u202f6** of the EU AI Act and is characterised by one (or more) of the following conditions:\n\n1. **Safety\u2011component or product linkage** \u2013 The AI system is a safety component of, or is itself, a product that falls under the legislation listed in **Annex\u202fI**. Such systems must undergo a **third\u2011party conformity assessment** as required by the corresponding product legislation (Article\u202f6(1)).\n\n2. **Use in high\u2011risk application areas** \u2013 The AI system is employed in any of the specific domains enumerated in **Annex\u202fIII** (e.g., biometric identification, critical infrastructure management, education, employment, law\u2011enforcement, migration, etc.). For most Annex\u202fIII areas (points\u202f2\u202fto\u202f8), the conformity assessment is performed by the provider through an **internal control** procedure (Annex\u202fVI) without a notified body (Article\u202f43(2)).  \n   - **Biometric systems** (Annex\u202fIII, point\u202f1) may use internal control if the provider applies harmonised standards or common specifications; otherwise, a **notified\u2011body assessment** (Annex\u202fVII) is required (Article\u202f43(1)).\n\n3. **Exclusion clause** \u2013 An AI system listed in Annex\u202fIII is **not** classified as high\u2011risk if it poses **no significant risk of harm**, for example because it performs a narrow, procedural task that does not affect safety or fundamental rights (Article\u202f6(3)).\n\n**Regulatory obligations for high\u2011risk AI systems**  \nHigh\u2011risk AI systems must comply with the requirements set out in **Chapter\u202fIII, Section\u202f2**, which include:\n- Risk\u2011management system  \n- Data\u2011governance and quality controls  \n- Technical documentation and record\u2011keeping  \n- Transparency obligations to the deployer  \n- Human\u2011oversight measures  \n- Accuracy, robustness and cybersecurity standards  \n\nAdditionally, the provider must ensure that the system undergoes the appropriate **conformity assessment procedure** before it is placed on the market or put into service (Article\u202f16(f)).  \n\nIn summary, a high\u2011risk AI system under the EU AI Act is any AI that is either a safety component of a regulated product or is used in one of the high\u2011impact sectors listed in Annex\u202fIII (subject to the significance\u2011of\u2011risk test), and therefore must satisfy the Act\u2019s stringent conformity\u2011assessment and compliance requirements."
+        },
+        {
+            "id": 16,
+            "sample": 5,
+            "query": "What are the four risk categories defined in the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "COMPLETE",
+            "grade_detail": "4/4",
+            "latency": 4.61,
+            "sources_count": 5,
+            "answer": "The EU AI Act does not contain a single, formally\u2011defined list of four risk categories.\u202fIn practice, the Regulation is commonly summarised as covering the following four groups:\n\n| Category (summary) | How the Act treats it |\n|--------------------|------------------------|\n| **Unacceptable risk** | Article\u202f5 lists \u201cprohibited AI practices\u201d that are banned outright (e.g., subliminal or manipulative techniques, social\u2011scoring). |\n| **High\u2011risk** | Article\u202f6 defines \u201chigh\u2011risk\u201d AI systems (those that are safety components of products in Annex\u202fI or are used in the sectors listed in Annex\u202fIII). These systems must meet the Chapter\u202fIII requirements (risk management, data governance, technical documentation, transparency, human oversight, accuracy, robustness, cybersecurity) and undergo a conformity\u2011assessment procedure under Article\u202f43. |\n| **Limited risk** | Article\u202f50 imposes transparency obligations (e.g., informing users they are interacting with AI, marking synthetic media, disclosing deep\u2011fakes). |\n| **Minimal risk** | All other AI systems fall under this group; they have no specific obligations, though Article\u202f95 encourages voluntary codes of conduct and Article\u202f4 applies an AI\u2011literacy duty to all providers and deployers. |\n\n**Important clarification:**\u202fOnly \u201chigh\u2011risk\u201d is an explicit term used by the Regulation itself.\u202fThe labels \u201cunacceptable,\u201d \u201climited,\u201d and \u201cminimal\u201d are commonly\u2011used summaries of the corresponding provisions, but they are not presented in the Act as a formal four\u2011category taxonomy."
+        },
+        {
+            "id": 17,
+            "sample": 5,
+            "query": "What constitutes a 'High-Risk' AI system under the EU AI Act?",
+            "outcome": "ANSWERED",
+            "grade": "UNGRADED_ANSWER",
+            "grade_detail": "",
+            "latency": 5.27,
+            "sources_count": 4,
+            "answer": "**High\u2011Risk AI systems under the EU AI Act are defined in Article\u202f6 as follows:**\n\n1. **Safety\u2011component or product linkage** \u2013 The AI system is a safety component of, or is itself, a product that falls under the legislation listed in **Annex\u202fI** and therefore requires a **third\u2011party conformity assessment** (Article\u202f6(1)).\n\n2. **Use in specified high\u2011risk sectors** \u2013 The AI system is employed in any of the areas enumerated in **Annex\u202fIII** (e.g., biometric identification, critical infrastructure management, education, employment, law\u2011enforcement, etc.) (Article\u202f6(2)).  \n\n   *Note:* An Annex\u202fIII system is excluded from the high\u2011risk category only if it **poses no significant risk of harm**, such as when it performs a narrow procedural task (Article\u202f6(3)).\n\n3. **Compliance obligations** \u2013 High\u2011risk AI systems must satisfy the requirements set out in **Chapter\u202fIII, Section\u202f2**, which include:\n   - Risk\u2011management and data\u2011governance measures  \n   - Comprehensive technical documentation and record\u2011keeping  \n   - Transparency obligations toward deployers  \n   - Human\u2011oversight provisions  \n   - Guarantees of accuracy, robustness and cybersecurity  \n\n4. **Conformity\u2011assessment procedure** \u2013 The provider must ensure that the system undergoes the appropriate **conformity\u2011assessment procedure under Article\u202f43** before being placed on the market or put into service (Article\u202f16(f)).  \n   - For most Annex\u202fIII areas (points\u202f2\u20118), the assessment is performed **internally** (Annex\u202fVI) without a notified body (Article\u202f43(2)).  \n   - For biometric systems (Annex\u202fIII, point\u202f1), the provider may use **internal control** if harmonised standards or common specifications are applied; otherwise, a **notified\u2011body assessment** (Annex\u202fVII) is required (Article\u202f43(1)).  \n   - For products covered by Section\u202fA of Annex\u202fI, the conformity\u2011assessment procedure required by the corresponding product legislation applies (Article\u202f43(3))."
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 # Risk-tiers card: say who carries out the conformity assessment (v13.1)
 
-**Status: EXECUTED 2026-11-22 (owner: "Execute"; E1–E3 as recommended), steps 1–5 done (§9); Groq run waits for the merge.** Drafted 2026-11-21 (GOVERNANCE.md §A). Comes from
+**Status: COMPLETE. EXECUTED 2026-11-22 (owner: "Execute"; E1–E3 as recommended), steps 1–5 (§9); run 2026-12-05, steps 6–8 (§10): outcome A.** Report: `docs/reports/RAG_Benchmark_Report_v13.1.md`. Drafted 2026-11-21 (GOVERNANCE.md §A). Comes from
 owner decision **D5 (a)** on 2026-11-21 ("I go with A. Draft the card fix"): keep v13, and fix
 the one card gap behind v13's conformity-assessment slips as its own one-variable change.
 Parent: `Golden_Reference_Correction_refactor.md` (v13). Evidence: `RAG_Benchmark_Report_v13.md`,
@@ -209,3 +209,16 @@ cards remain as they are on `main` today.
    test (was `eb4c6411…`); readiness 6/6 on both (audit chain 6/6, PII active).
 5. **PR:** committed by the bot to PR #11's branch (docs + this change in one merge, to avoid a
    stacked PR). The run (§6 steps 6–8) needs it on `origin/main` first.
+
+## 10. Execution record, part 2 (2026-12-05, Saturday; Groq)
+
+PR #11 merged 2026-11-23 (`598f8b8`). The run moved from 11-28 to 12-05 (owner unwell).
+
+6. **Pre-flight:** checkout = `origin/main` (`b14c329`); `golden_mappings.json` SHA-256
+   `a45ad960…` in the repo and the dev container; readiness 6/6; Groq probe 999/1000, 89 tokens.
+7. **Run** (§5): 10/10, 0 errors, 13:10–13:14 EST. `audit_logs` rows 544–553: #16 one
+   verified-reference block, #17 two; the marker "does not involve a notified body" in 10 of 10.
+8. **Read** against §5 and §2: row 1 **0 of 10** (was 2 of 6); row 2: 4 of 5 #17 answers give
+   the routes, all correct; row 3 **5 of 5**; row 4 **0**; row 5 absent 5 of 5. **Outcome A.**
+   Outside row 4's scope: #17 s2 and s3 summary lines invert Art. 6(3) (bodies correct), and the
+   card's unchanged 6(3) sentence omits the profiling override; owner decision **F1** in the report.
