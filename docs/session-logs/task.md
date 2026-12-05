@@ -24,6 +24,7 @@
 - [x] Owner merged PR #12 (`cf980bb`); first `main` run 7/7 green. E5: attestations name `grc-backend` at the CI-built image ID `sha256:9980f2f7…` (draft §12 row 54); laptop image ID differs, as expected.
 - [ ] Phase 2 question: attest the frontend image too (scanned, not attested today).
 - [x] ~~By 2026-12-15: nginx digest bump~~ **DONE 2026-12-05** (owner "Execute", G1–G3): nginx 1.31.10, CRITICAL gate red→green, T02 → Closed list, dev frontend rebuilt + verified. `Frontend_Base_Digest_refactor.md`, row 55.
+- [x] PR #16 merged 2026-12-05 (`6589398`, owner's account). Owner's QA pass the same day: corrected the backend comparison (first run against the db-migrate image by mistake; same result) and, on the owner's go, `Dockerfile.frontend` line 2, which said "Dependabot proposes bumps" though no `dependabot.yml` exists yet (Phase 2).
 - [ ] Small follow-up (own change, red test first): `**/.pytest_cache/` in `.dockerignore` (local backend builds copy `backend/.pytest_cache/`).
 - [ ] By 2026-12-31: two public historical passwords onto the startup deny-list, failing test first (row 41).
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
