@@ -6,12 +6,18 @@ docs/refactors/Security_Hardening_refactor.md (S4/S5).
 """
 from core.config import settings
 
-# Every password value that has ever been public: the placeholders in config.py
-# and the defaults hard-coded in this repo's tests and legacy compose file before
-# 2026-10-25. Rejecting them is what makes the rotation stick.
+# Every password value FOUND public in this repo: config.py's placeholder, plus every
+# value the full-history gitleaks scan of 2026-11-30 found (register G01-G16 in
+# docs/security/accepted-findings.md; two were missing until 2026-12-05). Rejecting them is
+# what makes the 2026-10-25 rotation stick. Kept as plain strings on purpose: the startup
+# account scan in main.py bcrypt-checks stored hashes against these values, which needs the
+# values themselves. tests/test_security_config.py checks this list against the scan's
+# inventory (fingerprints only), so a value missing from it turns the unit job red.
 KNOWN_PUBLIC_PASSWORDS = frozenset({
     "CHANGE-ME-SET-IN-ENV",
     "grc-admin-2026", "grc-admin-new-2026", "grc-analyst-2026", "grc-viewer-2026",
+    "grc-admin-final-2026",  # April admin password (IAM tests, f3db1ca, 2026-04-04); added 2026-12-05
+    "your-jwt-secret-here",  # old .env.example placeholder (b252ee4); added 2026-12-05
 })
 JWT_PLACEHOLDER = "CHANGE-ME-IN-PRODUCTION-USE-A-REAL-SECRET"
 MIN_PASSWORD_LEN = 12

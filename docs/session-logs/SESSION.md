@@ -1,3 +1,25 @@
+# Session Log — 2026-12-05 (night; no Groq): deny-list completed (register G03/G04/G08/G13/G14)
+
+The owner merged PR #16 and PR #17 (`3ded01b`; both `main` runs 7/7 green), then: "let's do the
+deny-list fix next". Draft first (`Deny_List_Completion_refactor.md`) with the inventory gathered
+before any edit: every `assigned-password` finding in `.gitleaksignore` read back from its commit
+(values never printed, only fingerprints and locations): 6 distinct values, exactly the 2 from
+pipeline row 41 missing (the April admin password and an old `.env.example` placeholder). The
+pre-execution review re-checked completeness (32 of 32 password fingerprints yielded a value) and
+why the list must stay plain strings (H1: the startup account scan bcrypt-checks stored hashes
+against it). **"…if everything is accurate according to best practice, then Go-ahead and Execute."**
+Red first: a new unit test holds the inventory as PBKDF2 fingerprints and failed naming both by
+commit; both values added by script from history; green (3 files, 81 passed). Local gitleaks:
+planted control caught; only the pre-existing G16 line in the changed files. Dev backend rebuilt
+with `--no-deps`: healthy, readiness 6/6, `security_events` unchanged, no `PUBLIC_PASSWORD_DETECTED`,
+no account flagged (H2). Test-stack backend image rebuilt, not started. Register rows → 2027-11-30
+(H3); pipeline row 56. **Found while writing the record:** the startup account scan has no test
+and no recorded run where it fired, so "no event" shows no match, not that the scan works; a first
+draft of the record said otherwise and was corrected before commit. Raised as the owner's call.
+Branch `security/deny-list-completion`, bot PR.
+
+---
+
 # Session Log — 2026-12-05 (evening; no Groq): PR #15 merged, F1 (a), nginx digest bumped (T02 closed)
 
 The owner merged PR #15 from their own account and chose **F1 (a)**. Then: "let's do the nginx

@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-05 evening (Sat): **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-05 evening (Sat): **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR from `security/deny-list-completion` awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -128,7 +128,7 @@ during execution, including the PII outage: §11 rows 15–24.
 
 **Next:** 1 and 2 are done (PR #12 merged 2026-11-30). **3 and 4 are independent of each other;
 3's items are unblocked** (Saturday's run is done, 12-05); ~~the nginx bump is the first deadline
-(12-15)~~ **nginx done 12-05; the deny-list (12-31) is now the first deadline**. 4 can start any
+(12-15)~~ ~~the deny-list (12-31)~~ **nginx and deny-list done 12-05; PyJWT (2027-01-15) is now the first deadline**. 4 can start any
 weekday.
 1. ~~D1a~~ **DONE 2026-10-28.** The AI now acts on GitHub as **`Grcbot2026`** (write, not admin;
    classic token, regenerated 2026-11-01, **expires 2027-01-31**). The owner's admin login is gone from this machine (**logged out 2026-11-01**), so
@@ -153,8 +153,11 @@ weekday.
      register T02 closed, dev frontend rebuilt. 13 HIGH remain (base image) → dependency draft.
      Small follow-up found: `backend/.pytest_cache/` leaks into locally built backend images
      (`.dockerignore` matches it at the root only); use `--no-deps` for single-service rebuilds;
-   - **by 2026-12-31:** add the two public historical passwords to the startup deny-list, failing
-     test first (row 41; one was the April admin password);
+   - ~~**by 2026-12-31:** add the two public historical passwords to the startup deny-list;~~
+     **DONE 2026-12-05** (`Deny_List_Completion_refactor.md`, row 56): failing test first (holds
+     the history inventory as fingerprints), list 5 → 7, register rows → 2027-11-30, dev backend
+     rebuilt (`--no-deps`), no seeded account matched. Follow-up found: the startup account scan
+     has **no test and no recorded firing**; a unit test with a throwaway hash is the owner's call;
    - **by 2027-01-15:** PyJWT replaces `python-jose` (CRITICAL, no fix; row 36);
    - dependency-remediation draft: 32 HIGH-with-fix Python + 8 npm (`python-multipart` path
      traversal first), Node 20 EOL (rows 35, 44); then HIGH-with-fix becomes blocking (D6a).
