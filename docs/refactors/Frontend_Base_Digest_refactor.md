@@ -104,10 +104,14 @@ local cache. Reverting puts the CRITICAL back, and T02's entry must come back wi
 6. **Found on the way, not fixed here:**
    - `docker compose up -d --build frontend` **also rebuilt the backend**, because `up --build`
      builds every service it starts, dependencies included. Not intended. Checked: every layer
-     but `COPY backend/` is the same cached layer (dependencies, models, base); `/app` file hashes
-     against the 2026-11-22 image differ only in `requirements-ci.txt` (added by PR #12, not
-     installed) and `.pytest_cache/`; mapping hash still `a45ad960…`; audit chain 6/6. So the
-     running backend's code is the one v13.1 measured. Next time: `--no-deps` for a single-service
+     but `COPY backend/` is the same cached layer (dependencies, models, base: the first ten layer
+     IDs match); `/app` file hashes against the previous backend image (`191ec8ff…`, compose
+     service `backend`, built 2026-11-22 for v13.1) differ only in `requirements-ci.txt` (added by
+     PR #12, `1d165a8`; the Dockerfile installs only `requirements.txt`) and `.pytest_cache/`;
+     mapping hash still `a45ad960…`; audit chain 6/6. So the running backend's code is the one
+     v13.1 measured. *QA correction, same day:* the first comparison was run, by mistake, against
+     `54ca7963…`, the 11-22 **db-migrate** image (identified by its compose label). Re-run against
+     the backend image: same result, and the two 11-22 images' `/app` contents are identical. Next time: `--no-deps` for a single-service
      rebuild.
    - **`.dockerignore`'s `.pytest_cache/` only matches at the repo root**, so
      `backend/.pytest_cache/` from a local test run (test names and a last-failed list, ~28 kB, no

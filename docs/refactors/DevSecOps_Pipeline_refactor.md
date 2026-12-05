@@ -427,7 +427,7 @@ installs a 17-package hashed subset; a `policy` test file guards the workflow it
 - **D6, day-one vulnerability rule.**
   **(a) Recommended:** every CRITICAL blocks unless accepted in writing with an expiry; HIGH is
   reported until the remediation draft lands, then HIGH-with-fix blocks. Today that means ~~one
-  acceptance~~ two (`python-jose`, expiry 2027-01-15; `brotli-libs` in the frontend image, expiry 2026-12-15, row 47).
+  acceptance~~ two (`python-jose`, expiry 2027-01-15; `brotli-libs` in the frontend image, expiry 2026-12-15, row 47; **closed 2026-12-05, row 55**: one acceptance left).
   **(b) The original rule:** CRITICAL-with-fix blocks, HIGH blocks after a week. `python-jose`
   passes silently, and a week later every PR is red until 40 findings are fixed.
   **(c) Strict:** HIGH-with-fix blocks now. Every PR is red, Saturday's included.
