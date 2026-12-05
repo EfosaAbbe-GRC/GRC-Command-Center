@@ -1,3 +1,28 @@
+# Session Log — 2026-12-05 (Saturday; Groq): v13.1 run, outcome A
+
+The owner: "let's get to work with the benchmark". Pre-flight green: checkout = `origin/main`
+(`b14c329`), mapping hash `a45ad960…` in repo and container, readiness 6/6, Groq 999/1000, only the
+four `grc-*` containers up. Run `GRC_BENCH_ONLY=16,17 GRC_BENCH_REPEAT=5
+GRC_BENCH_LABEL=v13_1_after`: 10/10, 0 errors, 13:10–13:14 EST. `audit_logs` 544–553 (read as
+`grc_app`): the new sentence reached the model in 10 of 10 contexts. Every answer read in full:
+the "notified body / third party for all high-risk systems" error **0 of 10** (v13: 2 of 6), #16
+COMPLETE 5/5, no new error in the changed sentences, 4 of 5 #17 answers give the Art. 43 routes
+correctly → **outcome A**. Checked against the Regulation on the way (p54): #17 s2 and s3 end with
+summaries that make Art. 6(3)'s exception a condition ("provided it presents a significant risk of
+harm"), bodies correct; outside row 4's scope as written, so reported as a lead rather than
+counted. Read broadly ("Annex III routes"), row 4 would trip at 2 of 5, though a revert wouldn't
+touch the 6(3) sentence; the reading is put to the owner, not settled by the AI. The card's
+unchanged 6(3) sentence omits the profiling override and 6(4): owner decision **F1** (recommended:
+keep v13.1, queue a one-variable 6(3) card edit after v14). Report `RAG_Benchmark_Report_v13.1.md`;
+archive in `docs/reports/`. Docs-only **PR #15**, 10/10 checks green. The owner asked for a review
+before merging: every claim re-checked against its source (log control for the 0-401/0-429 claim,
+tier-1 quotes re-extracted, v13 card and answers re-read); corrections made in the same PR (row 4
+scope disclosed as an interpretation with option (c); token figure marked as an estimate; three
+uncounted nits listed; a misplaced CLAUDE.md line). The register-dated pipeline items are now
+unblocked (nginx digest by 12-15 first).
+
+---
+
 # Session Log — 2026-11-30 (evening; no Groq used): PR #12 merged, E5 recorded
 
 The owner merged PR #12 in the browser (`cf980bb`). The first `main` run went 7/7 green and was the

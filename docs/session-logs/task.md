@@ -4,6 +4,15 @@
 
 ---
 
+## ✅ 2026-12-05 — v13.1 run: outcome A (error family 0 of 10; #16 COMPLETE 5/5)
+
+- [x] Pre-flight: checkout = `origin/main` (`b14c329`), mapping hash `a45ad960…` repo = container, readiness 6/6, Groq 999/1000.
+- [x] Run `GRC_BENCH_ONLY=16,17` × 5: 10/10, 0 errors. `audit_logs` 544–553: new sentence in 10/10 contexts; #16 one block, #17 two.
+- [x] Checklist (draft §5): row 1 **0 of 10**, row 3 **5/5**, row 4 **0** → **outcome A**. Row 2: 4 of 5 #17 answers give the Art. 43 routes, all correct. `RAG_Benchmark_Report_v13.1.md`; archive `rag_benchmark_repeats_v13_1_after.json`.
+- [ ] **Owner: F1** — #17 s2/s3 summary lines invert Art. 6(3) (2 of 5, bodies correct; outside row 4's scope as written — read broadly it would trip, but a revert doesn't touch 6(3)); the card's 6(3) sentence omits the profiling override + 6(4). Recommended (a): keep v13.1, queue a one-variable 6(3) card edit after v14. (b) leave for v15; (c) revert.
+- [ ] Owner: merge **PR #15** (docs + archive only).
+- [ ] Next pre-registration: state whether the new-error row covers only the changed sentences or any new error in answers that got the changed card, with a threshold for each.
+
 ## ✅ 2026-11-30 — DevSecOps pipeline Phase 1 EXECUTED (PR #12, merged 2026-11-30)
 
 - [x] Draft re-verified against the repo (§12 rows 32–40), same-day QA pass (rows 41–47, six claims corrected in place), executed (rows 48–50). Owner's go: D6a (two acceptances), D7a.
@@ -13,7 +22,7 @@
 - [x] E4: Trivy 0.76.2 Sigstore signature verified (negative control rejected).
 - [x] Owner merged PR #12 (`cf980bb`); first `main` run 7/7 green. E5: attestations name `grc-backend` at the CI-built image ID `sha256:9980f2f7…` (draft §12 row 54); laptop image ID differs, as expected.
 - [ ] Phase 2 question: attest the frontend image too (scanned, not attested today).
-- [ ] By 2026-12-15: nginx digest bump (frontend CRITICAL `brotli-libs`). After Sat 12-05's run.
+- [ ] By 2026-12-15: nginx digest bump (frontend CRITICAL `brotli-libs`). Unblocked: Sat 12-05's run is done.
 - [ ] By 2026-12-31: two public historical passwords onto the startup deny-list, failing test first (row 41).
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
 - [ ] Dependency-remediation draft (32 HIGH-with-fix Python, 8 npm, Node 20 EOL); then HIGH-with-fix blocks.
@@ -37,7 +46,7 @@
 - [x] D5 decided (a) by the owner, 2026-11-21.
 - [x] **Drafted v13.1:** `Risk_Tiers_Conformity_refactor.md` (risk-tiers card says who carries out the conformity assessment, Art. 43(1)–(3), 16(f); tier-1 checked; E1–E3 for the owner).
 - [x] **EXECUTED v13.1 Sun 11-22** (owner "Execute"; E1–E3 as recommended): test red → data → green (pytest 307/6, no Groq tests) → both backends rebuilt (hash `a45ad960…`) → committed to PR #11's branch. Draft §9.
-- [ ] **Owner: merge PR #11.** Then the weekend run `GRC_BENCH_ONLY=16,17` × 5 → `RAG_Benchmark_Report_v13.1.md`.
+- [x] ~~**Owner: merge PR #11.**~~ Merged 2026-11-23. Weekend run done **Sat 12-05** (moved from 11-28): outcome A, see the 12-05 heading.
 
 See the v13 items at the end of the v12 entry below (same draft).
 
