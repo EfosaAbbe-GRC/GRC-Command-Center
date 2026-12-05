@@ -106,7 +106,7 @@ and the 6(4) documentation duty. It also makes "narrow procedural task" an examp
 where the Regulation makes conditions (a)–(d) the gate. No answer got profiling wrong today (none
 mentioned it), so this is an omission in a verified card, not an error the answers copied.
 
-### F1 — owner decision: what to do about Art. 6(3)
+### F1 — owner decision: what to do about Art. 6(3) — **decided (a), 2026-12-05**
 
 - **(a) Recommended: keep v13.1 (outcome A), and queue a one-variable precision edit to the card's
   6(3) sentence** ("by derogation… only where one of the conditions in Art. 6(3)(a)–(d) is met;
@@ -140,8 +140,11 @@ v13.1: "routes").
 
 ## Next
 
-1. **Owner:** F1 (a), (b) or (c).
+1. ~~**Owner:** F1 (a), (b) or (c).~~ **Decided (a), 2026-12-05** (owner, after merging PR #15):
+   keep v13.1; the 6(3) card edit gets its own draft, queued after v14, with row 4's scope stated
+   explicitly.
 2. As queued: **v14** GDPR PDF re-extract + re-ingest; **v15** list-only instruction; then #21
    penalties, #49 grader check (D3), and F1's card edit if (a).
-3. Not Groq: the register-dated pipeline items (nginx digest by 12-15, deny-list by 12-31, PyJWT by
-   2027-01-15), which waited for this run.
+3. Not Groq: the register-dated pipeline items (~~nginx digest by 12-15~~ **done 12-05**,
+   `Frontend_Base_Digest_refactor.md`; deny-list by 12-31, PyJWT by 2027-01-15), which waited for
+   this run.

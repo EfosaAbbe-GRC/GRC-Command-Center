@@ -35,4 +35,14 @@ vulnerability ID and *Scope* where it was found.
 | G15 | gitleaks | `8758286` | `backend/tests/smoke_test.py` | Efosa | Password from before the 2026-10-25 rotation; every account was rotated that day and this value is on the startup deny-list (`KNOWN_PUBLIC_PASSWORDS`), so the backend refuses it. Public in history; rewriting history wouldn't un-publish it (lines 398; assigned-password) | 2027-11-30 |
 | G16 | gitleaks | `43cefc9` | `backend/tests/test_security_config.py` | Efosa | Password from before the 2026-10-25 rotation; every account was rotated that day and this value is on the startup deny-list (`KNOWN_PUBLIC_PASSWORDS`), so the backend refuses it. Public in history; rewriting history wouldn't un-publish it (lines 50; assigned-password) | 2027-11-30 |
 | T01 | trivy | `CVE-2026-85394` | `python-jose` 3.5.0 (backend lock and image) | Efosa | CRITICAL algorithm confusion in the JWT library; **no fixed version exists** (last release 2025-05-28). `auth.py` uses one HMAC secret and a fixed `algorithms` list, so likely not exploitable here; to be verified, and the library replaced with PyJWT, in its own draft (§12 row 36) | 2027-01-15 |
-| T02 | trivy | `CVE-2026-111497` | `brotli-libs` (frontend image, `nginx:alpine` pinned 2026-10-26) | Efosa | CRITICAL with a fix available: a **deferral**, not a risk acceptance. Fix = bump the `nginx:alpine` digest, first runtime change after the 2026-12-05 benchmark run (§12 row 47) | 2026-12-15 |
+
+## Closed
+
+Exceptions that no longer apply, kept for the audit trail. Listed here, not in the table above,
+because every table row is an active exception and must carry a future expiry.
+
+- **T02** · trivy · `CVE-2026-111497` · `brotli-libs` in the frontend image (`nginx:alpine` pinned
+  2026-10-26) · owner Efosa · was a deferral (fix available) due 2026-12-15 · **closed
+  2026-12-05**: `nginx:alpine` digest bumped to the 2026-12-05 build (nginx 1.31.10, Alpine 3.24.4,
+  `brotli-libs` fixed), entry removed from `.trivyignore.yaml`. Evidence:
+  `docs/refactors/Frontend_Base_Digest_refactor.md`.

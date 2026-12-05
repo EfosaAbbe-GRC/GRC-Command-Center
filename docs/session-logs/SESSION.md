@@ -1,3 +1,22 @@
+# Session Log — 2026-12-05 (evening; no Groq): PR #15 merged, F1 (a), nginx digest bumped (T02 closed)
+
+The owner merged PR #15 from their own account and chose **F1 (a)**. Then: "let's do the nginx
+bump". Draft first (`Frontend_Base_Digest_refactor.md`), with the evidence gathered before any edit:
+Trivy 0.76.2 (checksum-verified, CI version) on saved images: the pinned base (nginx 1.31.8, Alpine
+3.24.3) fails the CRITICAL gate without T02, today's `nginx:alpine` build (1.31.10, 3.24.4, digest
+`7fc0fb4a…`) passes, HIGH 23 → 13; `nginx -t` ok on both. **"Execute, G1–G3 as recommended."**
+Dockerfile pin + comment, T02 out of `.trivyignore.yaml`, register T02 → new **Closed** list (a
+closed table row would trip the expiry test on 12-16); unit 34/34; dev frontend rebuilt: healthy,
+`/` 200, readiness 6/6 through nginx's proxy; built image: secret + CRITICAL gates pass, 13 HIGH
+from the base (G2: dependency draft). **Unplanned:** `up --build frontend` also rebuilt the backend
+(dependencies are built too). Checked rather than assumed: only the `COPY backend/` layer differs,
+and only by `requirements-ci.txt` and a local `.pytest_cache/` (`.dockerignore` matches it at the
+root only), so the running code is the one v13.1 measured; small follow-up queued. Same PR carries
+the F1 decision and PR #15's merge into the v13.1 report, HANDOFF and task.md (HANDOFF's date line
+compacted, per its own rule).
+
+---
+
 # Session Log — 2026-12-05 (Saturday; Groq): v13.1 run, outcome A
 
 The owner: "let's get to work with the benchmark". Pre-flight green: checkout = `origin/main`
