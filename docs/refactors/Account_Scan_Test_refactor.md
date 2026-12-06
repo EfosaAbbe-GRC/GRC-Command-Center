@@ -1,6 +1,6 @@
 # Startup account scan: prove it works (test + one positive control)
 
-**Status: EXECUTED 2026-12-06** (owner's "Execute J1 and J2 as recommended"; record in §6; GOVERNANCE.md §A). Parent:
+**Status: EXECUTED 2026-12-06** (owner's "Execute J1 and J2 as recommended"; record in §6; review gap closed by K (a), §8; GOVERNANCE.md §A). Parent:
 `Deny_List_Completion_refactor.md` §6 (limit found while writing its record); owner's "yes" to a
 test, 2026-12-05. Shift-left: failing tests before the change, a mutation check to show the tests
 can fail, and one real positive control.
@@ -127,8 +127,8 @@ and writes the event without the value. The unit tests fail if the logic breaks,
 stops calling the scan or passes it another verify. **They don't catch `lifespan` handing the scan
 an empty or short account list** (found in the owner-requested review, 2026-12-06: with the
 `seeded_accounts.append(account)` line removed, all 57 tests in the file stay green, and the scan
-would silently check nothing). J1 showed the real list is passed today; closing the gap is the
-owner's call (§7).
+would silently check nothing). J1 showed the real list is passed today; closed the same day by
+K (a), §8.
 It still covers only the three seeded accounts (§4 of the parent draft), and the real-bcrypt path is
 proven once, not on every PR (J2).
 
@@ -152,4 +152,25 @@ passed. Options for the owner:
 - **K (b). Text test only.** Assert the `append` line is in `lifespan`. Catches this exact edit,
   not a broken query; brittle.
 - **K (c). Leave it**, recorded here as a known limit (J1 proved today's list).
+
+**Owner's decision: "Execute K(a) as recommended"** (2026-12-06).
+
+## 8. Execution record, K (a): the scan fails closed (2026-12-06)
+
+`flag_public_password_accounts` now also takes the seeded usernames and, before checking anything,
+raises unless it was handed each of them exactly once. The message names accounts only (missing,
+unexpected, duplicated), never a hash or a value. `lifespan` builds one `seeded_usernames` tuple and
+uses it for both the lookup loop and the call, so they can't drift apart.
+
+| Step | Result |
+| --- | --- |
+| Red | 4 new tests (empty list, one missing, a duplicate standing in for a missing one, an unexpected account; nothing gets scanned in any of them) plus the strengthened wiring test: **14 failed** (the existing scan tests too, since the signature changed), 47 passed |
+| Green | The 3 files: **95 passed**. CI unit command locally: **233 passed, 1 skipped, 5 deselected** |
+| Mutation check | Guard removed → 4 failed; guard only checks "not empty" → 3 failed; `lifespan` passes names other than the lookup's tuple → 1 failed; lookup loop stops iterating that tuple → 1 failed. Files restored byte for byte, green |
+| **Runtime proof (test stack)** | Rebuilt on this code. **Normal boot passes the guard:** healthy, "Application startup complete", no refusal, no new event, all accounts unflagged. **§7's break, live:** the `append` line removed in the running container (`docker cp` of a mutated `main.py`), restart → `RuntimeError: Startup account scan refused: … (missing: ['admin', 'analyst', 'viewer'] …)`, "Application startup failed. Exiting.", restart loop, never healthy. Recreated from the unmodified image: code matches the repo (`main.py` hash equal), healthy, readiness 6/6, no new event. Test stack stopped |
+| Dev backend | `up -d --build --no-deps backend`: image `bd83ebc2d561`, deployed `main.py` and `security_config.py` match the repo, healthy, "Application startup complete", no refusal, 0 `PUBLIC_PASSWORD_DETECTED`, no account flagged, readiness 6/6 |
+
+**What changed for a running system:** only if the account lookup is broken. Then the backend
+refuses to start, like the other startup guards in `security_config.py` (config and database
+posture), instead of running a scan that checks nothing.
 

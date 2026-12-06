@@ -98,13 +98,16 @@ async def lifespan(app):
                 detail="Account password is a publicly known value; forced change at next login"))
             logger.error("Security: account uses a publicly known password; forced reset", user=uname)
 
+        # The scan refuses to start unless it sees all three accounts (fails closed, K (a)).
+        seeded_usernames = (settings.ADMIN_USERNAME, settings.ANALYST_USERNAME, settings.VIEWER_USERNAME)
         seeded_accounts = []
-        for uname in (settings.ADMIN_USERNAME, settings.ANALYST_USERNAME, settings.VIEWER_USERNAME):
+        for uname in seeded_usernames:
             result = await session.execute(select(UserModel).where(UserModel.username == uname))
             account = result.scalar_one_or_none()
             if account:
                 seeded_accounts.append(account)
-        flag_public_password_accounts(seeded_accounts, verify_password, record_public_password_event)
+        flag_public_password_accounts(seeded_accounts, verify_password, record_public_password_event,
+                                      seeded_usernames)
         await session.commit()
 
         # Seed Strategic Policy Engine (IAM-09)

@@ -12,7 +12,16 @@ stack, the viewer's stored hash was saved, replaced with the app's own hash of o
 forced to change, no value in event or log. Restored: no new event, the viewer logs in with its
 real password, readiness 6/6; test stack stopped. Dev backend rebuilt `--no-deps`: no event, no
 flag. `Security_Hardening_refactor.md` §S5's "CRITICAL"/`set_must_change_password` wording
-annotated as built. Pipeline row 57. Bot PR from `security/account-scan-test`.
+annotated as built. Pipeline row 57. Bot **PR #19**.
+
+**Pre-merge review** (owner's request): extraction confirmed identical, dev confirmed running the
+committed code; one gap found by a sixth break: with the lookup's `append` removed, every test
+stayed green and the scan would check nothing. The record had overclaimed ("the tests fail if the
+wiring breaks") and was corrected. **"Execute K(a) as recommended":** the scan now fails closed
+unless it sees each seeded account exactly once (one tuple feeds both the lookup and the check).
+Red (14) → green (95; CI unit 233), four mutations red. On the test stack a normal boot passes, and
+the same break injected into the running container stops the backend from starting with
+`Startup account scan refused`; recreated from the image, healthy. Dev rebuilt, no event. Row 58.
 
 ---
 

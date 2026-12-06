@@ -68,10 +68,12 @@ def _fake_verify(plain, hashed):
     return hashed == f"fake-hash:{plain}"
 
 
-def _scan(accounts):
+def _scan(accounts, expected=None):
     from core.security_config import flag_public_password_accounts
     events = []
-    flagged = flag_public_password_accounts(accounts, _fake_verify, events.append)
+    if expected is None:
+        expected = [a.username for a in accounts]
+    flagged = flag_public_password_accounts(accounts, _fake_verify, events.append, expected)
     return flagged, events
 
 
@@ -99,13 +101,40 @@ def test_account_scan_flags_only_the_matching_account():
     assert [a.must_change_password for a in accounts] == [False, True, False]
 
 
-def test_startup_runs_the_account_scan_with_the_real_verify():
+# Fail closed (owner decision K (a), 2026-12-06): a scan handed an empty or short account list
+# would check nothing and stay silent, and no unit test can see the database lookup that builds
+# the list. So the scan refuses to run unless it got exactly the seeded accounts.
+@pytest.mark.parametrize("present", [[], ["admin", "analyst"], ["admin", "admin", "analyst"]])
+def test_account_scan_refuses_an_incomplete_account_list(present):
+    accounts = [_account(u, GOOD_PW) for u in present]
+    with pytest.raises(RuntimeError, match="account scan") as exc:
+        _scan(accounts, expected=["admin", "analyst", "viewer"])
+    assert "viewer" in str(exc.value)                 # names what's missing
+    assert "fake-hash" not in str(exc.value)          # never a stored hash
+    assert all(a.must_change_password is False for a in accounts)  # nothing scanned
+
+
+def test_account_scan_refuses_an_unexpected_account():
+    accounts = [_account(u, GOOD_PW) for u in ("admin", "analyst", "intruder")]
+    with pytest.raises(RuntimeError, match="intruder"):
+        _scan(accounts, expected=["admin", "analyst", "viewer"])
+
+
+def _lifespan_source():
     # main.py can't be imported without the full stack, so read it as text (as test_repo_policy does).
     from pathlib import Path
     main = (Path(__file__).resolve().parents[1] / "main.py").read_text(encoding="utf-8")
-    lifespan = main.split("async def lifespan", 1)[1].split("\nasync def ", 1)[0].split("\ndef ", 1)[0]
+    return main.split("async def lifespan", 1)[1].split("\nasync def ", 1)[0].split("\ndef ", 1)[0]
+
+
+def test_startup_runs_the_account_scan_with_the_real_verify():
+    lifespan = _lifespan_source()
     assert "flag_public_password_accounts(" in lifespan
-    assert "verify_password" in lifespan.split("flag_public_password_accounts(", 1)[1].split(")", 1)[0]
+    call = lifespan.split("flag_public_password_accounts(", 1)[1].split(")", 1)[0]
+    assert "verify_password" in call
+    # The expected names are the same tuple the lookup loop iterates over.
+    assert "seeded_usernames" in call
+    assert "for uname in seeded_usernames:" in lifespan
 
 
 @pytest.mark.parametrize("pw, reason", [

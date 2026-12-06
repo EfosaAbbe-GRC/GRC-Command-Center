@@ -36,12 +36,26 @@ def password_problem(pw: str) -> str | None:
     return None
 
 
-def flag_public_password_accounts(accounts, verify, record_event) -> list[str]:
+def flag_public_password_accounts(accounts, verify, record_event, expected_usernames) -> list[str]:
     """Startup account scan (2026-10-25 hardening, S5): seeding never touches existing accounts,
     so one created with a publicly known password keeps it. For each account whose stored hash
     verifies against a listed value: force a change at next login and record one event, by
     username only, never the value. Returns the flagged usernames. main.py's lifespan does the
-    database part and passes verify_password; tests pass a stand-in (Account_Scan_Test_refactor.md)."""
+    database part and passes verify_password; tests pass a stand-in (Account_Scan_Test_refactor.md).
+
+    Fails closed (owner decision K (a), 2026-12-06): unless it was handed exactly the seeded
+    accounts, once each, it raises before checking anything, so a broken lookup can't turn the
+    scan into a silent no-op. The message names accounts only, never a hash or a value."""
+    got = [a.username for a in accounts]
+    expected = list(expected_usernames)
+    if sorted(got) != sorted(expected):
+        missing = sorted(set(expected) - set(got))
+        unexpected = sorted(set(got) - set(expected))
+        duplicated = sorted({u for u in got if got.count(u) > 1})
+        raise RuntimeError(
+            "Startup account scan refused: it must see each seeded account exactly once "
+            f"(missing: {missing or 'none'}; unexpected: {unexpected or 'none'}; "
+            f"duplicated: {duplicated or 'none'})")
     flagged = []
     for account in accounts:
         if any(verify(pw, account.hashed_password) for pw in KNOWN_PUBLIC_PASSWORDS):
