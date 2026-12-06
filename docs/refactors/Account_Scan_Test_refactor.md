@@ -123,6 +123,33 @@ Owner: "merged #18, Execute J1 and J2 as recommended". Branch `security/account-
 | Docs | `Security_Hardening_refactor.md` §S5 annotated (logs at `error`, sets the flag directly; same effect); `Deny_List_Completion_refactor.md` §6 follow-up marked done; pipeline draft §12 row 57 |
 
 **What this proves, and what it doesn't.** The scan fires on a real bcrypt hash in a real database
-and writes the event without the value; the unit tests now fail if the logic or the wiring breaks.
+and writes the event without the value. The unit tests fail if the logic breaks, or if `lifespan`
+stops calling the scan or passes it another verify. **They don't catch `lifespan` handing the scan
+an empty or short account list** (found in the owner-requested review, 2026-12-06: with the
+`seeded_accounts.append(account)` line removed, all 57 tests in the file stay green, and the scan
+would silently check nothing). J1 showed the real list is passed today; closing the gap is the
+owner's call (§7).
 It still covers only the three seeded accounts (§4 of the parent draft), and the real-bcrypt path is
 proven once, not on every PR (J2).
+
+## 7. Review before merge (owner's request, 2026-12-06)
+
+Re-read the diff and re-ran the checks behind each claim. Confirmed: the extraction is behaviour-
+identical (same per-account order, same event, same log line, same commit); the code running on
+dev matches the commit byte for byte (`main.py`, `security_config.py`, line endings aside); the
+diff adds no listed value and no career reference.
+
+**Found: one gap, same failure class as §1.** A sixth deliberate break, removing
+`seeded_accounts.append(account)` from `lifespan`, leaves every test green: the scan would run on an
+empty list and stay silent. The wiring test reads `main.py` as text and can't see what list is
+passed. Options for the owner:
+
+- **K (a). Fail closed (recommended).** `flag_public_password_accounts` also takes the three seeded
+  usernames and raises if the accounts it's given don't match them; startup then refuses to boot
+  with a message naming the missing account (never a value). After seeding, all three always
+  exist, so this can only fire if the lookup is broken. Unit-testable; turns a silent dead scan
+  into a loud one. A small behaviour change: a boot that would have run a blind scan now stops.
+- **K (b). Text test only.** Assert the `append` line is in `lifespan`. Catches this exact edit,
+  not a broken query; brittle.
+- **K (c). Leave it**, recorded here as a known limit (J1 proved today's list).
+

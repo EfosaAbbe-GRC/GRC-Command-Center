@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-05 evening (Sat): **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested and shown to fire** (PR from `security/account-scan-test` awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-06 (Sun). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested and shown to fire** (PR from `security/account-scan-test` awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
