@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-05 evening (Sat): **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR from `security/deny-list-completion` awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-06 (Sun). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -157,7 +157,8 @@ weekday.
      **DONE 2026-12-05** (`Deny_List_Completion_refactor.md`, row 56): failing test first (holds
      the history inventory as fingerprints), list 5 → 7, register rows → 2027-11-30, dev backend
      rebuilt (`--no-deps`), no seeded account matched. Follow-up found: the startup account scan
-     has **no test and no recorded firing**; a unit test with a throwaway hash is the owner's call;
+     had **no test and no recorded firing**; **done 2026-12-06** (`Account_Scan_Test_refactor.md`,
+     row 57: unit tests + one real firing on the test stack);
    - **by 2027-01-15:** PyJWT replaces `python-jose` (CRITICAL, no fix; row 36);
    - dependency-remediation draft: 32 HIGH-with-fix Python + 8 npm (`python-multipart` path
      traversal first), Node 20 EOL (rows 35, 44); then HIGH-with-fix becomes blocking (D6a).

@@ -41,7 +41,7 @@ from core.auth import (
 )
 from core.ws import manager
 from core.security_config import (
-    assert_secure_config, assert_db_posture, password_problem, KNOWN_PUBLIC_PASSWORDS, PROTECTED_TABLES,
+    assert_secure_config, assert_db_posture, password_problem, flag_public_password_accounts, PROTECTED_TABLES,
 )
 from core.login_throttle import login_throttle
 from core.tprm import router as tprm_router   # also registers TPRM models on Base.metadata
@@ -88,17 +88,26 @@ async def lifespan(app):
         await session.commit()
 
         # Seeding never touches existing accounts, so one created with a publicly known
-        # password keeps it. Force a change at next login (2026-10-25 hardening, S5).
+        # password keeps it. Force a change at next login (2026-10-25 hardening, S5; the check
+        # itself is security_config.flag_public_password_accounts, unit-tested since 2026-12-06).
         from core.models import SecurityEvent as SecurityEventModel
-        for uname in (settings.ADMIN_USERNAME, settings.ANALYST_USERNAME, settings.VIEWER_USERNAME):
+
+        def record_public_password_event(uname):
+            session.add(SecurityEventModel(
+                event_type="PUBLIC_PASSWORD_DETECTED", user=uname, ip_address="startup",
+                detail="Account password is a publicly known value; forced change at next login"))
+            logger.error("Security: account uses a publicly known password; forced reset", user=uname)
+
+        # The scan refuses to start unless it sees all three accounts (fails closed, K (a)).
+        seeded_usernames = (settings.ADMIN_USERNAME, settings.ANALYST_USERNAME, settings.VIEWER_USERNAME)
+        seeded_accounts = []
+        for uname in seeded_usernames:
             result = await session.execute(select(UserModel).where(UserModel.username == uname))
             account = result.scalar_one_or_none()
-            if account and any(verify_password(pw, account.hashed_password) for pw in KNOWN_PUBLIC_PASSWORDS):
-                account.must_change_password = True
-                session.add(SecurityEventModel(
-                    event_type="PUBLIC_PASSWORD_DETECTED", user=uname, ip_address="startup",
-                    detail="Account password is a publicly known value; forced change at next login"))
-                logger.error("Security: account uses a publicly known password; forced reset", user=uname)
+            if account:
+                seeded_accounts.append(account)
+        flag_public_password_accounts(seeded_accounts, verify_password, record_public_password_event,
+                                      seeded_usernames)
         await session.commit()
 
         # Seed Strategic Policy Engine (IAM-09)

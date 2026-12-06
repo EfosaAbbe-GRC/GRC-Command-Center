@@ -1,3 +1,30 @@
+# Session Log — 2026-12-06 (Sunday; no Groq): startup account scan tested and shown to fire
+
+The owner merged PR #18 and, on "yes" to a test for the startup account scan, got a draft first
+(`Account_Scan_Test_refactor.md`): the scan had no test, had never fired on dev (0 events), and
+`verify_password` returns False on any error, so a broken scan would look exactly like "no match".
+**"Execute J1 and J2 as recommended."** The scan was extracted to
+`security_config.flag_public_password_accounts` (behaviour unchanged; `main.py` keeps the database
+part). Red first (10 tests, missing function), green (3 files 91 passed; CI unit command 229
+passed), then five deliberate breaks, each red, files restored byte for byte. **J1:** on the test
+stack, the viewer's stored hash was saved, replaced with the app's own hash of one listed value
+(never printed), and the backend restarted: one `PUBLIC_PASSWORD_DETECTED` event (id 2840), viewer
+forced to change, no value in event or log. Restored: no new event, the viewer logs in with its
+real password, readiness 6/6; test stack stopped. Dev backend rebuilt `--no-deps`: no event, no
+flag. `Security_Hardening_refactor.md` §S5's "CRITICAL"/`set_must_change_password` wording
+annotated as built. Pipeline row 57. Bot **PR #19**.
+
+**Pre-merge review** (owner's request): extraction confirmed identical, dev confirmed running the
+committed code; one gap found by a sixth break: with the lookup's `append` removed, every test
+stayed green and the scan would check nothing. The record had overclaimed ("the tests fail if the
+wiring breaks") and was corrected. **"Execute K(a) as recommended":** the scan now fails closed
+unless it sees each seeded account exactly once (one tuple feeds both the lookup and the check).
+Red (14) → green (95; CI unit 233), four mutations red. On the test stack a normal boot passes, and
+the same break injected into the running container stops the backend from starting with
+`Startup account scan refused`; recreated from the image, healthy. Dev rebuilt, no event. Row 58.
+
+---
+
 # Session Log — 2026-12-05 (night; no Groq): deny-list completed (register G03/G04/G08/G13/G14)
 
 The owner merged PR #16 and PR #17 (`3ded01b`; both `main` runs 7/7 green), then: "let's do the
