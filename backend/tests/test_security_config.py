@@ -55,6 +55,59 @@ def test_every_known_public_password_is_rejected(pw):
     assert password_problem(pw) == "is a publicly known value"
 
 
+# ── Startup account scan (Account_Scan_Test_refactor.md) ────────────────────────────────
+# Until 2026-12-06 nothing tested the scan, and it had never fired, so "no event" could not tell
+# "no account matched" from "the scan is dead". These use a stand-in verify (CI's unit job has no
+# bcrypt); the real bcrypt + database path was checked once on the test stack (draft §6).
+def _account(username, password):
+    return SimpleNamespace(username=username, hashed_password=f"fake-hash:{password}",
+                           must_change_password=False)
+
+
+def _fake_verify(plain, hashed):
+    return hashed == f"fake-hash:{plain}"
+
+
+def _scan(accounts):
+    from core.security_config import flag_public_password_accounts
+    events = []
+    flagged = flag_public_password_accounts(accounts, _fake_verify, events.append)
+    return flagged, events
+
+
+@pytest.mark.parametrize("pw", sorted(KNOWN_PUBLIC_PASSWORDS))
+def test_account_scan_flags_every_listed_password(pw):
+    account = _account("viewer", pw)
+    flagged, events = _scan([account])
+    assert flagged == ["viewer"]
+    assert account.must_change_password is True
+    assert events == ["viewer"]                      # one event, the username only
+    assert all(pw not in str(e) for e in events)     # never the password
+
+
+def test_account_scan_leaves_a_good_password_alone():
+    account = _account("admin", GOOD_PW)
+    assert _scan([account]) == ([], [])
+    assert account.must_change_password is False
+
+
+def test_account_scan_flags_only_the_matching_account():
+    listed = sorted(KNOWN_PUBLIC_PASSWORDS)[0]
+    accounts = [_account("admin", GOOD_PW), _account("analyst", listed), _account("viewer", GOOD_PW)]
+    flagged, events = _scan(accounts)
+    assert flagged == events == ["analyst"]
+    assert [a.must_change_password for a in accounts] == [False, True, False]
+
+
+def test_startup_runs_the_account_scan_with_the_real_verify():
+    # main.py can't be imported without the full stack, so read it as text (as test_repo_policy does).
+    from pathlib import Path
+    main = (Path(__file__).resolve().parents[1] / "main.py").read_text(encoding="utf-8")
+    lifespan = main.split("async def lifespan", 1)[1].split("\nasync def ", 1)[0].split("\ndef ", 1)[0]
+    assert "flag_public_password_accounts(" in lifespan
+    assert "verify_password" in lifespan.split("flag_public_password_accounts(", 1)[1].split(")", 1)[0]
+
+
 @pytest.mark.parametrize("pw, reason", [
     ("short", "shorter"),
     ("é" * 37, "72-byte"),          # 37 chars but 74 bytes: bcrypt would silently truncate

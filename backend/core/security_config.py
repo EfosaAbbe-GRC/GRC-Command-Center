@@ -36,6 +36,21 @@ def password_problem(pw: str) -> str | None:
     return None
 
 
+def flag_public_password_accounts(accounts, verify, record_event) -> list[str]:
+    """Startup account scan (2026-10-25 hardening, S5): seeding never touches existing accounts,
+    so one created with a publicly known password keeps it. For each account whose stored hash
+    verifies against a listed value: force a change at next login and record one event, by
+    username only, never the value. Returns the flagged usernames. main.py's lifespan does the
+    database part and passes verify_password; tests pass a stand-in (Account_Scan_Test_refactor.md)."""
+    flagged = []
+    for account in accounts:
+        if any(verify(pw, account.hashed_password) for pw in KNOWN_PUBLIC_PASSWORDS):
+            account.must_change_password = True
+            record_event(account.username)
+            flagged.append(account.username)
+    return flagged
+
+
 def config_problems(cfg=settings) -> list[str]:
     """Names of insecure settings -- names only, never values."""
     problems = []

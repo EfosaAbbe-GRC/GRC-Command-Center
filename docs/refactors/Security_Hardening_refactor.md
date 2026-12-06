@@ -195,6 +195,12 @@ username, if its stored hash verifies against any `KNOWN_PUBLIC_PASSWORDS` entry
 reuses the existing forced-reset flow (`set_must_change_password`, which `update_password` clears).
 Cost: about five bcrypt checks per account at boot (~0.3 s each).
 
+> **As built (noted 2026-12-06, `Account_Scan_Test_refactor.md`):** the code logs the event at
+> `error` level, not `CRITICAL`, and sets `must_change_password` on the account directly rather than
+> through `set_must_change_password`; `update_password` still clears it. Same effect. Since
+> 2026-12-06 the check lives in `security_config.flag_public_password_accounts`, is unit-tested,
+> and was shown to fire once on the test stack. The list now has seven entries.
+
 ### S6. Login throttling keyed on username (F5, F6, F8)
 
 New `backend/core/login_throttle.py`. It's in-memory, which is correct because the backend runs

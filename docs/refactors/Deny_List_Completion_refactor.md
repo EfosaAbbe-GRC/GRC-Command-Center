@@ -137,5 +137,6 @@ account to a listed value, which is the thing the fix forbids. So "no event" sho
 matched; it doesn't show the scan works. Checked while writing this record: no test references the
 `PUBLIC_PASSWORD_DETECTED` event, and `Security_Hardening_refactor.md` designs the scan but records
 no run where it fired. **Follow-up, not done here:** a unit test for the scan with a throwaway
-account and hash (raised to the owner 2026-12-05). The inventory covers what gitleaks'
+account and hash (raised to the owner 2026-12-05). **Done 2026-12-06** (`Account_Scan_Test_refactor.md`): unit
+tests plus one real firing on the test stack. The inventory covers what gitleaks'
 password rule matched (§1). Accounts created outside the seeding aren't scanned (§4 H2).

@@ -28,8 +28,9 @@
 - [x] PR #17 (that comment fix) merged 2026-12-05 (`3ded01b`, owner's account); `main` run 7/7 green.
 - [ ] Small follow-up (own change, red test first): `**/.pytest_cache/` in `.dockerignore` (local backend builds copy `backend/.pytest_cache/`).
 - [x] ~~By 2026-12-31: deny-list~~ **DONE 2026-12-05** (owner "Execute", H1–H3): inventory 6 values, 2 missing; new fingerprint test red → green (3 files 81 passed); list 5 → 7 (plain strings, H1); dev backend rebuilt `--no-deps`, readiness 6/6, no `PUBLIC_PASSWORD_DETECTED`, no account flagged (H2); test-stack image rebuilt; register G03/G04/G08/G13/G14 → 2027-11-30 (H3). `Deny_List_Completion_refactor.md`, row 56. Branch `security/deny-list-completion`.
-- [ ] Owner: merge the deny-list PR.
-- [ ] Owner's call: a unit test for the startup account scan (throwaway account + hash). Found 12-05: it has no test and no recorded firing.
+- [x] ~~Owner: merge the deny-list PR~~ PR #18 merged 2026-12-05 (`e54bb3b`, owner's account).
+- [x] ~~Owner's call: a unit test for the startup account scan~~ **DONE 2026-12-06** (owner "Execute", J1–J2): extracted to `flag_public_password_accounts`, 10 tests red → green, 5 mutations each red; positive control on the test stack (event 2840, viewer flagged, restored, logs in); dev rebuilt `--no-deps`, no event. `Account_Scan_Test_refactor.md`, row 57. Branch `security/account-scan-test`.
+- [ ] Owner: merge the account-scan PR.
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
 - [ ] Dependency-remediation draft (32 HIGH-with-fix Python, 8 npm, Node 20 EOL); then HIGH-with-fix blocks.
 - [ ] Phase 2 (branch protection + required checks, code-scanning rule, CODEOWNERS, Dependabot, SECURITY.md).
