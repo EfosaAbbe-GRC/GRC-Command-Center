@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-13 — v14 GDPR text layer: executed and run, outcome C as written (M1 pending)
+
+- [x] Draft `GDPR_Text_Layer_refactor.md`; damage measured on the live index first (13.4 % of tokens are fragments under pypdf 4.0.1; "supervisory authority" 0 intact / 447 broken). **The 09-27 table was pypdf 6.5.0** → dated callouts added (09-27 draft, this file's Decision 3, HANDOFF, SESSION).
+- [x] Owner "Execute as recommended" (L1–L5); Mufasa off. Index backed up before and after (`C:\Users\efosb\grc-backups\`).
+- [x] Copy made + verified by `scripts/reextract_pdf_text_layer.py` (pypdf 4.0.1: 88 pages, letters/digits identical per page; negative control refused). Original → `Excluded Docs/`.
+- [x] Re-ingest: 145 files, 0 errors, 16,993 chunks. Row 1: 0 broken forms. Row 2: non-GDPR chunks identical. Row 3: probe = `audit_logs` 18/18 twice.
+- [x] Runs `v14_before` / `v14_after` (6 GDPR questions × 3): 36/36, 0 errors. Regulation chunks #28 1 → 7, #24 2 → 4, #25 7 → 8; #26 COMPLETE 3/3.
+- [x] Report `RAG_Benchmark_Report_v14.md`; archives + both probe outputs in `docs/reports/`.
+- [ ] **Owner: M1** — (a) keep v14 (recommended) or (b) restore. Row 6 tripped on #33 (Recital 77 misattribution, unchanged source); #24 lost Art. 22(3)'s safeguards 3 of 3 (omission, caused by the change).
+- [ ] If (a): #24 Art. 22(3) chunk-boundary gap, own draft. Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
+- [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
+- [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.
+- [ ] Leads for the next full run: #21 now retrieves GDPR Recital 148 (fines); #35 one chunk swapped.
+- [ ] Weekday job: corpus-wide text-layer scan with pypdf 4.0.1 (EU AI Act PDF has the same defect class).
+- [x] Owed record fixes: PR #19 merged 2026-12-06 (`1a62b73`); PR #17's merge was already recorded.
+
 ## ✅ 2026-12-05 — v13.1 run: outcome A (error family 0 of 10; #16 COMPLETE 5/5)
 
 - [x] Pre-flight: checkout = `origin/main` (`b14c329`), mapping hash `a45ad960…` repo = container, readiness 6/6, Groq 999/1000.
@@ -31,7 +47,7 @@
 - [x] ~~Owner: merge the deny-list PR~~ PR #18 merged 2026-12-05 (`e54bb3b`, owner's account).
 - [x] ~~Owner's call: a unit test for the startup account scan~~ **DONE 2026-12-06** (owner "Execute", J1–J2): extracted to `flag_public_password_accounts`, 10 tests red → green, 5 mutations each red; positive control on the test stack (event 2840, viewer flagged, restored, logs in); dev rebuilt `--no-deps`, no event. `Account_Scan_Test_refactor.md`, row 57. Branch `security/account-scan-test`.
 - [x] Pre-merge review (owner's request) found one gap: an empty account list left every test green. **K (a) executed 2026-12-06**: the scan fails closed unless it sees each seeded account once; red → green (3 files 95 passed, CI unit 233), 4 mutations red; test stack: normal boot passes, broken lookup refuses to start; dev rebuilt, no event. Draft §7–§8, row 58.
-- [ ] Owner: merge PR #19.
+- [x] ~~Owner: merge PR #19.~~ Merged 2026-12-06 (`1a62b73`, owner's account); `main` run green.
 - [ ] By 2027-01-15: PyJWT replaces `python-jose` (row 36).
 - [ ] Dependency-remediation draft (32 HIGH-with-fix Python, 8 npm, Node 20 EOL); then HIGH-with-fix blocks.
 - [ ] Phase 2 (branch protection + required checks, code-scanning rule, CODEOWNERS, Dependabot, SECURITY.md).
@@ -216,7 +232,8 @@ See the v13 items at the end of the v12 entry below (same draft).
   misfire on #17 and #21**. Recommended: fix + re-test in a separate change after v9.
   **DECIDED 2026-10-12: fix it** (queued as v12, after v10/v11; see HANDOFF).
 - [ ] **Decision 3 (Efosa):** official `GDPR_Regulation_Text.pdf` text layer is damaged ("purpose":
-  0 intact / 261 broken). Recommended: re-extract or replace, re-ingest (~36.5 min), benchmark.
+  0 intact / 261 broken; *corrected 2026-12-13: that was pypdf 6.5.0; the index's 4.0.1 breaks
+  other words, e.g. "supervisory authority" 0 / 447; `GDPR_Text_Layer_refactor.md` §1.2*). Recommended: re-extract or replace, re-ingest (~36.5 min), benchmark.
   **DECIDED 2026-10-12: do it** (queued as v13).
 - [ ] **Decision 4 (Efosa):** list-only instruction for golden mappings (#12's invented item).
   **DECIDED 2026-10-12: do it** (queued as v14).

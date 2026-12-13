@@ -1,6 +1,8 @@
 # GDPR text layer: re-extract the Regulation's PDF and re-ingest (v14)
 
-**Status: DRAFT, awaiting the owner's EXECUTE.** Drafted Sunday 2026-12-13 (GOVERNANCE.md §A).
+**Status: EXECUTED 2026-12-13** (owner: "Execute as recommended, Mufasa is off today"; L1–L5 as
+recommended), steps 1–11 (§7). **Outcome C as written (row 6 trips on #33); owner decision M1
+pending** (`docs/reports/RAG_Benchmark_Report_v14.md`). Drafted the same morning (GOVERNANCE.md §A).
 Comes from owner **Decision 3** (2026-10-12, "do it"; queued as v13, renumbered v14 on 11-15).
 Order: v13.1 done 12-05 → **v14 (this)** → v15 list-only instruction → #21 penalties / #49 / F1's
 6(3) card edit. Built shift-left: the defect measured first, the outcome rules (with a threshold
@@ -247,3 +249,33 @@ code, schema or state to revert; `evidence_chain` keeps both hashes, which is co
 `EU AI ACT 2024_Doc.pdf` (`Golden_Mapping_refactor.md`). A corpus-wide scan with pypdf 4.0.1,
 using §2.2's method, would show which other files need the same treatment. It costs no Groq and
 could be a weekday job.
+
+## 7. Execution record (2026-12-13, Sunday; Groq)
+
+Owner: "Execute as recommended, Mufasa is off today." Every step as written in §4, in order.
+
+| Step | Result |
+| --- | --- |
+| 1 | Dev stack up; readiness 6/6, `pii_redaction` healthy; mapping hash `a45ad960…` repo = container; container saw `bd84e63f…` and 145 PDFs |
+| 2 | `grc-faiss` → `C:\Users\efosb\grc-backups\faiss_pre-v14_2026-12-13.tar` (sha256 `d4085818…`; `index.faiss` 26,108,973 B = 16,998 × 1,536 + 45) |
+| 3 | Groq 999/1000; only the four `grc-*` containers running |
+| 4 | `v14_before` 18/18, 0 errors, 12:42–12:50 EST; row 3 **18/18** (`audit_logs` 554–571, read as `grc_app`). The committed probe script reproduces the scratch probe byte for byte |
+| 5 | Copy made by `scripts/reextract_pdf_text_layer.py` under pypdf 4.0.1: 88 pages, letters/digits identical on every page; sha256 `5f36d298…`. Negative control: one letter changed in 3 places → refused, naming pages 12, 35, 43 |
+| 6 | Original → `Excluded Docs/`; container saw `5f36d298…`, 145 PDFs |
+| 7 | `POST /api/v1/ingest` (the client timed out reading the 200; the log shows it accepted): 145 files, 0 errors, **16,993 chunks**, 1,016 s |
+| 8 | Row 1: **0** broken forms |
+| 9 | Row 2: non-GDPR chunks **identical** (16,567 = 16,567); GDPR 431 → 426 |
+| 10 | Row 4 probe; readiness 6/6. New index also backed up (`faiss_v14_after_2026-12-13.tar`, `3225eaa8…`) |
+| 11 | Groq 995/1000; `v14_after` 18/18, 0 errors, 13:12–13:20 EST; row 3 again 18/18 (572–589). All 36 answers read → report |
+
+**Found during execution:**
+
+- §0 and §2.2 said the copy has "whole words". Not entirely: 38 line-end hyphenation splits
+  ("authoris ation") remain; the original had the same 39 places broken as soft hyphens, so nothing
+  got worse. §2.2's own claim (0 broken forms of the §1.1 words) holds. Follow-up: join soft-hyphen
+  breaks in the script.
+- Row 6's scope ("every GDPR statement, not only those from the new chunks") made a new error with
+  an **unchanged** source decide the outcome (#33, Recital 77; same chunk at the same position in
+  all six contexts). A change-caused omission (#24, Art. 22(3)) falls outside "statement". Both are
+  put to the owner as **M1** in the report, not settled here.
+

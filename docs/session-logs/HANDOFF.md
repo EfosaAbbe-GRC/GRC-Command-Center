@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-06 (Sun). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 awaiting the owner's merge). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-13 (Sun): **v14 executed and run (GDPR text layer re-extracted, index rebuilt); outcome C as written, owner decision M1 pending** (report `RAG_Benchmark_Report_v14.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -30,8 +30,8 @@ reports `pii_redaction`.
 | `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** in CI on a fresh build; `test_pii.py` inside that image **23/23**, no network | 2026-11-30 (PR #12) |
 | RAG, citable | **42% → 92%** (v8, 46/50) | 2026-09-27 |
 | RAG, latest full run | v12: legacy 96% (48/50), graded 96% (48/50), identical to v11 — **not citable as accuracy**; 3-v-3 verdict final 11-15 | 2026-11-08 / 11-15 |
-| RAG, latest subset | v13.1 (risk-tiers card, Art. 43 routes): 10/10, conformity error 0 of 10 (was 2 of 6), #16 COMPLETE 5/5; no score | 2026-12-05 |
-| Index | curated, personal files out: **145 files / 16,998 chunks** | re-ingested 2026-10-25 |
+| RAG, latest subset | v14 (GDPR text layer): 36/36, 6 GDPR questions × 3 before and after; Regulation chunks #28 1 → 7, #24 2 → 4, #25 7 → 8; #26 COMPLETE 3/3; row 6 tripped on #33 (unchanged source) → outcome C, M1 pending; no score | 2026-12-13 |
+| Index | curated; GDPR text layer clean since v14: **145 files / 16,993 chunks**; backups of the before/after index in `C:\Users\efosb\grc-backups\` | re-ingested 2026-12-13 |
 
 **How to quote the RAG figure:** *"42% → 92%"*. v11's 96% leaves 40 of 50 answers ungraded, and
 the legacy figure counts #12's **invented item** and #39's incomplete list as passes — see
@@ -50,10 +50,24 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v13.1 DONE Sat 2026-12-05 (outcome A; F1 decided (a)); next is v14
+## ▶ Benchmark: v14 RUN Sun 2026-12-13 (outcome C as written); ▶ Owner: M1, then v15
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
+
+- **✅ v14 executed and run Sun 2026-12-13** (`docs/refactors/GDPR_Text_Layer_refactor.md`, report
+  `docs/reports/RAG_Benchmark_Report_v14.md`). Copy of the official GDPR PDF with a clean text layer
+  (verified letter for letter per page), original in `Excluded Docs/`, index rebuilt (16,993
+  chunks; non-GDPR chunks byte-identical). Regulation chunks in top 10: #28 1 → 7, #24 2 → 4, #25
+  7 → 8. Gone: #24's garbled safeguard, #25's public-monitoring misattribution; new and correct:
+  Art. 45/44 on #28, Art. 36 on #25. **Row 6 tripped on #33** ("as required by Recital 77", 2 of 3;
+  same source chunk at the same position in all six contexts, so not caused by the change). **#24
+  lost Art. 22(3)'s safeguards in 3 of 3** (an omission, outside row 6 as written; caused by the
+  change: the 22(3) chunk falls just below the top 10). **Also found:** the 09-27 damage table was
+  pypdf 6.5.0, not the index's 4.0.1; corrected with dated callouts.
+- **▶ Owner: M1.** (a) keep v14 (recommended), queue #24's Art. 22(3) gap as its own change; or (b)
+  restore (`faiss_pre-v14_2026-12-13.tar` + original PDF; minutes). **The system runs the new index
+  until you decide.** Then v15 as queued.
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
@@ -68,8 +82,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v14 (GDPR re-extract + re-ingest, ~36.5 min, no Groq for the re-ingest itself),
-  drafted on a weekday, run on a weekend.
+- **Next run:** v15 (list-only instruction), drafted on a weekday, run on a weekend, after M1.
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft
@@ -96,8 +109,8 @@ weekdays. Weekdays are for drafting.
 - **Found, pre-existing:** #21 lists Art. 100's EDPS fines on Union institutions (€1.5M / €750k)
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
-- **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → **v14** GDPR
-  PDF re-extract + re-ingest → **v15** list-only instruction (also measures v13's 1-of-3
+- **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → ~~**v14** GDPR
+  PDF re-extract + re-ingest~~ (run 12-13, M1 pending) → **v15** list-only instruction (also measures v13's 1-of-3
   elaborations and v13.1's inverted 6(3) summaries) → #21 penalties / #49 checkable grade (D3) /
   F1's 6(3) card edit if (a).
 
@@ -215,7 +228,7 @@ Each one still gets its own draft first and waits for EXECUTE (GOVERNANCE.md). T
 - **v12: remove the v6 entries' exact-wording triggers** (they also fire on #17/#21). Code-only,
   no re-ingest. **Expect #16/#19/#49 to drop:** their passes were inflated by design. The
   citable "42% → 92%" is v8's historical result and is unaffected.
-- **v13: re-extract or replace the damaged GDPR PDF** ("purpose" 0 intact / 261 broken), then
+- **v13: re-extract or replace the damaged GDPR PDF** ("purpose" 0 intact / 261 broken; *corrected 2026-12-13: measured with the wrong pypdf; see `GDPR_Text_Layer_refactor.md` §1.2*), then
   re-ingest (~36.5 min). This affects every GDPR query, not just #26.
 - **v14: tell the model to list only what a golden mapping lists** (the cure for #12's invented
   item; the grader only measures it).
