@@ -54,6 +54,8 @@ row 2a trips, **outcome C as written**. Not reverted; put to the owner as **R1**
 rule, revert, then a v14.2 card draft). Report `RAG_Benchmark_Report_v14.1.md`; branch `rag/v14.1-run`.
 **R1 (a), revert** ("go with your recommendation according to best practices"): `fae0eec`, `backend/`
 identical to pre-card, dev + test rebuilt, hash `a45ad960…`, readiness 6/6, unit 233. v14.2 draft next.
+**Close-out (12-14):** owner merged PR #21 (`d7dffe4`); `main` = dev = test hash `a45ad960…`. Doc chain
+refreshed (HANDOFF date line, CI baseline 216 → 233, three durable gotchas in MEMORY). Next: v14.2 draft.
 
 ---
 

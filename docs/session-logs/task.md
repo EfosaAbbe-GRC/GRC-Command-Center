@@ -16,7 +16,7 @@
 - [x] #24 Art. 22(3) gap: measured (the safeguards chunk ranks 3,511th, not "just below the cut"; correction in the v14 report) and drafted as **v14.1**, `GDPR_Art22_Card_refactor.md`; two accuracy passes (12 corrections, dated); **EXECUTED 2026-12-13** (no Groq): card appended, tests 235, fires #24 only, dev + test hash `6d4052b2…`; committed to PR #20.
 - [x] ~~Owner: merge PR #20~~ merged 2026-12-13 (`6679328`). v14.1 run 23:37 EST: 5/5; safeguards 5 of 5 (fixed); misattribution 2 → 0; **row 2a trips** (E1 3/5, E2 3/5, E3 2/5) → **outcome C as written**. Report `RAG_Benchmark_Report_v14.1.md`.
 - [x] **Owner: R1 → decided (a) revert, 2026-12-13.** `fae0eec`; dev + test rebuilt, hash back to `a45ad960…`, readiness 6/6, unit 233.
-- [ ] **Owner: merge PR #21** (v14.1 results + the revert).
+- [x] ~~Owner: merge PR #21~~ merged 2026-12-14 (`d7dffe4`); `main` = dev = test hash `a45ad960…`.
 - [ ] **v14.2 draft** (weekday): reworked Art. 22 card against E1–E3; rows separating card claims from paraphrase.
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
