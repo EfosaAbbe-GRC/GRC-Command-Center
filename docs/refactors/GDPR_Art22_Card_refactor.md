@@ -102,8 +102,9 @@ numbers, as the cards use (the PDF page equals the OJ page number on these pages
 | **Art. 13(2)(f)**, **14(2)(g)**, **15(1)(h)** | identical points: "the existence of automated decision-making, including profiling, referred to in Article 22(1) and (4) and, at least in those cases, meaningful information about the logic involved, as well as the significance and the envisaged consequences of such processing for the data subject." 13(2) and 14(2): information "the controller shall … provide"; 15(1): the data subject's "right to obtain from the controller" | 41, 42, 43 |
 | **Recital 71** | "In any case, such processing should be subject to suitable safeguards, which should include specific information to the data subject and the right to obtain human intervention, to express his or her point of view, to obtain an explanation of the decision reached after such assessment and to challenge the decision. Such measure should not concern a child." | 14 |
 
-**Two distinctions the card must keep** (both are common myths, and v14's answers already blur the
-first):
+**Two distinctions the card must keep** (both are common myths; v14's #24 answers never use the word
+"explanation", but 2 of 3 attribute the "meaningful information" duty to Art. 22, a neighbouring
+blur):
 
 1. **"Right to an explanation"** is Recital 71's wording, not an Article's. The Articles give
    "meaningful information about the logic involved" (13, 14, 15) and, in 22(3), human intervention,
@@ -281,6 +282,14 @@ the v14 report was re-derived from the raw records (the archived answers, both p
 | §4.2: next-closest question | #26 at 0.545 (a rejected trigger's value) | #26 at **0.520** for the three chosen triggers |
 | §4.2: word overlap | 0.46 | 0.36 |
 | §6: tokens | ≈ 35k | ≈ 20k |
+
+**Second pass (same day, owner: "re-assess your work again").** One more error in this draft: §3
+said v14's answers "already blur" the explanation distinction; none of them uses the word
+"explanation" (corrected). Two in the v14 report (#24's special-category line came from Recital
+71, not Art. 22(4); #28's "was the range 44–47" was 2 of 3). Re-verified without change: row 2
+(the 16,567 non-GDPR chunks identical as a multiset of source, page and content hash; FAISS
+totals 16,998 → 16,993), backup hashes, Groq probe readings (999, 995), #26 receiving the Art. 5
+card in all 6 runs and #24 none, the mapping file being baked into the image (`COPY backend/`).
 
 Confirmed unchanged: the chunk ranks in §1; every quoted span of §4.1 is in the copy's text under
 pypdf 4.0.1 (the information-duty sentence 3 times, the rest once); PDF page = OJ page on pages 14,

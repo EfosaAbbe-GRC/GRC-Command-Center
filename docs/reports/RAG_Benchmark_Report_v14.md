@@ -80,13 +80,13 @@ before-answers.
 | 24 | "an objective assessment of whether the processing involves a risk or a high risk" given as an Art. 22(3) safeguard (garbled from Recital 76) | 2 | **0** | gone; retrieval changed |
 | 24 | meaningful information about the logic (Arts 13(2)(f), 14(2)(g), 15(1)(h)) attributed to Art. 22 | 2 | 2 | unchanged |
 | 24 | **Art. 22(3)'s minimum safeguards (human intervention, express a point of view, contest) missing** | 0 | **3** | omission, not a statement; see M1. *Corrected 2026-12-13:* "0" before means two of the three were stated (human intervention, contest); the point of view was in 0 of 6 answers |
-| 24 | Art. 22(4) special-category restriction mentioned | 0 | 3 | correct (vague: "specific conditions") |
+| 24 | ~~Art. 22(4)~~ special-category restriction mentioned | 0 | 3 | correct but vague ("only under specific conditions"). *Corrected 2026-12-13:* this is Recital 71's last sentence, which is in the context; no answer cites Art. 22(4), whose chunk is not |
 | 25 | Art. 35(3)(c) public-area monitoring presented as a supervisory-authority designation | 2 | **0** | gone; all three now list it as its own case |
 | 25 | Art. 36 prior consultation | 0 | **3** | correct, new |
 | 25 | the 35(3) cases cited as "35(1)(a)–(c)" | 0 | 1 | lead |
 | 26 | graded COMPLETE (row 5, ≥ 2 of 3) | 3 | **3** | holds |
 | 27 | answered from ISO 27701 material only; GDPR Art. 25 never cited | 3 | 3 | unchanged; retrieval unchanged |
-| 28 | adequacy cited to Art. 45 (was the range "44–47") | 0 | **3** | correct, new |
+| 28 | adequacy cited to Art. 45 (was a range: "44–47" in 2, "44–45" in 1; corrected 2026-12-13) | 0 | **3** | correct, new |
 | 28 | Art. 44 general principle cited | 0 | 3 | correct, new; 2 of 3 also mention onward transfers |
 | 28 | a Transfer Impact Assessment presented as a GDPR / Art. 46 requirement | 3 | 3 | unchanged; the Regulation contains no "transfer impact" requirement (0 occurrences); it comes from a checklist in the corpus |
 | 28 | "although not mandatory, appointing a DPO" (Art. 37(1) makes it mandatory in listed cases) | 0 | 1 | lead |
