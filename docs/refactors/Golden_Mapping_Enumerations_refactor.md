@@ -68,6 +68,15 @@ match words it can't see whole. Across the **entire** extracted text:
 | "principles" | **0** | 30 ("pr inciples") |
 | "fairness" | **0** | 1 ("fa ir ness") |
 
+> **Correction 2026-12-13 (v14, `GDPR_Text_Layer_refactor.md` §1.2):** this table and the excerpt above
+> reproduce with **pypdf 6.5.0** (the laptop's version), not with **4.0.1**, which is pinned in
+> `requirements.txt` and built every index. They do not describe what the index sees. Read from the
+> live index on 2026-12-13: "purpose" 260 intact / 4 broken, "Article" 527 / 0; the damage is on
+> other words: "supervisory authority" 0 / 447 ("super visor y"), "necessary" 0 / 124, "appropriate"
+> 0 / 116, "third country" 0 / 75; 13.4 % of word tokens are fragments. The sentence below
+> ("never uses the word 'purpose'") is therefore wrong, and the #26 reasoning that rests on it is
+> unproven either way. The defect itself is real; v14 fixed it.
+
 As far as the index can tell, the GDPR never uses the word "purpose". For comparison, the ISO
 27001 standard's text layer is clean — clause 4.1 extracts word-for-word. **This revises the 2026-09-26 diagnosis of #26**, which attributed
 it to the enumeration/chunking weakness alone: the damaged text is at least a contributing cause —

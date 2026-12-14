@@ -1,3 +1,52 @@
+# Session Log — 2026-12-13 (Sunday; Groq): v14, GDPR text layer re-extracted, outcome C as written
+
+The owner: "pick up cold … run the benchmark for this week." The next run, v14, had no draft and the
+stack was down, so the draft came first (`GDPR_Text_Layer_refactor.md`), with the defect measured
+on the live index (read-only container): 13.4 % of the Regulation's tokens are fragments under the
+ingest's pypdf 4.0.1; "supervisory authority", "necessary", "appropriate", "third country" are never
+intact. **The 09-27 record ("purpose" 0 intact) was measured with the laptop's pypdf 6.5.0**, so it
+described a different reader; corrected with dated callouts. A zero-Groq retrieval probe (repeats
+`query()` steps 0–1, deterministic) showed #28 drew 1 of 10 chunks from the Regulation.
+**"Execute as recommended, Mufasa is off today."** Index backed up; before-run (6 GDPR questions × 3);
+clean copy made by script (88 pages, letters/digits identical per page under 4.0.1; negative control
+refused); original to `Excluded Docs/`; re-ingest 17 min, 16,993 chunks; non-GDPR chunks
+byte-identical; after-run. Probe = `audit_logs` 18/18 both runs. Regulation chunks #28 1 → 7, #24
+2 → 4, #25 7 → 8; two error families gone, Art. 45/44/36 now cited correctly; #26 COMPLETE 3/3.
+**Row 6 tripped on #33** ("required by Recital 77", 2 of 3), though its source chunk sat at the same
+position in all six contexts; **#24 lost Art. 22(3)'s safeguards in 3 of 3**, an omission row 6 as
+written doesn't count, caused by the change (Regulation chunks displaced a secondary summary; the
+22(3) chunk is just below the cut). Outcome C as written; put to the owner as **M1** (recommended:
+keep), not settled. Also found: 38 line-end hyphenation splits remain in the copy (were broken in
+the original too). Report `RAG_Benchmark_Report_v14.md`; scripts `reextract_pdf_text_layer.py`,
+`retrieval_probe.py` (L4). Bot branch `rag/v14-gdpr-text-layer`.
+
+**Later the same day: M1 decided (a), keep** ("Let's go with your recommendation and fix #24 safeguard
+gap as its own change"). Measuring #24 before drafting corrected the record: the safeguards are not
+"just below the cut". Article 22's top chunk is cut at "…legitimate interests, at"; the safeguard
+list opens the next chunk, which is mostly Art. 22(4) and Art. 23 and ranks 3,511th of 16,993, so no
+small retrieval change reaches it (dated correction in the v14 report; HANDOFF struck through).
+Drafted **v14.1** (`GDPR_Art22_Card_refactor.md`): one verified Art. 22 card, Regulation text checked
+clause by clause; its triggers reach 0.70 for #24 only (next #26 at 0.520); 5-call run after merge.
+Neighbour-chunk expansion (the class fix) queued as its own draft. Awaiting EXECUTE; rides PR #20.
+
+**Pre-merge re-check (owner: "re-assess your work for accuracy").** Every number re-derived from raw
+records. Wrong and corrected (dated, struck through, nothing deleted): v14 row 1 counts (331/80, not
+324/79); #21 gets one GDPR chunk, not two; #35's dropped chunk was 2nd in the top 10; #24 "before"
+had two of three safeguards, never the point of view; v14.1 draft: next-closest 0.520 (not 0.545),
+overlap 0.36, ≈ 20k tokens (not 35k), card 408 words (not "similar to Art. 5"), overlap mechanism
+(line-based, reproduced). Confirmed: run times, ids, #33 position, chunk ranks, card text verbatim,
+38 hyphen splits, 233 unit tests. Lesson: re-derive figures from the raw record before writing them,
+not from the session's own notes.
+
+**Second pass, then EXECUTE** ("re-assess your work again and if there are no more errors or gaps
+then EXECUTE"): three more narrative errors (v14 #24's special-category line is Recital 71, not Art.
+22(4); #28's old range was 2 of 3; one draft sentence), corrected; none in the change itself. v14.1
+executed, steps 1–7: tests red → card appended by script → every clause found on its page with pypdf
+4.0.1 and poppler → 235 unit tests → fires for #24 only, other cards unchanged → dev + test rebuilt,
+hash `6d4052b2…`, readiness 6/6 → probe identical. Committed to PR #20 (v13.1 precedent). Run after merge.
+
+---
+
 # Session Log — 2026-12-06 (Sunday; no Groq): startup account scan tested and shown to fire
 
 The owner merged PR #18 and, on "yes" to a test for the startup account scan, got a draft first
@@ -623,6 +672,8 @@ standard wasn't in the corpus — it was.** `ISO 27001-2022 BookLet.pdf` is the 
 my first check had searched filenames and never opened it. #12 added back (paraphrased clause
 references — copyrighted standard, public repo). Also found: the official GDPR PDF's text layer is
 broken ("purpose" appears 0× intact, 261× as "pur pose") — revises the 09-26 diagnosis of #26.
+*(Corrected 2026-12-13: those counts came from pypdf 6.5.0, not the index's 4.0.1; the index has
+"purpose" intact, and the damage is on other words. `GDPR_Text_Layer_refactor.md` §1.2.)*
 
 Executed on "Execute": +101 lines to `golden_mappings.json`, backend rebuilt, pytest 65/65. The live
 matcher fires each new entry only on its own query; untouched rewordings 6/8 (two misses reported,
