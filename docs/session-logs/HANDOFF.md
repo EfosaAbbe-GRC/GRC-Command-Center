@@ -84,7 +84,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v14.1 (#24 × 5, ≈ 35k tokens) once its PR is merged; then v15 (list-only instruction).
+- **Next run:** v14.1 (#24 × 5, ≈ 20k tokens) once its PR is merged; then v15 (list-only instruction).
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft

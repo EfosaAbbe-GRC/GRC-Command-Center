@@ -17,7 +17,7 @@
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.
-- [ ] Leads for the next full run: #21 now retrieves GDPR Recital 148 (fines); #35 one chunk swapped.
+- [ ] Leads for the next full run: #21 now retrieves one GDPR chunk (end of Recital 147, start of 148 on fines); #35 one chunk swapped.
 - [ ] Weekday job: corpus-wide text-layer scan with pypdf 4.0.1 (EU AI Act PDF has the same defect class).
 - [x] Owed record fixes: PR #19 merged 2026-12-06 (`1a62b73`); PR #17's merge was already recorded.
 

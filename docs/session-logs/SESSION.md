@@ -26,8 +26,17 @@ gap as its own change"). Measuring #24 before drafting corrected the record: the
 list opens the next chunk, which is mostly Art. 22(4) and Art. 23 and ranks 3,511th of 16,993, so no
 small retrieval change reaches it (dated correction in the v14 report; HANDOFF struck through).
 Drafted **v14.1** (`GDPR_Art22_Card_refactor.md`): one verified Art. 22 card, Regulation text checked
-clause by clause; its triggers reach 0.70 for #24 only (next #26 at 0.545); 5-call run after merge.
+clause by clause; its triggers reach 0.70 for #24 only (next #26 at 0.520); 5-call run after merge.
 Neighbour-chunk expansion (the class fix) queued as its own draft. Awaiting EXECUTE; rides PR #20.
+
+**Pre-merge re-check (owner: "re-assess your work for accuracy").** Every number re-derived from raw
+records. Wrong and corrected (dated, struck through, nothing deleted): v14 row 1 counts (331/80, not
+324/79); #21 gets one GDPR chunk, not two; #35's dropped chunk was 2nd in the top 10; #24 "before"
+had two of three safeguards, never the point of view; v14.1 draft: next-closest 0.520 (not 0.545),
+overlap 0.36, ≈ 20k tokens (not 35k), card 408 words (not "similar to Art. 5"), overlap mechanism
+(line-based, reproduced). Confirmed: run times, ids, #33 position, chunk ranks, card text verbatim,
+38 hyphen splits, 233 unit tests. Lesson: re-derive figures from the raw record before writing them,
+not from the session's own notes.
 
 ---
 

@@ -22,9 +22,13 @@ index was rebuilt: **145 files, 0 errors, 16,993 chunks** (was 16,998), 17 min.
 
 | Check (no Groq) | Rule | Result |
 | --- | --- | --- |
-| Row 1: broken forms of the six tracked words in the new GDPR chunks | 0 | **0** ("supervisory authority" 0 → 324 intact, "necessary" 0 → 123, "appropriate" 0 → 116, "third country" 0 → 79) |
+| Row 1: broken forms of the six tracked words in the new GDPR chunks | 0 | **0** ("supervisory authority" 0 → ~~324~~ **331** intact, "necessary" 0 → 123, "appropriate" 0 → 116, "third country" 0 → ~~79~~ **80**; corrected 2026-12-13, see below) |
 | Row 2: non-GDPR chunks, old vs new index | identical | **identical**: 16,567 = 16,567, same source + page + content hashes; only the GDPR file's 431 → 426 chunks changed |
 | Row 3: probe's top-10 sources vs `audit_logs` | 18/18 | **18/18** before (ids 554–571) and **18/18** after (572–589) |
+
+**Correction, 2026-12-13 (pre-merge re-check).** Row 1's intact counts are now counted the same way
+for all four words, per chunk in the new index: 331, 123, 116, 80. The first 324 and 79 were not
+index counts (they don't reproduce from the index). The rule (0 broken forms) is unaffected: 0.
 
 **Residual, found after the run:** 38 words split at line-end hyphenation ("authoris ation",
 "pseudony misation") remain in the copy. The original had the same 39 places broken (as soft
@@ -56,12 +60,15 @@ Regulation chunks in each question's top 10:
 Of the other 44 questions, two have a different top 10 (leads for the next full run, not measured
 here):
 
-- **#21** (EU AI Act penalties) now gets two GDPR chunks from p27, Recital 148 (GDPR fines), in
-  place of an OWASP chunk. #21 already has a known penalties error (Art. 100 fines presented as
+- **#21** (EU AI Act penalties) now gets ~~two GDPR chunks~~ **one GDPR chunk** from PDF p27 (the end
+  of Recital 147 and the start of Recital 148, on penalties and fines), in place of an OWASP chunk;
+  a second chunk from that page (Recitals 149–150) ranks 11th, just outside (corrected 2026-12-13,
+  pre-merge re-check). #21 already has a known penalties error (Art. 100 fines presented as
   general fines); a GDPR fines recital in its context could add to it.
-- **#35** (Three Lines of Defense): one chunk swapped. Checked, not assumed: a new GDPR chunk
-  entered its 20-candidate pool at rank 8 and pushed a guidebook chunk out at rank 20; the
-  re-ranker then picked a different tenth chunk. No GDPR chunk reaches its top 10.
+- **#35** (Three Lines of Defense): one chunk swapped. Checked, not assumed: a new GDPR chunk (Art. 23(1)(a)–(c),
+  56 characters) entered its 20-candidate pool at rank 8 and pushed a guidebook chunk out at
+  rank 20. That guidebook chunk had been **2nd** in the old top 10; the rest moved up and a
+  roadmap chunk entered as tenth. No GDPR chunk reaches its top 10.
 
 ## The answers (36, every one read in full against the Regulation)
 
@@ -72,7 +79,7 @@ before-answers.
 | --- | --- | --- | --- | --- |
 | 24 | "an objective assessment of whether the processing involves a risk or a high risk" given as an Art. 22(3) safeguard (garbled from Recital 76) | 2 | **0** | gone; retrieval changed |
 | 24 | meaningful information about the logic (Arts 13(2)(f), 14(2)(g), 15(1)(h)) attributed to Art. 22 | 2 | 2 | unchanged |
-| 24 | **Art. 22(3)'s minimum safeguards (human intervention, express a point of view, contest) missing** | 0 | **3** | omission, not a statement; see M1 |
+| 24 | **Art. 22(3)'s minimum safeguards (human intervention, express a point of view, contest) missing** | 0 | **3** | omission, not a statement; see M1. *Corrected 2026-12-13:* "0" before means two of the three were stated (human intervention, contest); the point of view was in 0 of 6 answers |
 | 24 | Art. 22(4) special-category restriction mentioned | 0 | 3 | correct (vague: "specific conditions") |
 | 25 | Art. 35(3)(c) public-area monitoring presented as a supervisory-authority designation | 2 | **0** | gone; all three now list it as its own case |
 | 25 | Art. 36 prior consultation | 0 | **3** | correct, new |
@@ -104,12 +111,20 @@ rather than settled. Before, #24's context included a secondary summary ("…get
 intervention to an algorithmic decision, an ability to contest the decision, and get meaningful
 information about the logic"). After, Regulation chunks displaced it: Recital 71, Art. 22(1)–(2)
 and Art. 13(2)(f)'s "meaningful information" sentence, but **not the chunk holding Art. 22(3)**.
-The model then filled the safeguards slot with the information duty. Read broadly ("a material
+In 2 of the 3 answers the model then filled the safeguards slot with the information duty. Read broadly ("a material
 omission of what the article requires is an error"), row 6 would trip on #24 too, at 3 of 3. It is
 the known chunking weakness: a 1,000-character chunk boundary falls inside an article.
 
 > **Correction, 2026-12-13 (after M1).** "Not the chunk holding Art. 22(3)" and, below, "just
-> below the cut" were inferred, not measured. Measured: measured 2026-12-13 after M1 (zero-Groq probe, read-only container): the top-ranked #24 chunk (`fd32c275`) holds Art. 22(1), 22(2) and 22(3)'s opening, and is cut mid-sentence at "…legitimate interests, at"; the list of minimum safeguards ("least the right to obtain human intervention…") opens the next chunk (`cb53188c`), which is mostly Art. 22(4) and Art. 23 and ranks **3,511th** of 16,993 by vector search for this question, so it never reaches the 20-candidate pool. The two chunks share no text (the 100-character overlap did not carry across this boundary). Recital 71's safeguard sentence (`2783b2d2`) is a candidate but re-ranks 16th.
+> below the cut" were inferred, not measured. Measured 2026-12-13 after M1 (zero-Groq probe,
+> read-only container): the top-ranked #24 chunk (`fd32c275`) holds Art. 22(1), 22(2) and 22(3)'s
+> opening, and is cut mid-sentence at "…legitimate interests, at". The list of minimum safeguards
+> ("least the right to obtain human intervention…") opens the next chunk (`cb53188c`), which is
+> mostly Art. 22(4) and Art. 23 and ranks **3,511th** of 16,993 by vector search for this
+> question, so it never reaches the 20-candidate pool. The two chunks share no text: the splitter
+> cuts at line breaks and carries over only whole lines of up to 100 characters, and the line
+> before this cut is 169. Recital 71's safeguard sentence (`2783b2d2`) is a candidate but
+> re-ranks 16th. The pre-v14 chunk was cut inside 22(3) too ("…at least the right to obtain human").
 > So the safeguards are not near the cut; no small retrieval change brings them in. Follow-up
 > draft: `docs/refactors/GDPR_Art22_Card_refactor.md` (v14.1).
 
