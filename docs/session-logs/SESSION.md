@@ -20,6 +20,15 @@ keep), not settled. Also found: 38 line-end hyphenation splits remain in the cop
 the original too). Report `RAG_Benchmark_Report_v14.md`; scripts `reextract_pdf_text_layer.py`,
 `retrieval_probe.py` (L4). Bot branch `rag/v14-gdpr-text-layer`.
 
+**Later the same day: M1 decided (a), keep** ("Let's go with your recommendation and fix #24 safeguard
+gap as its own change"). Measuring #24 before drafting corrected the record: the safeguards are not
+"just below the cut". Article 22's top chunk is cut at "…legitimate interests, at"; the safeguard
+list opens the next chunk, which is mostly Art. 22(4) and Art. 23 and ranks 3,511th of 16,993, so no
+small retrieval change reaches it (dated correction in the v14 report; HANDOFF struck through).
+Drafted **v14.1** (`GDPR_Art22_Card_refactor.md`): one verified Art. 22 card, Regulation text checked
+clause by clause; its triggers reach 0.70 for #24 only (next #26 at 0.545); 5-call run after merge.
+Neighbour-chunk expansion (the class fix) queued as its own draft. Awaiting EXECUTE; rides PR #20.
+
 ---
 
 # Session Log — 2026-12-06 (Sunday; no Groq): startup account scan tested and shown to fire

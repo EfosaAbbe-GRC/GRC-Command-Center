@@ -2,7 +2,8 @@
 
 **Status: EXECUTED 2026-12-13** (owner: "Execute as recommended, Mufasa is off today"; L1–L5 as
 recommended), steps 1–11 (§7). **Outcome C as written (row 6 trips on #33); owner decision M1
-pending** (`docs/reports/RAG_Benchmark_Report_v14.md`). Drafted the same morning (GOVERNANCE.md §A).
+= (a) keep, 2026-12-13** (`docs/reports/RAG_Benchmark_Report_v14.md`); #24's Art. 22(3) gap →
+`GDPR_Art22_Card_refactor.md` (v14.1). Drafted the same morning (GOVERNANCE.md §A).
 Comes from owner **Decision 3** (2026-10-12, "do it"; queued as v13, renumbered v14 on 11-15).
 Order: v13.1 done 12-05 → **v14 (this)** → v15 list-only instruction → #21 penalties / #49 / F1's
 6(3) card edit. Built shift-left: the defect measured first, the outcome rules (with a threshold

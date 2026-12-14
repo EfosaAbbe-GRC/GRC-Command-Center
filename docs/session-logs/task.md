@@ -4,7 +4,7 @@
 
 ---
 
-## 2026-12-13 — v14 GDPR text layer: executed and run, outcome C as written (M1 pending)
+## 2026-12-13 — v14 GDPR text layer: executed and run, outcome C as written; M1 = (a) keep
 
 - [x] Draft `GDPR_Text_Layer_refactor.md`; damage measured on the live index first (13.4 % of tokens are fragments under pypdf 4.0.1; "supervisory authority" 0 intact / 447 broken). **The 09-27 table was pypdf 6.5.0** → dated callouts added (09-27 draft, this file's Decision 3, HANDOFF, SESSION).
 - [x] Owner "Execute as recommended" (L1–L5); Mufasa off. Index backed up before and after (`C:\Users\efosb\grc-backups\`).
@@ -12,8 +12,9 @@
 - [x] Re-ingest: 145 files, 0 errors, 16,993 chunks. Row 1: 0 broken forms. Row 2: non-GDPR chunks identical. Row 3: probe = `audit_logs` 18/18 twice.
 - [x] Runs `v14_before` / `v14_after` (6 GDPR questions × 3): 36/36, 0 errors. Regulation chunks #28 1 → 7, #24 2 → 4, #25 7 → 8; #26 COMPLETE 3/3.
 - [x] Report `RAG_Benchmark_Report_v14.md`; archives + both probe outputs in `docs/reports/`.
-- [ ] **Owner: M1** — (a) keep v14 (recommended) or (b) restore. Row 6 tripped on #33 (Recital 77 misattribution, unchanged source); #24 lost Art. 22(3)'s safeguards 3 of 3 (omission, caused by the change).
-- [ ] If (a): #24 Art. 22(3) chunk-boundary gap, own draft. Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
+- [x] **Owner: M1 → decided (a) keep, 2026-12-13** ("go with your recommendation and fix #24 safeguard gap as its own change"). Was: (a) keep v14 (recommended) or (b) restore. Row 6 tripped on #33 (Recital 77 misattribution, unchanged source); #24 lost Art. 22(3)'s safeguards 3 of 3 (omission, caused by the change).
+- [x] #24 Art. 22(3) gap: measured (the safeguards chunk ranks 3,511th, not "just below the cut"; correction in the v14 report) and drafted as **v14.1**, `GDPR_Art22_Card_refactor.md`, awaiting EXECUTE.
+- [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.
 - [ ] Leads for the next full run: #21 now retrieves GDPR Recital 148 (fines); #35 one chunk swapped.

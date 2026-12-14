@@ -2,7 +2,8 @@
 
 **Run date:** Sunday 2026-12-13 · subset, 6 GDPR questions × 3 samples, before and after ·
 36/36 calls, 0 errors, 0 HTTP 401/429 · **outcome C as written (row 6 trips on #33); owner
-decision M1 pending: keep (recommended) or restore.**
+decision M1 = (a) keep, 2026-12-13** ("Let's go with your recommendation and fix #24 safeguard
+gap as its own change").
 
 **Draft:** `docs/refactors/GDPR_Text_Layer_refactor.md` (owner: "Execute as recommended", L1–L5).
 **Archives:** `rag_benchmark_repeats_v14_before.json`, `rag_benchmark_repeats_v14_after.json`,
@@ -107,6 +108,11 @@ The model then filled the safeguards slot with the information duty. Read broadl
 omission of what the article requires is an error"), row 6 would trip on #24 too, at 3 of 3. It is
 the known chunking weakness: a 1,000-character chunk boundary falls inside an article.
 
+> **Correction, 2026-12-13 (after M1).** "Not the chunk holding Art. 22(3)" and, below, "just
+> below the cut" were inferred, not measured. Measured: measured 2026-12-13 after M1 (zero-Groq probe, read-only container): the top-ranked #24 chunk (`fd32c275`) holds Art. 22(1), 22(2) and 22(3)'s opening, and is cut mid-sentence at "…legitimate interests, at"; the list of minimum safeguards ("least the right to obtain human intervention…") opens the next chunk (`cb53188c`), which is mostly Art. 22(4) and Art. 23 and ranks **3,511th** of 16,993 by vector search for this question, so it never reaches the 20-candidate pool. The two chunks share no text (the 100-character overlap did not carry across this boundary). Recital 71's safeguard sentence (`2783b2d2`) is a candidate but re-ranks 16th.
+> So the safeguards are not near the cut; no small retrieval change brings them in. Follow-up
+> draft: `docs/refactors/GDPR_Art22_Card_refactor.md` (v14.1).
+
 ## Outcome and the owner's decision
 
 | Row | Rule | Result |
@@ -122,6 +128,9 @@ the known chunking weakness: a 1,000-character chunk boundary falls inside an ar
 evidence, since an error caused by correct text points at the model or prompt, not the file").
 **The system is still on the new index;** both indexes are backed up, so either choice takes
 minutes.
+
+**Decided 2026-12-13: M1 (a), keep v14**; #24's Art. 22(3) gap gets its own draft (v14.1). The
+pre-v14 backup tar stays in `C:\Users\efosb\grc-backups\` as the rollback point.
 
 - **M1 (a) Keep v14. Recommended.** The #33 trip is not caused by the change (same source, same
   position, both runs). The #24 gap is caused by the change, but by correct text displacing a
