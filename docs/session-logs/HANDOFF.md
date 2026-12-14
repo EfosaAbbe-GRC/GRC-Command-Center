@@ -50,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v14 RUN Sun 2026-12-13 (outcome C, kept); v14.1 EXECUTED (no Groq); ▶ Owner: merge PR #20, then the 5-call run
+## ▶ Benchmark: v14.1 RUN Sun 2026-12-13 (outcome C) → REVERTED (R1 (a)); next: v14.2 draft (weekday)
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -71,10 +71,15 @@ weekdays. Weekdays are for drafting.
   Art. 22 card appended (8 entries), tests red → green, CI unit 235 passed, card clauses checked
   with pypdf 4.0.1 and poppler, fires for #24 only; dev + test rebuilt, **mapping hash `6d4052b2…`**
   (was `a45ad960…`), readiness 6/6 both; retrieval probe identical. Committed to PR #20.
-  **▶ Owner: merge PR #20. Then the run (weekend, Mufasa off):** pre-flight (checkout =
-  `origin/main`, hash `6d4052b2…` repo = container, readiness, Groq probe) →
-  `GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v14_1_after` (≈ 20k tokens) → read against
-  the draft's §6 → `RAG_Benchmark_Report_v14.1.md`. Then v15 as queued.
+  ~~▶ Owner: merge PR #20, then the run~~ **PR #20 merged (`6679328`); run 2026-12-13 23:37 EST**
+  (`RAG_Benchmark_Report_v14.1.md`): 5/5, 0 errors; all three 22(3) safeguards **5 of 5** (was 0);
+  "meaningful information" misattribution 2 → 0; **row 2a trips** in summaries: safeguards stated
+  for every exception 3/5, Recital 71's explanation as an obligation 3/5, 22(4) widened 2/5 →
+  **outcome C as written.** **✅ R1 decided (a), revert, 2026-12-13:** `fae0eec` (on PR #21), dev + test
+  rebuilt, **mapping hash back to `a45ad960…`**, readiness 6/6 both. **▶ Owner: merge PR #21.**
+  **▶ Next (weekday, no Groq): v14.2 draft**, a reworked Art. 22 card against E1–E3 (e.g. state that
+  22(3)'s minimum safeguards cover (a)/(c) only; Recital 71 "should"; 22(4) "(a) or (g)"), with
+  rows that separate the card's claims from the model's paraphrase. Then v15 as queued.
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
@@ -89,7 +94,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v14.1 (#24 × 5, ≈ 20k tokens) once its PR is merged; then v15 (list-only instruction).
+- **Next run:** v14.2 (once drafted, executed and merged), then v15 (list-only instruction).
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft

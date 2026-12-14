@@ -1,6 +1,6 @@
 # Art. 22 card: give #24 the Regulation's automated-decision safeguards (v14.1)
 
-**Status: EXECUTED 2026-12-13, steps 1–7 (§12); run (steps 8–10) after PR #20 merges.** Drafted the same day (GOVERNANCE.md §A). Comes from owner decision
+**Status: EXECUTED and RUN 2026-12-13 (§12, §13). Row 1 fixed (5 of 5), row 2a trips: outcome C as written; owner decision R1 (a): reverted the same night (§14)** (`RAG_Benchmark_Report_v14.1.md`). Drafted the same day (GOVERNANCE.md §A). Comes from owner decision
 **M1 (a)** on 2026-12-13 ("Let's go with your recommendation and fix #24 safeguard gap as its own
 change"): keep v14, and fix the one gap v14 caused, measured alone. Parent:
 `GDPR_Text_Layer_refactor.md` (v14). Evidence: `docs/reports/RAG_Benchmark_Report_v14.md`, "#24, the
@@ -318,3 +318,24 @@ tests or thresholds; corrected before executing.
 **Remaining (Groq, weekend):** steps 8–10, after the owner merges PR #20 (pre-flight requires the
 card on `origin/main`). Mufasa was running again by the end of this session; confirm it is off
 before the run, since the Groq budget is shared.
+
+## 13. Execution record, part 2 (2026-12-13, Sunday night; Groq)
+
+Owner: "merged, run the v14.1 benchmark now". PR #20 merged (`6679328`); checkout = `origin/main`
+(tree = `bc74803`); hash `6d4052b2…` repo = container; readiness 6/6; Groq 999/1000.
+
+| Step | Result |
+| --- | --- |
+| 8 | Pre-flight as above. Mufasa's containers were up; its AI-analysis state not checked (cost endpoint needs auth) |
+| 9 | `GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v14_1_after`: 5/5, 0 errors, 23:37–23:39 EST. `audit_logs` 590–594: card delivered 5/5 (row 0) |
+| 10 | All 5 answers read → `docs/reports/RAG_Benchmark_Report_v14.1.md`. Row 1 **5 of 5** (fixed); row 3 2 → 0; **row 2a trips** (E1 22(3) safeguards for every exception 3/5, E2 Recital 71's explanation as an obligation 3/5, E3 22(4) widened to any Art. 9(2) ground 2/5) → **outcome C as written**. Not yet reverted: owner decision **R1** |
+
+## 14. Rollback record (2026-12-13, owner decision R1 (a))
+
+Owner: "I will go with your recommendation according to best practices for use cases like this."
+§9 carried out: `git revert c3f31af` (commit `fae0eec`, on PR #21's branch). The `backend/` tree is
+byte-identical to the pre-card commit `1271d70`; mapping SHA-256 back to **`a45ad960…`** in the
+repo, `grc-backend` and `grc-backend-test` (both rebuilt); readiness 6/6 on both; the seven cards
+fire for the same questions as before v14.1; CI unit 233 passed (the two card tests left with the
+card). #24 is back in its v14 state. **Next: v14.2**, a reworked card drafted against E1–E3 of
+`RAG_Benchmark_Report_v14.1.md`, measured against the v14 baseline.

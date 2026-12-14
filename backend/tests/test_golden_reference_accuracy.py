@@ -126,23 +126,3 @@ def test_cited_pages_exist():
                 if not 1 <= int(n) <= limit:
                     problems.append(f"{e['id']}: page {n} > {limit}")
     assert not problems, problems
-
-
-def test_gdpr_art22_states_the_minimum_safeguards():
-    """v14.1 (docs/refactors/GDPR_Art22_Card_refactor.md): after v14, Art. 22(3)'s safeguards sat in
-    a chunk ranked 3,511th for #24, and 3 of 3 answers left them out. The card quotes them."""
-    assert "GDPR_ART22_AUTOMATED_DECISIONS" in _entries(), "Art. 22 entry missing"
-    t = _flat(_text("GDPR_ART22_AUTOMATED_DECISIONS"))
-    for needed in ("article 22(3)", "points (a) and (c)", "at least the right to obtain human intervention",
-                   "to express his or her point of view", "to contest the decision"):
-        assert needed in t, f"Art. 22 entry lacks {needed!r}"
-
-
-def test_gdpr_art22_keeps_explanation_in_the_recital():
-    """The Articles give "meaningful information about the logic involved" (13(2)(f), 14(2)(g),
-    15(1)(h)); "an explanation of the decision" is Recital 71's wording, not an Article's."""
-    assert "GDPR_ART22_AUTOMATED_DECISIONS" in _entries(), "Art. 22 entry missing"
-    t = _flat(_text("GDPR_ART22_AUTOMATED_DECISIONS"))
-    assert "right to an explanation" not in t
-    assert "recital 71" in t
-    assert t.find("explanation") > t.find("recital 71"), "'explanation' appears before Recital 71"

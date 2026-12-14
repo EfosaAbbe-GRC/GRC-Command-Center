@@ -45,6 +45,16 @@ executed, steps 1–7: tests red → card appended by script → every clause fo
 4.0.1 and poppler → 235 unit tests → fires for #24 only, other cards unchanged → dev + test rebuilt,
 hash `6d4052b2…`, readiness 6/6 → probe identical. Committed to PR #20 (v13.1 precedent). Run after merge.
 
+**Owner merged PR #20 (`6679328`): "run the v14.1 benchmark now".** Pre-flight clean (tree = tested
+commit, hash repo = container, readiness 6/6, Groq 999/1000; Mufasa containers up, AI state unchecked).
+#24 × 5 at 23:37 EST, 5/5. All three Art. 22(3) safeguards in 5 of 5 bodies, correctly scoped to (a)/(c);
+misattribution 2 → 0. But summaries over-generalise: safeguards for every exception (3/5; also seen
+pre-v14), Recital 71's explanation as a "must" (3/5), 22(4) widened to any Art. 9(2) ground (2/5) →
+row 2a trips, **outcome C as written**. Not reverted; put to the owner as **R1** (recommended: follow the
+rule, revert, then a v14.2 card draft). Report `RAG_Benchmark_Report_v14.1.md`; branch `rag/v14.1-run`.
+**R1 (a), revert** ("go with your recommendation according to best practices"): `fae0eec`, `backend/`
+identical to pre-card, dev + test rebuilt, hash `a45ad960…`, readiness 6/6, unit 233. v14.2 draft next.
+
 ---
 
 # Session Log — 2026-12-06 (Sunday; no Groq): startup account scan tested and shown to fire
