@@ -1,3 +1,19 @@
+# Session Log — 2026-12-14 (Monday; no Groq): v14.2 Art. 22 card drafted
+
+The owner: "draft v14.2". Draft `docs/refactors/GDPR_Art22_Card_v14_2_refactor.md` on branch
+`rag/v14.2-art22-card-draft`, docs only. The card is v14.1's with three edits, one per measured error
+family: E1 (safeguards applied to every exception) gets a sentence scoping 22(3) to points (a)/(c) and
+pointing (b) to the authorising law (22(2)(b)); E3 (22(4) widened to any Art. 9(2) ground) gets the two
+accepted points, (a) and (g), quoted from p38; E2 (Recital 71's explanation as a "must") loses its
+source: `audit_logs` re-counted today shows "explanation" 0 times in v14's #24 contexts (572, 578, 584)
+and once in each v14.1 context (590–594), at character 2,565 inside the card. 446 words (v14.1: 408);
+triggers unchanged. Checklist splits v14.1's row 2 into 2a (the card's own text wrong → revert on
+any) and 2b (paraphrase, same family ≥ 2 of 5 → revert). Pre-commit check caught one figure: the
+expected test count is 240, not 239 (four test functions, not three; v14.1's
+`keeps_explanation_in_the_recital` is deliberately not restored). Next: owner Q1–Q4 + EXECUTE.
+
+---
+
 # Session Log — 2026-12-13 (Sunday; Groq): v14, GDPR text layer re-extracted, outcome C as written
 
 The owner: "pick up cold … run the benchmark for this week." The next run, v14, had no draft and the
