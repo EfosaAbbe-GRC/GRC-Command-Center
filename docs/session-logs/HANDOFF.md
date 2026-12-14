@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. ▶ Next: v14.2 card draft (weekday, no Groq); first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. 2026-12-14: **v14.2 card DRAFTED** (`GDPR_Art22_Card_v14_2_refactor.md`, docs-only PR). ▶ Next: owner answers Q1–Q4 + EXECUTE (no Groq), then a weekend run; first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -50,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v14.1 RUN Sun 2026-12-13 (outcome C) → REVERTED (R1 (a)); next: v14.2 draft (weekday)
+## ▶ Benchmark: v14.1 RUN Sun 2026-12-13 (outcome C) → REVERTED (R1 (a)); v14.2 DRAFTED 12-14, awaiting EXECUTE
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -78,9 +78,14 @@ weekdays. Weekdays are for drafting.
   **outcome C as written.** **✅ R1 decided (a), revert, 2026-12-13:** `fae0eec` (on PR #21), dev + test
   rebuilt, **mapping hash back to `a45ad960…`**, readiness 6/6 both. ~~▶ Owner: merge PR #21.~~ **Merged
   2026-12-14 (`d7dffe4`)**; `main` = dev = test hash `a45ad960…`.
-  **▶ Next (weekday, no Groq): v14.2 draft**, a reworked Art. 22 card against E1–E3 (e.g. state that
-  22(3)'s minimum safeguards cover (a)/(c) only; Recital 71 "should"; 22(4) "(a) or (g)"), with
-  rows that separate the card's claims from the model's paraphrase. Then v15 as queued.
+  ~~▶ Next (weekday, no Groq): v14.2 draft~~ **✅ Drafted 2026-12-14**
+  (`docs/refactors/GDPR_Art22_Card_v14_2_refactor.md`): v14.1's card with three edits only, each tied
+  to a measured error family: E1, a sentence scoping 22(3) to (a)/(c) and pointing (b) to the
+  authorising law (22(2)(b)); E3, 22(4)'s two Art. 9(2) points named verbatim (p38); E2, the Recital 71
+  sentence removed (`audit_logs`: the card was the only source of "explanation", 0 of 3 v14 contexts,
+  1 in each of 5 v14.1 contexts). Rows 2a (card-text) and 2b (paraphrase) now separate. Expected CI
+  unit 240 (re-count at execution). **▶ Owner: Q1–Q4 + EXECUTE** (execution needs no Groq; the run
+  is a weekend, Mufasa off). Then v15 as queued.
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
@@ -123,7 +128,7 @@ weekdays. Weekdays are for drafting.
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
 - **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → ~~**v14** GDPR
-  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → **v14.2** reworked card (draft next) → **v15** list-only instruction (also measures v13's 1-of-3
+  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → **v14.2** reworked card (drafted 12-14, awaiting EXECUTE) → **v15** list-only instruction (also measures v13's 1-of-3
   elaborations and v13.1's inverted 6(3) summaries) → #21 penalties / #49 checkable grade (D3) /
   F1's 6(3) card edit if (a).
 

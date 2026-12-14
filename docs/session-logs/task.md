@@ -17,7 +17,8 @@
 - [x] ~~Owner: merge PR #20~~ merged 2026-12-13 (`6679328`). v14.1 run 23:37 EST: 5/5; safeguards 5 of 5 (fixed); misattribution 2 → 0; **row 2a trips** (E1 3/5, E2 3/5, E3 2/5) → **outcome C as written**. Report `RAG_Benchmark_Report_v14.1.md`.
 - [x] **Owner: R1 → decided (a) revert, 2026-12-13.** `fae0eec`; dev + test rebuilt, hash back to `a45ad960…`, readiness 6/6, unit 233.
 - [x] ~~Owner: merge PR #21~~ merged 2026-12-14 (`d7dffe4`); `main` = dev = test hash `a45ad960…`.
-- [ ] **v14.2 draft** (weekday): reworked Art. 22 card against E1–E3; rows separating card claims from paraphrase.
+- [x] **v14.2 draft** 2026-12-14: `GDPR_Art22_Card_v14_2_refactor.md` (three edits to v14.1's card, one per error family E1–E3; rows 2a card-text vs 2b paraphrase; expected unit 240).
+- [ ] **Owner: v14.2 Q1–Q4 + EXECUTE** (no Groq), then the weekend run (#24 × 5, Mufasa off).
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.
