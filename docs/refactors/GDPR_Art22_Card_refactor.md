@@ -1,6 +1,6 @@
 # Art. 22 card: give #24 the Regulation's automated-decision safeguards (v14.1)
 
-**Status: DRAFT 2026-12-13, awaiting EXECUTE** (GOVERNANCE.md §A). Comes from owner decision
+**Status: EXECUTED 2026-12-13, steps 1–7 (§12); run (steps 8–10) after PR #20 merges.** Drafted the same day (GOVERNANCE.md §A). Comes from owner decision
 **M1 (a)** on 2026-12-13 ("Let's go with your recommendation and fix #24 safeguard gap as its own
 change"): keep v14, and fix the one gap v14 caused, measured alone. Parent:
 `GDPR_Text_Layer_refactor.md` (v14). Evidence: `docs/reports/RAG_Benchmark_Report_v14.md`, "#24, the
@@ -295,3 +295,26 @@ Confirmed unchanged: the chunk ranks in §1; every quoted span of §4.1 is in th
 pypdf 4.0.1 (the information-duty sentence 3 times, the rest once); PDF page = OJ page on pages 14,
 27, 33, 41–43, 46; the CI unit baseline (233 passed, 1 skipped, 5 deselected). v14 report
 corrections are marked in the report itself (row 1 counts, #21, #35, #24's "before").
+
+## 12. Execution record, part 1 (2026-12-13, owner's EXECUTE; no Groq)
+
+Owner: "I will go with your recommendation but re-assess your work again and if there are no more
+errors or gaps then EXECUTE." N1–N3 as recommended (the card; §4.1's text without Recital 71's child
+sentence; five samples, name v14.1; row 1's high bar kept). The second pass (§11) found three more
+errors, all in narrative (two in the v14 report, one sentence in §3), none in the card, triggers,
+tests or thresholds; corrected before executing.
+
+| Step | Result |
+| --- | --- |
+| 1 | §5's two tests added: **red** (2 failed, 18 passed) |
+| 2 | Entry appended by script from §4.1's code block (`verified.on` 2026-12-13). Script checks: the file's existing bytes are an untouched prefix; the 7 old entries parse identical and in order; the new entry equals §4.1. LF kept |
+| 3 | Every clause found on its cited page with **both** pypdf 4.0.1 (in the backend image) and poppler: 12 of 12 spans (pp 14, 33, 41, 42, 43, 46), 0 failures; the article labels in the card (22(1)–(4), 4(4), 13(2)(f)/14(2)(g), 15(1)(h), Recital 71) present |
+| 4 | 20/20 card tests green; CI unit command **235 passed**, 1 skipped, 5 deselected (= 233 + 2) |
+| 5 | Offline firing, all 50 questions, old file vs new: the 7 existing entries fire for exactly the same questions (#4, #12, #16–#19, #21, #26, #49); the new entry for **#24 only** (0.896; next #26 0.520) |
+| 6 | Dev backend rebuilt; test stack brought up and rebuilt. Mapping SHA-256 **`6d4052b2…`** in the repo, `grc-backend` and `grc-backend-test` (was `a45ad960…`); readiness 6/6 and PII healthy on both. Retrieval probe, all 50 questions: byte-identical to `retrieval_probe_v14_after.json` (row 0's third part) |
+| 7 | Committed to PR #20's branch, not a new PR: the v13.1 precedent (PR #11), so one merge carries v14's record and this change, with no stacked PR. The run still measures this change alone |
+
+**Deployed before merge:** dev and test now serve the card, as v13.1 did. Rollback is §9.
+**Remaining (Groq, weekend):** steps 8–10, after the owner merges PR #20 (pre-flight requires the
+card on `origin/main`). Mufasa was running again by the end of this session; confirm it is off
+before the run, since the Groq budget is shared.

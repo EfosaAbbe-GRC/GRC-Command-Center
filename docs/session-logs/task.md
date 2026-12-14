@@ -13,7 +13,8 @@
 - [x] Runs `v14_before` / `v14_after` (6 GDPR questions × 3): 36/36, 0 errors. Regulation chunks #28 1 → 7, #24 2 → 4, #25 7 → 8; #26 COMPLETE 3/3.
 - [x] Report `RAG_Benchmark_Report_v14.md`; archives + both probe outputs in `docs/reports/`.
 - [x] **Owner: M1 → decided (a) keep, 2026-12-13** ("go with your recommendation and fix #24 safeguard gap as its own change"). Was: (a) keep v14 (recommended) or (b) restore. Row 6 tripped on #33 (Recital 77 misattribution, unchanged source); #24 lost Art. 22(3)'s safeguards 3 of 3 (omission, caused by the change).
-- [x] #24 Art. 22(3) gap: measured (the safeguards chunk ranks 3,511th, not "just below the cut"; correction in the v14 report) and drafted as **v14.1**, `GDPR_Art22_Card_refactor.md`, awaiting EXECUTE.
+- [x] #24 Art. 22(3) gap: measured (the safeguards chunk ranks 3,511th, not "just below the cut"; correction in the v14 report) and drafted as **v14.1**, `GDPR_Art22_Card_refactor.md`; two accuracy passes (12 corrections, dated); **EXECUTED 2026-12-13** (no Groq): card appended, tests 235, fires #24 only, dev + test hash `6d4052b2…`; committed to PR #20.
+- [ ] **Owner: merge PR #20**, then v14.1 run (#24 × 5, weekend, Mufasa off) → `RAG_Benchmark_Report_v14.1.md`.
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.

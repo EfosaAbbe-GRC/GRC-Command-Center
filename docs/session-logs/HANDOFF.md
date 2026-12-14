@@ -50,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v14 RUN Sun 2026-12-13 (outcome C, kept); ▶ Owner: merge PR #20, EXECUTE v14.1
+## ▶ Benchmark: v14 RUN Sun 2026-12-13 (outcome C, kept); v14.1 EXECUTED (no Groq); ▶ Owner: merge PR #20, then the 5-call run
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -67,9 +67,14 @@ weekdays. Weekdays are for drafting.
   10~~ corrected after M1: the safeguards chunk ranks 3,511th, see the v14 report). **Also found:** the 09-27 damage table was
   pypdf 6.5.0, not the index's 4.0.1; corrected with dated callouts.
 - **✅ M1 decided (a), keep v14, 2026-12-13.** ~~(b) restore~~ not taken; `faiss_pre-v14_2026-12-13.tar`
-  stays as the rollback point. **▶ Owner: merge PR #20, then read `GDPR_Art22_Card_refactor.md`
-  (v14.1) and say EXECUTE.** Its run needs the card on `origin/main` (pre-flight rule), so: v14.1
-  no-Groq steps + PR → owner merges → 5-call run on a weekend. Then v15 as queued.
+  stays as the rollback point. **✅ v14.1 EXECUTED 2026-12-13 (no Groq, §12 of `GDPR_Art22_Card_refactor.md`):**
+  Art. 22 card appended (8 entries), tests red → green, CI unit 235 passed, card clauses checked
+  with pypdf 4.0.1 and poppler, fires for #24 only; dev + test rebuilt, **mapping hash `6d4052b2…`**
+  (was `a45ad960…`), readiness 6/6 both; retrieval probe identical. Committed to PR #20.
+  **▶ Owner: merge PR #20. Then the run (weekend, Mufasa off):** pre-flight (checkout =
+  `origin/main`, hash `6d4052b2…` repo = container, readiness, Groq probe) →
+  `GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v14_1_after` (≈ 20k tokens) → read against
+  the draft's §6 → `RAG_Benchmark_Report_v14.1.md`. Then v15 as queued.
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new

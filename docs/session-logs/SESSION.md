@@ -38,6 +38,13 @@ overlap 0.36, ≈ 20k tokens (not 35k), card 408 words (not "similar to Art. 5")
 38 hyphen splits, 233 unit tests. Lesson: re-derive figures from the raw record before writing them,
 not from the session's own notes.
 
+**Second pass, then EXECUTE** ("re-assess your work again and if there are no more errors or gaps
+then EXECUTE"): three more narrative errors (v14 #24's special-category line is Recital 71, not Art.
+22(4); #28's old range was 2 of 3; one draft sentence), corrected; none in the change itself. v14.1
+executed, steps 1–7: tests red → card appended by script → every clause found on its page with pypdf
+4.0.1 and poppler → 235 unit tests → fires for #24 only, other cards unchanged → dev + test rebuilt,
+hash `6d4052b2…`, readiness 6/6 → probe identical. Committed to PR #20 (v13.1 precedent). Run after merge.
+
 ---
 
 # Session Log — 2026-12-06 (Sunday; no Groq): startup account scan tested and shown to fire
