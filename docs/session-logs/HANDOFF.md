@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-13 (Sun): **v14 executed and run (GDPR text layer re-extracted, index rebuilt); outcome C as written; owner kept it (M1 (a)); #24 gap drafted as v14.1, awaiting EXECUTE** (report `RAG_Benchmark_Report_v14.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. ▶ Next: v14.2 card draft (weekday, no Groq); first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -26,7 +26,7 @@ reports `pii_redaction`.
 | `smoke_test.py` (dev, `:8001`) | **47/47** (3 read-only risk-register checks added) | 2026-11-08 |
 | `test_pii.py` (in the container) | **23/23** on dev | 2026-10-31 |
 | `pytest` (from `backend/`) | **307 passed, 6 skipped** with `--ignore=tests/test_interview_sim.py` (its 12 Groq tests left out; v13.1's 2 new tests in). Last full run incl. Groq: 305/6 on 11-15 | 2026-11-22 |
-| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **216 passed, 1 skipped** (PII, run in the image job), 5 deselected | 2026-11-30 (PR #12) |
+| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **233 passed, 1 skipped** (PII, run in the image job), 5 deselected (was 216 on 11-30; tests added since) | 2026-12-13 (local + CI on PRs #20, #21) |
 | `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** in CI on a fresh build; `test_pii.py` inside that image **23/23**, no network | 2026-11-30 (PR #12) |
 | RAG, citable | **42% → 92%** (v8, 46/50) | 2026-09-27 |
 | RAG, latest full run | v12: legacy 96% (48/50), graded 96% (48/50), identical to v11 — **not citable as accuracy**; 3-v-3 verdict final 11-15 | 2026-11-08 / 11-15 |
@@ -76,7 +76,8 @@ weekdays. Weekdays are for drafting.
   "meaningful information" misattribution 2 → 0; **row 2a trips** in summaries: safeguards stated
   for every exception 3/5, Recital 71's explanation as an obligation 3/5, 22(4) widened 2/5 →
   **outcome C as written.** **✅ R1 decided (a), revert, 2026-12-13:** `fae0eec` (on PR #21), dev + test
-  rebuilt, **mapping hash back to `a45ad960…`**, readiness 6/6 both. **▶ Owner: merge PR #21.**
+  rebuilt, **mapping hash back to `a45ad960…`**, readiness 6/6 both. ~~▶ Owner: merge PR #21.~~ **Merged
+  2026-12-14 (`d7dffe4`)**; `main` = dev = test hash `a45ad960…`.
   **▶ Next (weekday, no Groq): v14.2 draft**, a reworked Art. 22 card against E1–E3 (e.g. state that
   22(3)'s minimum safeguards cover (a)/(c) only; Recital 71 "should"; 22(4) "(a) or (g)"), with
   rows that separate the card's claims from the model's paraphrase. Then v15 as queued.
@@ -122,7 +123,7 @@ weekdays. Weekdays are for drafting.
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
 - **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → ~~**v14** GDPR
-  PDF re-extract + re-ingest~~ (run 12-13, kept) → **v14.1** Art. 22 card (#24) → **v15** list-only instruction (also measures v13's 1-of-3
+  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → **v14.2** reworked card (draft next) → **v15** list-only instruction (also measures v13's 1-of-3
   elaborations and v13.1's inverted 6(3) summaries) → #21 penalties / #49 checkable grade (D3) /
   F1's 6(3) card edit if (a).
 

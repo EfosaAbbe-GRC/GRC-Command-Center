@@ -488,6 +488,21 @@ over the socket, as the tests do). Chain check: `python scripts/verify_audit_cha
   straight to a file (`python ... > out.log 2>&1`, no pipe) and read the file after, never pipe a
   long-running script's stdout through `head`/`tail` on this setup.
 
+- **The chunk overlap often carries nothing (measured 2026-12-13).** `RecursiveCharacterTextSplitter`
+  (1000/100) cuts at line breaks, and its 100-character overlap carries only *whole lines* that fit.
+  PDFs with long lines (the GDPR copy's are ~170 characters) get zero overlap, so an article can be
+  cut mid-sentence with its second half in a chunk about the next article: Art. 22(3)'s safeguards
+  ranked 3,511th for the Art. 22 question. Reproduce a split exactly with the image's own loader and
+  splitter before claiming where a boundary falls (`GDPR_Art22_Card_refactor.md` §1).
+- **Measure ingest text with the image's pypdf (4.0.1), never the laptop's (6.5.0).** The two read
+  the same PDF differently; the 09-27 damage table used the wrong one (`GDPR_Text_Layer_refactor.md`
+  §1.2). Run measurements in a one-off backend container (`--network none`, volumes `:ro`);
+  `scripts/retrieval_probe.py` repeats `query()`'s retrieval with zero Groq.
+- **A verbatim golden card fixes missing source text, not loose paraphrase (v14.1, 2026-12-13).**
+  The Art. 22 card put all three safeguards in 5 of 5 answers, but summaries over-generalised its
+  scope at 2–3 of 5, so the pre-registered rule tripped and the card was **reverted as written**
+  (owner, "best practices"). Pre-register card claims and model paraphrase as separate rows.
+
 ## Key numbers to not re-derive
 
 - Benchmark trajectory (**corrected 2026-08-05**): 42 (v1, Apr 11) → 70 → 76 → 80 → 84 (v5, Jul 18)
