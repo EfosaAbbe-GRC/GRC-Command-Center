@@ -52,6 +52,8 @@ misattribution 2 → 0. But summaries over-generalise: safeguards for every exce
 pre-v14), Recital 71's explanation as a "must" (3/5), 22(4) widened to any Art. 9(2) ground (2/5) →
 row 2a trips, **outcome C as written**. Not reverted; put to the owner as **R1** (recommended: follow the
 rule, revert, then a v14.2 card draft). Report `RAG_Benchmark_Report_v14.1.md`; branch `rag/v14.1-run`.
+**R1 (a), revert** ("go with your recommendation according to best practices"): `fae0eec`, `backend/`
+identical to pre-card, dev + test rebuilt, hash `a45ad960…`, readiness 6/6, unit 233. v14.2 draft next.
 
 ---
 

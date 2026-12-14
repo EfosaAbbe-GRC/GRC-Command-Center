@@ -2,7 +2,7 @@
 
 **Run date:** Sunday 2026-12-13, 23:37–23:39 EST (04:37–04:39 UTC 12-14) · subset, #24 × 5 ·
 5/5 calls, 0 errors · **target met (row 1: 5 of 5), but row 2a trips: outcome C as written.
-Owner decision R1 pending.**
+Owner decision R1 (a): reverted, 2026-12-13.**
 
 **Draft:** `docs/refactors/GDPR_Art22_Card_refactor.md` (owner: EXECUTE, N1–N3 as recommended).
 **Archive:** `rag_benchmark_repeats_v14_1_after.json` (this folder). **Before:** v14's
@@ -90,6 +90,10 @@ gives the model correct text; it doesn't stop it paraphrasing that text loosely.
 territory (an instruction to stay within the source's wording and scope), not a card problem alone.
 
 ## R1 (owner)
+
+**Decided 2026-12-13: R1 (a), revert** ("I will go with your recommendation according to best
+practices for use cases like this"). Revert commit `fae0eec`; dev and test rebuilt, mapping hash
+back to `a45ad960…`, readiness 6/6 on both (draft §14). v14.2 queued.
 
 - **R1 (a) Follow the rule: revert. Recommended.** `git revert c3f31af`, rebuild dev and test,
   hash back to `a45ad960…`; #24 returns to v14's state (no safeguards, 2 of 3 misattributions).
