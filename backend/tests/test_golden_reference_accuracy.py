@@ -69,6 +69,10 @@ KNOWN_ERRORS = [
     # v13 run, #17 s1: never in the card; pinned so no edit puts it there.
     # Art. 43(2): Annex III points 2-8 use internal control, no notified body.
     ("EU_AI_ACT_RISK_TIERS", "conformity assessment by a notified body"),
+    # v14.1 run (RAG_Benchmark_Report_v14.1.md), error families E1-E3; never in the v14.2 card.
+    ("GDPR_ART22_AUTOMATED_DECISIONS", "irrespective of the exception"),   # E1: 22(3) covers (a)/(c)
+    ("GDPR_ART22_AUTOMATED_DECISIONS", "an exception in article 9(2)"),    # E3: 22(4) allows (a)/(g) only
+    ("GDPR_ART22_AUTOMATED_DECISIONS", "right to an explanation"),         # E2: Recital 71's wording
 ]
 
 
@@ -126,3 +130,50 @@ def test_cited_pages_exist():
                 if not 1 <= int(n) <= limit:
                     problems.append(f"{e['id']}: page {n} > {limit}")
     assert not problems, problems
+
+
+# v14.2 (docs/refactors/GDPR_Art22_Card_v14_2_refactor.md): v14.1's card, reworked against the three
+# error families its run found (E1-E3). The tests read the card text the model is given, and its
+# citations; the verified.note is a record for people and may name what was left out.
+ART22 = "GDPR_ART22_AUTOMATED_DECISIONS"
+
+
+def test_gdpr_art22_states_the_minimum_safeguards():
+    """v14.1: after v14, Art. 22(3)'s safeguards sat in a chunk ranked 3,511th for #24, and 3 of 3
+    answers left them out. The card quotes them."""
+    assert ART22 in _entries(), "Art. 22 entry missing"
+    t = _flat(_text(ART22))
+    for needed in ("article 22(3)", "points (a) and (c)", "at least the right to obtain human intervention",
+                   "to express his or her point of view", "to contest the decision"):
+        assert needed in t, f"Art. 22 entry lacks {needed!r}"
+
+
+def test_gdpr_art22_scopes_the_safeguards():
+    """E1: 3 of 5 v14.1 answers stated 22(3)'s safeguards for every exception. 22(3) opens "In the
+    cases referred to in points (a) and (c)"; for (b) the authorising law lays down the measures."""
+    assert ART22 in _entries(), "Art. 22 entry missing"
+    t = _flat(_text(ART22))
+    for needed in ("covers points (a) and (c) only", "for point (b)", "article 22(2)(b)"):
+        assert needed in t, f"Art. 22 entry lacks {needed!r}"
+
+
+def test_gdpr_art22_names_the_two_article_9_points():
+    """E3: 2 of 5 v14.1 answers widened 22(4) to "an exception in Article 9(2)". It accepts only
+    9(2)(a) explicit consent and 9(2)(g) substantial public interest, of ten points (a) to (j)."""
+    assert ART22 in _entries(), "Art. 22 entry missing"
+    t = _flat(_text(ART22))
+    for needed in ("point (a) or (g) of article 9(2)", "ten points", "explicit consent",
+                   "substantial public interest"):
+        assert needed in t, f"Art. 22 entry lacks {needed!r}"
+
+
+def test_gdpr_art22_leaves_recital_71_out():
+    """E2: the card's Recital 71 sentence was the only source of "explanation" in #24's v14.1
+    contexts, and 3 of 5 answers turned it into an obligation. Neither card text nor citations
+    carry it."""
+    assert ART22 in _entries(), "Art. 22 entry missing"
+    t = _flat(_text(ART22))
+    cites = _flat(json.dumps(_entries()[ART22]["citations"]))
+    for absent in ("recital 71", "explanation"):
+        assert absent not in t, f"Art. 22 card text says {absent!r}"
+    assert "recital 71" not in cites, "Art. 22 citations still list Recital 71"
