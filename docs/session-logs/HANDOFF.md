@@ -1,6 +1,6 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. 2026-12-14: **v14.2 card DRAFTED** (`GDPR_Art22_Card_v14_2_refactor.md`, PR #23 merged `a88cbe7`). **2026-12-18: v14.2 EXECUTED** (no Groq; hash `891ca4c5…` repo = dev = test, CI unit 240). ▶ Next: owner merges the v14.2 PR, then the weekend run (#24 × 5, Mufasa off); first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
+**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. 2026-12-14: **v14.2 card DRAFTED** (`GDPR_Art22_Card_v14_2_refactor.md`, PR #23 merged `a88cbe7`). **2026-12-18: v14.2 EXECUTED** (no Groq; hash `891ca4c5…` repo = dev = test, CI unit 240); PR #24 merged (`9a74e13`). **2026-12-19: v14.2 RUN**: row 1 5 of 5, E2/E3 0, E1 1 → outcome A on the reading stated; s4 borderline. ▶ Next: owner decision **W1** + merge the run PR; first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
 blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
@@ -50,7 +50,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v14.1 RUN Sun 2026-12-13 (outcome C) → REVERTED (R1 (a)); v14.2 EXECUTED 12-18, awaiting merge + weekend run
+## ▶ Benchmark: v14.2 RUN Sat 2026-12-19 (outcome A on the reading stated) → owner decision W1
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -89,10 +89,14 @@ weekdays. Weekdays are for drafting.
   `e620406`; tests 7 red → green, 7 of 7 mutations caught, CI unit **240**; 13 of 13 clauses with
   pypdf 4.0.1 + poppler; fires for #24 only (0.896); **mapping hash `891ca4c5…`** repo = dev = test;
   readiness 6/6 both; retrieval probe byte-identical to v14's. Dev/test serve the card before merge.
-  **▶ Owner: merge the v14.2 PR. Then (weekend, Mufasa off):** pre-flight (checkout = `origin/main`,
-  hash `891ca4c5…`, readiness, Groq probe), `GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5
-  GRC_BENCH_LABEL=v14_2_after`, read 5 answers against draft §5 → `RAG_Benchmark_Report_v14.2.md`,
-  every figure re-derived by script before commit. Then v15 as queued.
+  ~~▶ Owner: merge the v14.2 PR, then the weekend run~~ **PR #24 merged (`9a74e13`). ✅ RUN Sat
+  2026-12-19** 11:24–11:27 EST, Mufasa off (`RAG_Benchmark_Report_v14.2.md`, draft §10): 5/5, 0
+  errors; card verbatim in 5/5 contexts, retrieved part = v14's; row 1 **5 of 5**; E2 **0** (was 3),
+  E3 **0** (was 2), E1 **1** (was 3; s1); leads: 22(1) as objection 1, information exception
+  miscited 1; row 3 0. **Outcome A on the reading stated; s4's summary is borderline E1 (counted:
+  2 of 5 → C).** **▶ Owner: W1** — (a) s4 not E1, keep (recommended); (b) s4 E1, revert `e620406`
+  and go to v15 first. Then merge the run PR. Groq probe now reports a **100-request daily limit**
+  (1,000 before; tokens/min unchanged): check before v15's planning. Then v15 as queued.
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
@@ -107,7 +111,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v14.2 (executed 12-18; after merge, a weekend), then v15 (list-only instruction).
+- **Next run:** v15 (list-only instruction; E1 summary scope as a measured family), after W1.
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft
