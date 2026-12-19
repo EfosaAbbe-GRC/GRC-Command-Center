@@ -167,5 +167,35 @@
     ],
     "source_file": "ISO 27001-2022 BookLet.pdf",
     "verified": {"against": "ISO 27001-2022 BookLet.pdf", "on": "2026-11-15", "method": "tier-1 text, claim by claim; pdf page numbers", "draft": "docs/refactors/Golden_Reference_Correction_refactor.md"}
+  },
+  {
+    "id": "GDPR_ART22_AUTOMATED_DECISIONS",
+    "framework": "GDPR",
+    "trigger_phrases": [
+      "Automated individual decision-making, including profiling, under the GDPR",
+      "What does Article 22 of the GDPR say about decisions based solely on automated processing?",
+      "Under GDPR, can a person obtain human intervention and contest an algorithmic decision about them?"
+    ],
+    "canonical_context": "GDPR (Regulation (EU) 2016/679) Article 22, 'Automated individual decision-making, including profiling'. Article 22(1): the data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her. Article 22(2): paragraph 1 shall not apply if the decision (a) is necessary for entering into, or performance of, a contract between the data subject and a data controller; (b) is authorised by Union or Member State law to which the controller is subject and which also lays down suitable measures to safeguard the data subject's rights and freedoms and legitimate interests; or (c) is based on the data subject's explicit consent. Article 22(3): in the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision. Article 22(3) therefore covers points (a) and (c) only; for point (b), the suitable measures are those that the authorising Union or Member State law itself lays down (Article 22(2)(b)). Article 22(4): decisions referred to in paragraph 2 shall not be based on special categories of personal data referred to in Article 9(1), unless point (a) or (g) of Article 9(2) applies and suitable measures to safeguard the data subject's rights and freedoms and legitimate interests are in place. Of Article 9(2)'s ten points, (a) to (j), Article 22(4) accepts only these two, and only with those suitable measures in place: point (a), the data subject has given explicit consent to the processing of those personal data for one or more specified purposes; and point (g), processing is necessary for reasons of substantial public interest, on the basis of Union or Member State law. Article 4(4) defines 'profiling' as any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person, in particular to analyse or predict aspects concerning that natural person's performance at work, economic situation, health, personal preferences, interests, reliability, behaviour, location or movements. Information and access: the controller must provide, under Articles 13(2)(f) and 14(2)(g), and the data subject has the right to obtain, under Article 15(1)(h), the existence of automated decision-making, including profiling, referred to in Article 22(1) and (4) and, at least in those cases, meaningful information about the logic involved, as well as the significance and the envisaged consequences of such processing for the data subject.",
+    "citations": [
+      {
+        "article": "Article 22(1)–(4)",
+        "pdf_pages": "46"
+      },
+      {
+        "article": "Article 9(2)(a), (g)",
+        "pdf_pages": "38"
+      },
+      {
+        "article": "Article 4(4)",
+        "pdf_pages": "33"
+      },
+      {
+        "article": "Articles 13(2)(f), 14(2)(g), 15(1)(h)",
+        "pdf_pages": "41, 42, 43"
+      }
+    ],
+    "source_file": "GDPR_Regulation_Text.pdf",
+    "verified": {"against": "GDPR_Regulation_Text.pdf", "on": "2026-12-18", "method": "tier-1 text, claim by claim; pdf page numbers", "draft": "docs/refactors/GDPR_Art22_Card_v14_2_refactor.md", "note": "abridged: Art. 9(2)(a)'s Member State exception and 9(2)(g)'s proportionality conditions omitted; Recital 71 deliberately left out (v14.1 E2); Arts. 21 and 35(3)(a) not included; see draft §3"}
   }
 ]
