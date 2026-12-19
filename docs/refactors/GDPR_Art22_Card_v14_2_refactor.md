@@ -1,6 +1,7 @@
 # Art. 22 card, reworked: close v14.1's three paraphrase errors (v14.2)
 
-**Status: DRAFT 2026-12-14, awaiting EXECUTE** (GOVERNANCE.md §A). Comes from owner decision
+**Status: EXECUTED 2026-12-18, steps 1–7 (no Groq; §9). Run (steps 8–10) waits for a weekend,
+Mufasa off, after the owner merges.** Drafted 2026-12-14 (GOVERNANCE.md §A). Comes from owner decision
 **R1 (a)** on 2026-12-13 (v14.1 reverted per its rule; "a v14.2 draft that rethinks the card against
 E1–E3"). Parent: `GDPR_Art22_Card_refactor.md` (v14.1). Evidence:
 `docs/reports/RAG_Benchmark_Report_v14.1.md`. Built shift-left: the error sources measured first,
@@ -138,7 +139,7 @@ In `backend/tests/test_golden_reference_accuracy.py`:
 | `test_gdpr_art22_states_the_minimum_safeguards` (v14.1's, restored) | "article 22(3)", "points (a) and (c)", the three safeguards word for word |
 | `test_gdpr_art22_scopes_the_safeguards` (new, E1) | "covers points (a) and (c) only" and "for point (b)" and "article 22(2)(b)" |
 | `test_gdpr_art22_names_the_two_article_9_points` (new, E3) | "point (a) or (g) of article 9(2)", "ten points", "explicit consent", "substantial public interest" |
-| `test_gdpr_art22_leaves_recital_71_out` (new, E2) | neither "recital 71" nor "explanation" in the entry |
+| `test_gdpr_art22_leaves_recital_71_out` (new, E2) | neither "recital 71" nor "explanation" in the ~~entry~~ **card text (`canonical_context`), and no "Recital 71" in its citations** *(corrected 2026-12-18, pre-execution QA: the entry's own `verified.note` says "Recital 71 deliberately left out", so a whole-entry check would fail on correct data; the model is given the card text, and the file's other tests read that)* |
 | `KNOWN_ERRORS` (3 rows, guards) | the entry never contains "irrespective of the exception", "an exception in article 9(2)", "right to an explanation" |
 | existing 14 accuracy + 4 hygiene tests | unchanged; must stay green |
 | `test_gdpr_art22_keeps_explanation_in_the_recital` (v14.1's) | **not restored**: it required the Recital 71 sentence this draft removes |
@@ -213,3 +214,27 @@ re-derived by script from the archive and `audit_logs`** (the 12-13 lesson).
 
 `git revert` of the data commit and a rebuild of dev and test; mapping hash back to `a45ad960…`.
 Data only; no schema, no index, no state.
+
+## 9. Execution record, part 1 (2026-12-18, Friday; owner's EXECUTE; no Groq)
+
+Owner, on 12-18: "Re-assess your work for accuracy and quality assurance before we move forward",
+then "Yes go ahead" (Q1–Q4 as recommended, with the narrowed Recital 71 test). The re-assessment
+re-checked every clause of §3 against the PDF and the three-edit claim against `c3f31af` before
+anything was changed. It found one gap in this draft (§4's Recital 71 test scope, corrected above)
+and three errors in Claude's chat summary, none in the card, triggers or thresholds. One of those
+three is a method lesson: Windows `pdftotext` writes CRLF, so a whitespace-squashed search across
+line breaks misses unless `\r` is stripped first.
+
+| Step | Result |
+| --- | --- |
+| 1 | Branch `rag/v14.2-art22-card` from `main` (`a88cbe7`). §4's 4 test functions + 3 `KNOWN_ERRORS` rows added: **red** (7 failed, 14 passed) |
+| 2 | Entry appended by script from §3's code block (`verified.on` 2026-12-18). Checks: the file's existing bytes (19,951) an untouched prefix; the 7 old entries parse identical and in order; the new entry equals §3; LF only; v14.1's layout. Word diff against `c3f31af`'s file: the two added sentences, the Recital 71 sentence removed, the citations (9(2)(a), (g) added, Recital 71 removed) and `verified` only |
+| 3 | Every clause on its cited page with **both** pypdf 4.0.1 (in `grc_command_center-backend`) and poppler: **13 of 13** spans (pp 33, 38, 41, 42, 43, 46), 0 failures; Art. 9(2)'s points read (a)–(j) on pp 38–39 with both; the 10 article labels in the card present |
+| 4 | 21/21 card tests green; CI unit command **240 passed**, 1 skipped, 5 deselected (= 233 + 7, as §4 expected). Mutations, each restored after: dropping the E1 sentence, E1's wording back, dropping the 9(2) naming, E3's wording back, Recital 71 back in the text, Recital 71 back in the citations, one safeguard dropped: **7 of 7 red** |
+| 5 | Offline firing, all 50 questions, `main`'s file vs the new one (in the image, no network): the 7 existing entries fire for exactly the same questions (#4, #12, #16–#19, #21, #26, #49); the new entry for **#24 only** (0.896; next #26 0.520, #17 0.449) |
+| 6 | Dev backend rebuilt, dev stack up; test backend rebuilt, test stack up. Mapping SHA-256 **`891ca4c5…`** in the repo, `grc-backend` and `grc-backend-test` (was `a45ad960…`); readiness **6/6** on both (its `llm_api_key` check lists Groq's models: no tokens, no answer generated). Retrieval probe, all 50 questions: **byte-identical** to the committed `retrieval_probe_v14_after.json` |
+| 7 | Data + tests in their own commit (`e620406`, revertible as §8); docs in a second commit; branch + PR (bot). The owner merges |
+
+**Deployed before merge:** dev and test now serve the v14.2 card, as v14.1 did. Rollback is §8.
+**Remaining (Groq, weekend, Mufasa off):** steps 8–10, after the owner merges (pre-flight requires
+the card on `origin/main`, hash `891ca4c5…`).
