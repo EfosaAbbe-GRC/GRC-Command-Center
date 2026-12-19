@@ -1,3 +1,19 @@
+# Session Log — 2026-12-19 (Saturday; Groq): v14.2 run, outcome A on the reading stated
+
+The owner: "i merged pr #24, Mufasa off, run v14.2." Pre-flight green (merge `9a74e13`, tree =
+tested tree, hash `891ca4c5…` everywhere, readiness 6/6, Mufasa down). The Groq probe reported a
+100-request daily limit for the first time (1,000 before); recorded, not acted on. 5/5 calls, 0
+errors. Row 0 proven more tightly than before: each context is the header, the card verbatim, then
+v14's retrieved context byte for byte. Read all five: every body right; E2 and E3 gone (0 of 5); E1
+1 of 5 (s1, same shape as a v14.1 counted sentence). s4's summary ("requires concrete safeguards
+(human review, the ability to contest, and clear information)" after naming all three bases) is
+borderline: not counted on the stated reading (no scope stated; v14.1 left ambiguous wording
+uncounted), but counting it makes E1 2 of 5 → outcome C. Put to the owner as **W1** rather than
+settled by the card's author (F1 lesson). **Owner: W1 (a)** ("i will go with your recommendation"): card kept, outcome A. Pre-commit re-derivation caught two of Claude's own figures
+(a context length off by one; v14's E1 column credited with v14's *before* answers); corrected.
+
+---
+
 # Session Log — 2026-12-18 (Friday; no Groq): v14.2 Art. 22 card executed
 
 Cold start: PR #23 (the v14.2 draft) found merged on 12-14 (`a88cbe7`); local `main` synced. The
