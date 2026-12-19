@@ -1,7 +1,7 @@
 # Art. 22 card, reworked: close v14.1's three paraphrase errors (v14.2)
 
 **Status: EXECUTED 2026-12-18 (§9); RUN 2026-12-19 (§10): row 1 5 of 5, E2/E3 0 of 5, E1 1 of 5 on
-the reading stated → outcome A; one borderline E1 summary decides it → owner decision W1.** Drafted 2026-12-14 (GOVERNANCE.md §A). Comes from owner decision
+the reading stated → outcome A; one borderline E1 summary decides it → owner decision **W1 (a), 2026-12-19: keep**.** Drafted 2026-12-14 (GOVERNANCE.md §A). Comes from owner decision
 **R1 (a)** on 2026-12-13 (v14.1 reverted per its rule; "a v14.2 draft that rethinks the card against
 E1–E3"). Parent: `GDPR_Art22_Card_refactor.md` (v14.1). Evidence:
 `docs/reports/RAG_Benchmark_Report_v14.1.md`. Built shift-left: the error sources measured first,
@@ -250,4 +250,4 @@ probe: 1,000; tokens per minute unchanged at 8,000).
 | --- | --- |
 | 8 | Pre-flight as above |
 | 9 | `GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v14_2_after`: 5/5, 0 errors, 11:24–11:27 EST. `audit_logs` 595–599: header + card verbatim + v14's retrieved context unchanged (ends with `audit_logs` 584), 5/5 identical; no "explanation" or "Recital 71" anywhere in the context (row 0) |
-| 10 | All 5 answers read against §2, v14.1's §3 and §5; figures re-derived by script → `docs/reports/RAG_Benchmark_Report_v14.2.md`. Row 1 **5 of 5**; 2a none; E2 **0**, E3 **0**, E1 **1** (s1), objection lead 1 (s3); 2c information-exception miscitation 1 (s4); row 3 0. **Outcome A on the reading stated.** s4's summary is borderline E1; counted, E1 is 2 of 5 → outcome C. Put to the owner as **W1** (report) |
+| 10 | All 5 answers read against §2, v14.1's §3 and §5; figures re-derived by script → `docs/reports/RAG_Benchmark_Report_v14.2.md`. Row 1 **5 of 5**; 2a none; E2 **0**, E3 **0**, E1 **1** (s1), objection lead 1 (s3); 2c information-exception miscitation 1 (s4); row 3 0. **Outcome A on the reading stated.** s4's summary is borderline E1; counted, E1 is 2 of 5 → outcome C. Put to the owner as **W1** (report). **Decided W1 (a)**, same day ("i will go with your recommendation"): s4 not counted, **outcome A, card kept** |

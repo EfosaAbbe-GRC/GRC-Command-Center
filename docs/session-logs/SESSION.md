@@ -9,7 +9,7 @@ v14's retrieved context byte for byte. Read all five: every body right; E2 and E
 (human review, the ability to contest, and clear information)" after naming all three bases) is
 borderline: not counted on the stated reading (no scope stated; v14.1 left ambiguous wording
 uncounted), but counting it makes E1 2 of 5 → outcome C. Put to the owner as **W1** rather than
-settled by the card's author (F1 lesson). Pre-commit re-derivation caught two of Claude's own figures
+settled by the card's author (F1 lesson). **Owner: W1 (a)** ("i will go with your recommendation"): card kept, outcome A. Pre-commit re-derivation caught two of Claude's own figures
 (a context length off by one; v14's E1 column credited with v14's *before* answers); corrected.
 
 ---

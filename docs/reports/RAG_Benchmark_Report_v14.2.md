@@ -2,7 +2,8 @@
 
 **Run date:** Saturday 2026-12-19, 11:24–11:27 EST (16:24–16:27 UTC) · subset, #24 × 5 · 5/5
 calls, 0 errors · **row 1: 5 of 5; E2 and E3 gone (0 of 5); E1 1 of 5 on the reading below →
-outcome A (keep). One borderline E1 summary (s4) decides the outcome: owner decision W1.**
+outcome A (keep). One borderline E1 summary (s4) decided the outcome: owner decision W1 (a),
+2026-12-19: s4 not counted, card kept.**
 
 **Draft:** `docs/refactors/GDPR_Art22_Card_v14_2_refactor.md` (owner: EXECUTE 2026-12-18, Q1–Q4 as
 recommended; §5 is the pre-registered checklist). **Archive:** `rag_benchmark_repeats_v14_2_after.json`
@@ -124,6 +125,9 @@ pre-change answers, 2 of 3), so what remains of it looks like the model's habit 
 loosely rather than the card's wording, the target v15 was queued for.
 
 ## W1 (owner)
+
+**Decided 2026-12-19: W1 (a)** ("i will go with your recommendation"): s4 is not counted as E1; **outcome A, the card stays**
+(hash `891ca4c5…`). E1 (summary scope) carries into v15 as one of its measured families.
 
 - **W1 (a) Read s4 as not E1: outcome A, keep the card. Recommended**, for the reasons in "Why s4
   is borderline": it states no scope, unlike every sentence counted in v14.1; and v14.1's report

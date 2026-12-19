@@ -21,7 +21,9 @@
 - [x] **v14.2 EXECUTED** 2026-12-18 (Fri, no Groq; owner's QA request, then "Yes go ahead": Q1–Q4 as recommended, Recital 71 test narrowed to the card text + citations). Branch `rag/v14.2-art22-card`, data commit `e620406`; 7 red → green, 7 of 7 mutations caught; CI unit **240**; 13 of 13 clauses with pypdf 4.0.1 + poppler; fires for #24 only; mapping hash **`891ca4c5…`** repo = dev = test; readiness 6/6 both; retrieval probe byte-identical. Draft §9.
 - [x] **v14.2 PR #24 merged** by the owner (`9a74e13`, 2026-12-19).
 - [x] **v14.2 RUN** Sat 2026-12-19 11:24–11:27 EST (#24 × 5, Mufasa off): 5/5, 0 errors; row 1 5 of 5; E2 0, E3 0, E1 1 (s1) → **outcome A on the reading stated**; s4 borderline E1 (counted → C). `RAG_Benchmark_Report_v14.2.md`, archive in `docs/reports/`. Groq now reports a 100-request daily limit (was 1,000).
-- [ ] **Owner: W1** (s4 not E1 → keep, recommended; s4 E1 → revert `e620406`, then v15 first) and merge the run PR.
+- [x] **W1 decided (a)** 2026-12-19 ("i will go with your recommendation"): s4 not E1, **outcome A, card kept** (hash `891ca4c5…`).
+- [ ] **Owner: merge PR #25** (run report, docs only).
+- [ ] **Next: v15 draft** (weekday, no Groq): list-only / stay-within-source-scope instruction; measured families include E1 (summary scope). Check Groq's new 100-request daily limit when planning its run.
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.
