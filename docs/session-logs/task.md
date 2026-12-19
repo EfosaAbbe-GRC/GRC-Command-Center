@@ -18,7 +18,8 @@
 - [x] **Owner: R1 → decided (a) revert, 2026-12-13.** `fae0eec`; dev + test rebuilt, hash back to `a45ad960…`, readiness 6/6, unit 233.
 - [x] ~~Owner: merge PR #21~~ merged 2026-12-14 (`d7dffe4`); `main` = dev = test hash `a45ad960…`.
 - [x] **v14.2 draft** 2026-12-14: `GDPR_Art22_Card_v14_2_refactor.md` (three edits to v14.1's card, one per error family E1–E3; rows 2a card-text vs 2b paraphrase; expected unit 240).
-- [ ] **Owner: v14.2 Q1–Q4 + EXECUTE** (no Groq), then the weekend run (#24 × 5, Mufasa off).
+- [x] **v14.2 EXECUTED** 2026-12-18 (Fri, no Groq; owner's QA request, then "Yes go ahead": Q1–Q4 as recommended, Recital 71 test narrowed to the card text + citations). Branch `rag/v14.2-art22-card`, data commit `e620406`; 7 red → green, 7 of 7 mutations caught; CI unit **240**; 13 of 13 clauses with pypdf 4.0.1 + poppler; fires for #24 only; mapping hash **`891ca4c5…`** repo = dev = test; readiness 6/6 both; retrieval probe byte-identical. Draft §9.
+- [ ] **Owner: merge the v14.2 PR**, then the weekend run (`GRC_BENCH_ONLY=24 GRC_BENCH_REPEAT=5 GRC_BENCH_LABEL=v14_2_after`, Mufasa off) → `RAG_Benchmark_Report_v14.2.md`.
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.

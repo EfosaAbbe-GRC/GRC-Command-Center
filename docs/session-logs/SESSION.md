@@ -1,3 +1,24 @@
+# Session Log — 2026-12-18 (Friday; no Groq): v14.2 Art. 22 card executed
+
+Cold start: PR #23 (the v14.2 draft) found merged on 12-14 (`a88cbe7`); local `main` synced. The
+owner asked for a QA pass before deciding. It re-checked every clause of the card against the PDF
+(poppler), the three-edit claim against v14.1's `c3f31af` (sentence diff), the test strings and the
+233 baseline (re-run). Found: draft §4's Recital 71 test, read literally, would check the whole entry,
+whose `verified.note` names Recital 71, and fail on correct data; narrowed to the card text +
+citations (corrected in the draft with a dated note). Also three errors in Claude's chat summary,
+none in the card: a page-46 search miss blamed on the PDF's layout was Windows `pdftotext` CRLF
+breaking the search; "3 of the 5 errors" should have been "3 of the 5 answers"; "the run could be
+tomorrow" left out the merge and Mufasa-off conditions.
+
+Owner: "Yes go ahead". Executed steps 1–7 (draft §9): 7 red → green; 7 of 7 mutations caught; CI unit
+240; 13 of 13 clauses with pypdf 4.0.1 (image) and poppler, Art. 9(2) (a)–(j); fires for #24 only,
+other cards unchanged; dev + test rebuilt, hash `891ca4c5…` everywhere, readiness 6/6; retrieval
+probe byte-identical to v14's (a first `cmp` mismatch was the working copy's CRLF; the committed
+bytes match). Data commit `e620406` (revertible), docs commit, PR for the owner. Next: merge, then the
+weekend run with Mufasa off.
+
+---
+
 # Session Log — 2026-12-14 (Monday; no Groq): v14.2 Art. 22 card drafted
 
 The owner: "draft v14.2". Draft `docs/refactors/GDPR_Art22_Card_v14_2_refactor.md` on branch
