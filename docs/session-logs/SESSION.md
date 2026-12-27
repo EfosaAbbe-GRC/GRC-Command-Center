@@ -15,7 +15,18 @@ on file for #12, #17, #24, #33 and #49 were made from exactly today's context, s
 "43 questions unchanged since v12" (it is 39; v14 also changed #25, #26, #28, #33), and a loose
 definition of "promotion" that would have counted #33's faithfully copied TIA line. Prototype in
 scratch space: 14 of 14 cases, 50 of 50 contexts rebuilt byte for byte. Nothing in the app changed.
-Awaiting the owner's P1–P4 and EXECUTE.
+
+**Second look, same evening** (the owner: "reassess your work one more time"). Two findings that change
+the plan. (1) PR #26, documents only, came back red: CVE-2026-120506 in `orjson`, CRITICAL, no fixed
+version, reported since the last green build on 12-19. Measured on the running image: loaded by
+`langsmith`, 0 calls in our chat chain, and the app loads and runs that chain with it blocked. Drafted
+as `Orjson_CVE_refactor.md`, decision O1; no exception added. (2) The v15 draft had four faults, all
+fixed in it (§10): the label guard could be beaten by nesting the label inside itself (the tests
+searched with the guard's own pattern, so they shared its blind spot); "don't add a requirement only
+another passage claims" would have suppressed correct law missing from an abridged card; row 2's limit
+could pass on noise at a lower before count; no rule for failed calls. While rewriting, a claim that
+#26's passages contain Art. 5(1)(d)'s erasure duty was checked and removed: the matches were vendor
+checklists. Awaiting the owner's O1, then P1–P4 and EXECUTE.
 
 ---
 

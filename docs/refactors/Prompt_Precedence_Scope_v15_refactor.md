@@ -1,7 +1,7 @@
 # Prompt: verified references win, and rules keep their scope (v15)
 
 **Status: DRAFT 2026-12-26. Nothing in the app has changed. Awaiting the owner's P1–P4 and EXECUTE**
-(GOVERNANCE.md §4.A). Queued since 2026-10-12 as the "list-only instruction"; §1 explains why its
+(GOVERNANCE.md §4.A). **Revised the same day after a second look: §10 lists what changed.** Queued since 2026-10-12 as the "list-only instruction"; §1 explains why its
 wording changed. Evidence was measured first, without Groq, from the archives, `audit_logs` and the
 live index.
 
@@ -12,7 +12,8 @@ questions, the top passage is a card we checked against the official text, label
 reference". **The instruction sheet never says what that label means**, so the AI treats the card
 and a vendor's PDF as equals. This draft adds two instructions:
 
-1. **The checked card wins.** If another passage claims an extra requirement, leave it out.
+1. **The checked card wins a disagreement**, and when the question asks for a list the card gives,
+   nothing is added to it.
 2. **Keep each rule's limits, in the summary too.** Don't turn "this applies to these cases" into
    "this applies to everyone", or a guidance note into a duty.
 
@@ -79,41 +80,51 @@ answer would then sit in the append-only audit log.
 - **Fix:** strip the label from retrieved text and from the question before the prompt is built, so
   only cards from the repo's own reviewed file can carry it. The audit log keeps the user's
   question as asked (after PII redaction, as now).
-- **Left over:** look-alike letters from other alphabets would get past the filter. Accepted: only
-  an admin can start an ingest, and the app listens on this machine only.
+- **Left over:** look-alike letters from other alphabets (a Cyrillic "е") and other wording ("official
+  text:") get past the filter. It protects this one label; it isn't a general defence against
+  instructions hidden in documents. Accepted: only an admin can start an ingest, and the app listens
+  on this machine only.
 
 A second risk: **a wrong card now does more damage**, because nothing in the context can outvote it.
-The control for that already exists (every card checked clause by clause, with tests). The wording
-limits the rule to "the points it covers", so a card can't silence passages on other topics. **#21
-tests exactly that:** it gets the general-purpose AI card, which says nothing about fines, so its
-answer must still come from the other passages.
+The control for that already exists (every card checked clause by clause, with tests). But cards are
+summaries, and two are marked "abridged": the GDPR Art. 5 card, for example, leaves out
+the duty to erase or rectify inaccurate data (Art. 5(1)(d)). A live chat can retrieve the article
+itself next to the card (#26 doesn't today). So the rule lets other passages explain a card's items, and only closes a list when the question asks for that list. **#21
+tests the other half:** it gets the general-purpose AI card, which says nothing about fines, so its
+answer must still come from the other passages. The known gap is Art. 6(3) in the risk-tiers card
+(F1): until that edit lands, the card would win against a passage stating the profiling rule. None
+of the 50 questions retrieves one today, but a live chat could, so **F1 should come right after v15**.
 
 ## 3. The change
 
-**New file `backend/core/rag_prompt.py`** (text only, no imports beyond `re`, so CI's unit job can
+**New file `backend/core/rag_prompt.py`** (text only, standard library only, so CI's unit job can
 test it). The template moves there from `rag.py` with two lines added and every existing line
 unchanged:
 
 ```diff
  - Do not cite outside knowledge or invent controls.
-+- A passage that starts with "[... — verified reference]" was checked against the official text. On the points it covers, follow it over any other passage: where it lists what a standard or law requires, give exactly those items, and do not add a requirement that only another passage claims.
++- A passage that starts with "[... — verified reference]" was checked against the official text. Where another passage contradicts it, follow the verified reference. If the question asks for a list that the verified reference gives, that list is complete: use other passages to explain its items, not to add items.
 +- Keep the scope of every rule, in summaries as well as in the body: say which cases it applies to, keep separate rules separate, and never present a recital, guidance or a recommendation as a requirement.
  - Maintain a professional, technical, and objective tone.
 ```
 
 ```python
 GOLDEN_LABEL = "verified reference"
-_LABEL = re.compile(r"verified[\W_]{0,3}reference", re.IGNORECASE)
+REMOVED = "[label removed]"     # has letters, so what is left around it can't join up into a new label
+_HIDDEN = "[\u00ad\u200b-\u200f\u2060\ufeff]*"      # characters that don't show on screen
+_LABEL = re.compile(r"[\W_]*".join(_HIDDEN.join(word) for word in GOLDEN_LABEL.split()), re.IGNORECASE)
 
 
 def neutralise_label(text: str) -> str:
-    """Remove the trust label from text we don't control (retrieved chunks, the question)."""
-    return _LABEL.sub("reference", text)
+    """Remove the trust label from text we don't control (retrieved chunks, the question).
+    Text without a label comes back exactly as it was."""
+    folded = unicodedata.normalize("NFKC", text)      # full-width and styled letters -> plain ones
+    return _LABEL.sub(REMOVED, folded) if _LABEL.search(folded) else text
 
 
 def build_context(golden_hits: list, chunk_texts: list) -> str:
     """Verified reference blocks first (trusted, from the repo), then the retrieved chunks."""
-    retrieved = "\n\n".join(neutralise_label(t) for t in chunk_texts)
+    retrieved = neutralise_label("\n\n".join(chunk_texts))     # joined first: a label can't hide in the seam
     if not golden_hits:
         return retrieved
     blocks = "\n\n".join(
@@ -146,9 +157,10 @@ and in `query()`:
 
 **Unchanged:** cards, triggers, index, retrieval, model, temperature, grader rules.
 
-**Tried in scratch space before writing this:** 14 of 14 test cases pass, and `build_context`
-rebuilds the latest logged context of all 50 questions **byte for byte**, so the instructions are
-the only thing the model will see change. Prompt length: +88 words, about 125 tokens a call.
+**Tried in scratch space:** 19 of 19 test cases pass; the guard changes 0 of the index's 16,993 chunks
+and 0 of the 50 questions; and `build_context` rebuilds the latest logged context of all 50 questions
+**byte for byte**, so the instructions are the only thing the model will see change. Breaking each of
+the guard's five parts turned a test red every time. Prompt length: +89 words, about 130 tokens a call.
 
 ## 4. Tests first (`backend/tests/test_rag_prompt.py`, unit job)
 
@@ -158,12 +170,13 @@ the only thing the model will see change. Prompt length: +88 words, about 125 to
 | the refusal sentence is unchanged | silently breaking the benchmark, the agent and the chat UI, which look for it |
 | the precedence rule names the same label the blocks carry | the rule and the label drifting apart |
 | the scope rule names summaries, separate rules and recitals | a later edit dropping half of it |
-| 8 forged labels (upper case, line break, hyphen, non-breaking and zero-width spaces, underscore) are stripped from chunks and questions | §2 |
+| 12 forged labels are stripped from chunks and questions: upper case, spaces, line break, hyphen, underscore, invisible characters between and inside the words, long gaps, full-width letters, and a label nested in a label | §2 |
+| a label split across two chunks is caught | §2 |
 | a forged chunk next to a real card leaves one label | §2 |
 | ordinary text comes through unchanged | the filter damaging real passages |
 | `rag.py` calls both helpers and contains no label text of its own | the guard being bypassed |
 
-15 cases, so CI unit should go **240 → 255** (re-counted at execution). Each guard is then broken on
+20 cases (19 tried, plus the `rag.py` check), so CI unit should go **240 → 260** (re-counted at execution). Each guard is then broken on
 purpose to confirm its test goes red.
 
 ## 5. Measuring it (Groq, weekends, Mufasa off)
@@ -175,14 +188,21 @@ purpose to confirm its test goes red.
 | **Full run**, new prompt: all 50 × 1 | 50 | at least 24 hours later |
 | Re-samples of anything that got worse, × 3 | ≤ 15 | the day after |
 
+**Missing samples.** An engine or rate-limit error isn't a sample: re-run it until the planned count is
+reached. If the daily limit stops the "after" set, the rest runs the next day and the report says so.
+The client retries a failed call up to twice, and each retry counts against the 100, so check the
+requests left before starting the "after" set.
+
 **Budget.** Groq's published limits for this model now read 10 requests a minute, 100 a day, 8,000
 tokens a minute and 200,000 a day. Day one is 41 calls, about 148,000 tokens (characters ÷ 4) before
 the model's hidden reasoning tokens, which I can't measure; 41 calls also ran on 12-13 without a
 limit error. The full run (about 149,000 on the same basis) needs a day to itself.
 
-**Blind reading.** #21, #24, #33 and #49 need a human-style read, and I wrote the change. So a
+**Blind reading.** Row 5 needs a human-style read of all six questions, and I wrote the change. So a
 script shuffles the before and after answers, removes their labels and keeps the key in a separate
-file. A fresh session reads and counts, the owner settles any borderline case, and only then is the
+file. **The before side includes the answers already on file** (§1), so every answer is read by the
+same reader under the same rules: 31 before (#12 × 6, the others × 5) and 30 after. The counts in
+§6 come from that reading, not from my earlier one. A fresh session reads and counts, the owner settles any borderline case, and only then is the
 key opened. This is new; W1 showed why it's needed.
 
 ## 6. Rules, written before the run
@@ -198,15 +218,17 @@ copying, not promoting; it goes in row 8.
 | --- | --- | --- | --- |
 | 0 | validity: contexts byte-identical to the before samples; container's prompt file = repo's | — | must hold, or the run doesn't count |
 | 1 | #12 graded COMPLETE (automatic) | 0 of 4 | **≥ 4 of 5** → met |
-| 2 | merge (#49) + promotion (#33), pooled | 5 of 6, plus 4 new samples | **≤ 3 of 10** → met |
-| 3 | #21 still gives Art. 99(3)'s €35 million / 7 % and 99(4)'s €15 million / 3 %, no refusal | measured first | **≤ 3 of 5, and fewer than before** → regression |
+| 2 | merge (#49) + promotion (#33), pooled | 5 of 6 on my reading, plus 4 new samples | the limit depends on the before count: **8 or more of 10 → ≤ 3; 7 → ≤ 2; 6 → ≤ 1; 5 → 0; under 5 → not provable** |
+| 3 | #21 still gives all three: Art. 99(3)'s €35 million / 7 %, 99(4)'s €15 million / 3 %, and Art. 101's €15 million / 3 % for general-purpose AI model providers; no refusal | measured first (3 of 3 on v13's context) | **≤ 3 of 5, and fewer than before** → regression |
 | 4 | #24 states all three safeguards | 5 of 5 | **≤ 3 of 5** → regression |
 | 5 | a new error, absent from that question's before samples and contradicted by the official text | — | same error **≥ 3 of 5** → regression; 2 of 5 → five more samples, regression at **≥ 4 of 10** |
 | 6 | full run: a question that was answered now refuses, or a checked grade drops | v12: 48 of 50 passed | re-sample × 3; **≥ 2 of 3** confirms a regression |
 | 7 | #36 and #50 still refuse (no source in the corpus) | refused | same as row 6 |
-| 8 | #17's 6(3) wording, #24's E1, #33's TIA line, answer length | 2 of 5; 1 of 5; 3 of 3 | reported only |
+| 8 | #17's 6(3) wording, #24's E1, #33's TIA line; answer length for the six questions, and for all 50 against v12 | 2 of 5; 1 of 5; 3 of 3 | reported only |
 
-Omissions count only in rows 1, 3 and 4. **Row 6 compares like with like for 39 questions:** their
+Omissions count only in rows 1, 3 and 4. An instruction that says what to leave out can also make
+answers lose correct content; row 3's Art. 101 fact is the direct test (it sits in one retrieved
+passage, on the same subject as the card), and row 8's lengths would show a wider loss. **Row 6 compares like with like for 39 questions:** their
 context is the same today as in v12's full run (checked against `audit_logs`; #13 and #36 differ
 only by the NUL bytes the audit logger strips). The other 11 changed since, through v14's index
 (#21, #24, #25, #26, #28, #33, #35) or newer cards (#16, #17, #19, #21, #24, #49). Nine of them have
@@ -220,9 +242,8 @@ so a drop there is reported, not blamed on the prompt.
 - **C.** Neither met, or any confirmed regression → revert (§8).
 
 **How strong the evidence can be.** If the prompt had no effect, row 1 passing would happen by
-chance at most 4 % of the time at 1 miss in 5 (against the 4 existing samples), and row 2 about
-3.5 % of the time at 3 in 10 if the before samples come out at 8 in 10 (one-sided exact test).
-Good evidence, not proof.
+chance at most 4 % of the time at 1 miss in 5 (against the 4 existing samples), and row 2 under 5 % of
+the time at every limit in the table (one-sided exact test). Good evidence, not proof.
 
 The citable figure stays **"42% → 92%"** whatever happens. If #12 is fixed, v15's full run would
 grade higher than v12's 96 %, and that is still not an accuracy figure (40 of 50 ungraded).
@@ -234,11 +255,12 @@ grade higher than v12's 96 %, and that is still not an accuracy figure (40 of 50
   but costs a second full run, which is another weekend.
 - **P2. Include the label guard (§2)?** **Recommended: yes.** It changes nothing today (0 matches)
   and closes the hole the new instruction would open.
-- **P3. The rules in §6 and the blind reading.** **Recommended: as written.** You would be asked
+- **P3. The rules in §6 and the blind reading.** **Recommended: as written (revised, §10).** You would be asked
   about borderline answers before knowing which prompt wrote them.
 - **P4. Timing.** **Recommended:** Sunday 12-27 for the before samples, the change, your merge and
   the after samples; Saturday 2027-01-02 for the full run. Both need Mufasa off. If Sunday is too
-  tight, everything moves to that weekend.
+  tight, everything moves to that weekend. **Needs `Orjson_CVE_refactor.md` decided first:** without
+  it no PR can pass CI, this one included.
 
 **Considered and not chosen:** removing the ISACA guide from the corpus. It would fix #12 alone and
 leave the next contradicting passage unhandled. It's still a lead for the corpus authority review.
@@ -249,6 +271,7 @@ leave the next contradicting passage unhandled. It's still a lead for the corpus
 
 ## 9. Execution steps (on EXECUTE)
 
+0. `Orjson_CVE_refactor.md` decided and applied; CI green on `main`.
 1. Pre-flight (checkout = `origin/main`, card hash `891ca4c5…`, readiness 6/6, Groq probe), then the
    11 before calls on the old prompt.
 2. Tests first (red), then §3's change (green); break each guard on purpose; CI unit count.
@@ -258,3 +281,21 @@ leave the next contradicting passage unhandled. It's still a lead for the corpus
 5. The 30 after calls; row 0 from `audit_logs`; the blind sheet.
 6. Full run at least 24 hours later; re-samples if row 6 or 7 needs them.
 7. Report, with every figure re-derived by script before it's committed.
+
+## 10. What the second look changed (2026-12-26, before any approval)
+
+The owner asked for one more check before execution. Four things were wrong in the first version:
+
+1. **The label guard could be beaten.** "verified verified reference reference" came out as
+   "verified reference", because removing the inner label joined up the outer one. Four or more spaces,
+   invisible characters inside a word and full-width letters also got through. My tests missed it
+   because they searched with the guard's own pattern; they now compare letters only.
+2. **The precedence rule was too strong.** "Do not add a requirement that only another passage claims"
+   would have told the model to drop correct law that a summary card leaves out (§2).
+3. **Row 2 could pass on noise.** "≤ 3 of 10" is good evidence only if the before count is 8 or more; at
+   6 it would happen by chance about 18 % of the time. The limit now moves with the before count.
+4. **Gaps in the plan:** what happens to failed calls, which "before" answers the blind reader sees, and
+   no check for correct content lost (Art. 101 added to row 3).
+
+Re-checked and unchanged: the baselines in §1, ten questions with a card, the ISO card's own text
+grades COMPLETE (11 of 11), day one's token estimate, 41 calls on 12-13 without a limit error.

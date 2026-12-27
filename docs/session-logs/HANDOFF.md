@@ -3,7 +3,9 @@
 **Date:** 2026-12-26 (Sat, no Groq used). **v14.2 is closed:** outcome A, card kept (W1 (a)), PR #25 merged
 2026-12-19 (`49cf323`); `main` = dev = test card hash `891ca4c5…` (test stack stopped). **v15 is DRAFTED**
 (`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): the first change to the prompt itself, so it reaches
-all 50 questions. **▶ Next: owner's P1–P4 + EXECUTE.** First dated deadline: PyJWT, 2027-01-15.
+all 50 questions; revised the same day after a second look (its §10). **CI is red on every PR** since a new CRITICAL
+CVE in `orjson` (no fix, never called by our app). **▶ Next, in order: owner's O1 (`Orjson_CVE_refactor.md`), then
+P1–P4 + EXECUTE.** First dated deadline: PyJWT, 2027-01-15.
 What happened on earlier dates: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-26.
 **If this file starts accumulating update blocks again, rewrite it — do not append another.**
 
