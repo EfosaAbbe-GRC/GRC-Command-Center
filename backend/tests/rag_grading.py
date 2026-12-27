@@ -77,7 +77,8 @@ CLOSED_LIST = {
 
 # Every LEGITIMATE item for closed-list queries whose full official list is known -- a superset of
 # the CLOSED_LIST patterns above. A listed item matching none of these is content the source
-# doesn't contain (v9 #12 invented an "information security guideline" under ISO 27001 5.2 e).
+# doesn't contain (v9 #12 listed an "information security guideline" under ISO 27001 5.2 e; not
+# invented, but copied from a machine-translated guide that renames the 5.2 policy).
 # See docs/refactors/Grader_Unsupported_Items_refactor.md. Matched against hyphen-flattened text.
 ALLOWED_ITEMS = {
     4: [r"polic", r"accountab", r"diversity|equity|inclusion|accessib",

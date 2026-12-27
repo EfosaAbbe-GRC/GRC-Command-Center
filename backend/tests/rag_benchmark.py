@@ -27,8 +27,8 @@ OUTPUT_FILE = "rag_benchmark_results.json"
 # of getting this wrong is losing the whole run.
 TOKEN_MAX_AGE_SECONDS = 600  # 10 min -- a third of headroom under a 15 min expiry
 
-# Groq binds four limits at once on openai/gpt-oss-120b (free tier): 30 RPM, 1,000 RPD,
-# 8,000 TPM and 200,000 TPD -- whichever is reached first returns 429. Only RPD and TPM
+# Groq binds four limits at once on openai/gpt-oss-120b (free tier): 10 RPM, 100 RPD (30 and
+# 1,000 until December 2026), 8,000 TPM and 200,000 TPD -- whichever is reached first returns 429. Only RPD and TPM
 # appear in response headers; there is NO TPD header, so remaining daily budget cannot be
 # checked before a run. Limits are scoped to the Groq ORGANIZATION, not to this project or
 # this API key, so other projects on the same account spend the same budget.
@@ -48,7 +48,7 @@ TOKEN_MAX_AGE_SECONDS = 600  # 10 min -- a third of headroom under a 15 min expi
 # That is why "no other project needs tokens today" is a hard gate, not a nicety.
 #
 # Note: ChatGroq is configured max_retries=2, so a throttled query can fire up to 3 calls,
-# spending request budget (1,000 RPD) and retry tokens beyond the figures above.
+# spending request budget (100 RPD) and retry tokens beyond the figures above.
 # See docs/refactors/Benchmark_Pacing_refactor.md.
 PACING_SECONDS = float(os.getenv("GRC_BENCH_PACING", "22"))
 

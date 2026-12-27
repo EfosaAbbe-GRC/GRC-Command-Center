@@ -300,3 +300,16 @@ The owner asked for one more check before execution. Four things were wrong in t
 
 Re-checked and unchanged: the baselines in §1, ten questions with a card, the ISO card's own text
 grades COMPLETE (11 of 11), day one's token estimate, 41 calls on 12-13 without a limit error.
+
+## 11. Execution log
+
+**2026-12-26, evening (no Groq).** The owner: "Yes I approve", then "Execute". Prepared ahead of the
+"before" calls, on branch `rag/v15-prompt` (code commit `de57d9b`): tests first (red: no module), then §3
+(20 of 20), CI unit **260 passed**, 15 of 15 deliberate breaks caught. Only the **test** image was built.
+The real `query()` was run in it on all 50 questions with a stand-in model and no network: 48 contexts
+identical to the latest logged ones (NUL bytes aside), the two known v14 differences (#21, #35), one label
+per matching card (#17 has two cards), and a forged label in a question removed. Blind-sheet script
+written and dry-run: 31 before + 30 after = 61 answers, refuses an incomplete set.
+
+**Changed order, no effect on the measurement:** §9 step 2 was done before step 1. The before calls go to
+the running dev container, which still has the old prompt. **Don't rebuild dev until they are done.**

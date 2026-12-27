@@ -8,6 +8,7 @@ from typing import List, Optional
 from core.config import settings
 from core.logger import logger
 from core.database import audit_logger
+from core.rag_prompt import PRODUCTION_PROMPT_TEMPLATE, build_context, neutralise_label
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_groq import ChatGroq
@@ -26,19 +27,6 @@ from langchain_core.prompts import ChatPromptTemplate
 # model the chain actually uses -- this project has a documented history of docs/checks
 # drifting from code.
 GROQ_MODEL = "openai/gpt-oss-120b"
-
-PRODUCTION_PROMPT_TEMPLATE = """You are a senior GRC (Governance, Risk, and Compliance) Auditor.
-Answer the following question explicitly and ONLY based on the provided context.
-- If the answer is not in the context, state: "INSUFFICIENT_DATA: The provided compliance frameworks do not contain this information."
-- Do not cite outside knowledge or invent controls.
-- Maintain a professional, technical, and objective tone.
-
-Context:
-{context}
-
-Question: {question}
-
-Auditor Response:"""
 
 GOLDEN_MAPPINGS_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "golden_mappings.json")
 GOLDEN_MATCH_THRESHOLD = 0.70  # empirically derived, see Golden_Mapping_refactor.md
@@ -353,14 +341,7 @@ class RAGEngine:
             scores = self.reranker.predict([(text, d.page_content) for d in candidates])
             ranked = sorted(zip(scores, candidates), key=lambda p: p[0], reverse=True)
             docs = [d for _, d in ranked[:10]]
-            context_text = "\n\n".join([d.page_content for d in docs])
-
-            if golden_hits:
-                golden_block = "\n\n".join(
-                    f"[{h['framework']} — verified reference] {h['canonical_context']}"
-                    for h in golden_hits
-                )
-                context_text = golden_block + "\n\n" + context_text
+            context_text = build_context(golden_hits, [d.page_content for d in docs])
 
             # 2. Extract Sources
             sources = list(set([os.path.basename(d.metadata.get('source', 'unknown')) for d in docs]))
@@ -369,7 +350,8 @@ class RAGEngine:
                     sources.append(h["source_file"])
 
             # 3. Generate Answer
-            answer = await self.qa_chain.ainvoke({"context": context_text, "question": text})
+            answer = await self.qa_chain.ainvoke(
+                {"context": context_text, "question": neutralise_label(text)})
             
             return {
                 "answer": answer,

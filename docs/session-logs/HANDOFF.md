@@ -4,8 +4,10 @@
 2026-12-19 (`49cf323`); `main` = dev = test card hash `891ca4c5…` (test stack stopped). **v15 is DRAFTED**
 (`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): the first change to the prompt itself, so it reaches
 all 50 questions; revised the same day after a second look (its §10). **APPROVED 12-26: O1 (a), P1–P4, EXECUTE.** The
-`orjson` CVE that turned CI red is accepted until 2027-01-15 (T03, on PR #26; keep LangSmith tracing off). **▶ Next: owner
-merges PR #26; then, with Mufasa off, v15 step 1 (Sun 12-27).** First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15.
+`orjson` CVE that turned CI red is accepted until 2027-01-15 (T03, on PR #26; keep LangSmith tracing off). PR #26 is fully green.
+**▶ Next: owner merges PR #26; then, with Mufasa off (Sun 12-27): pre-flight → 11 before calls on dev → rebuild dev → PR from
+`rag/v15-prompt` (code ready, draft §11) → owner merges → 30 after calls. ⚠ Dev must keep the old prompt until the
+before calls are done: don't rebuild it earlier.** First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15.
 What happened on earlier dates: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-26.
 **If this file starts accumulating update blocks again, rewrite it — do not append another.**
 

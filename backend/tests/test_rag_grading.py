@@ -103,7 +103,7 @@ def test_v7_summary_exposes_three_engine_errors(v7):
 def test_hyphenated_items_match():
     # v9 #12 wrote "internal‑audit" / "management‑review" and was reported 9/11.
     v9 = _archive("v9_golden_enumerations")
-    # All 11 present; its fate (UNSUPPORTED_ITEM, invented 12th item) is tested separately.
+    # All 11 present; its fate (UNSUPPORTED_ITEM, a 12th item from a retrieved guide) is tested separately.
     assert grade(12, "ANSWERED", v9[12]["answer"])[1].startswith("11/11;")
     hyphen = grade(12, "ANSWERED", "scope, security policy, risk-assessment, internal-audit")
     assert hyphen == ("INCOMPLETE", "4/11 missing items [4, 5, 6, 7, 8, 10, 11]")
