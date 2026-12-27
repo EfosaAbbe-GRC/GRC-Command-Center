@@ -8,6 +8,14 @@
 > #12's invented "information security guideline" makes it `UNSUPPORTED_ITEM`, so graded drops
 > 49 → 48. Re-grading v1–v8 with the new rule changed nothing. The archive is untouched; the
 > original figure is struck through, not deleted.
+>
+> **Corrected 2026-12-26: "invented" is wrong wherever this report says it of #12.** The item is in
+> the retrieved context: a machine-translated ISACA Germany guide lists "Information security
+> guideline (see section 5.2 e)" as a minimum document. That is the standard's 5.2 **policy** under a
+> second name, so the answer counts it twice. The model copied a secondary source; it didn't make the
+> item up. The grade stands (the standard requires no such extra document). Evidence:
+> `docs/refactors/Prompt_Precedence_Scope_v15_refactor.md` §1.
+
 **Archive:** `rag_benchmark_results.v9_golden_enumerations.json`
 **What changed since v8 — one thing:** the four `golden_mappings.json` entries for
 queries #4, #12, #18 and #26 (`2656906`, `Golden_Mapping_Enumerations_refactor.md`). Verified, not assumed: the dev

@@ -9,7 +9,7 @@ identical; v9 graded 49 → 48, #12 `UNSUPPORTED_ITEM`. v9 report corrected (str
 ## Why
 
 v9 #12 listed every real ISO/IEC 27001:2022 documented-information requirement **plus** an
-invented one ("information security guideline, 5.2 e" — not in the standard, checked against the
+~~invented~~ added one (*corrected 2026-12-26: copied from a retrieved guide, not invented; see the v9 report*) ("information security guideline, 5.2 e" — not in the standard, checked against the
 official text). The grader only checks that required items are *present*, so it scored a pass. In
 GRC terms, telling someone a requirement exists when it doesn't is an error, not a bonus.
 

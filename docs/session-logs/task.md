@@ -22,8 +22,11 @@
 - [x] **v14.2 PR #24 merged** by the owner (`9a74e13`, 2026-12-19).
 - [x] **v14.2 RUN** Sat 2026-12-19 11:24–11:27 EST (#24 × 5, Mufasa off): 5/5, 0 errors; row 1 5 of 5; E2 0, E3 0, E1 1 (s1) → **outcome A on the reading stated**; s4 borderline E1 (counted → C). `RAG_Benchmark_Report_v14.2.md`, archive in `docs/reports/`. Groq now reports a 100-request daily limit (was 1,000).
 - [x] **W1 decided (a)** 2026-12-19 ("i will go with your recommendation"): s4 not E1, **outcome A, card kept** (hash `891ca4c5…`).
-- [ ] **Owner: merge PR #25** (run report, docs only).
-- [ ] **Next: v15 draft** (weekday, no Groq): list-only / stay-within-source-scope instruction; measured families include E1 (summary scope). Check Groq's new 100-request daily limit when planning its run.
+- [x] ~~Owner: merge PR #25~~ merged 2026-12-19 (`49cf323`).
+- [x] **v15 DRAFTED** 2026-12-26 (no Groq): `Prompt_Precedence_Scope_v15_refactor.md`. Two prompt instructions (verified cards take precedence; rules keep their scope) + a label guard. Baselines on today's exact context, from `audit_logs`: #12 4 of 4, #49 3 of 3, #33 2 of 3. Limits confirmed on Groq's page: 10 a minute, 100 a day, 200k tokens a day.
+- [x] **Record corrected:** #12's item isn't invented; it is copied from a machine-translated ISACA Germany guide (5.2 e = the policy, listed twice). Dated notes in the v9–v13 reports and the grader draft; grade unchanged. Code comments follow at v15's execution.
+- [ ] **▶ Owner: v15 P1–P4 + EXECUTE** (weekend, Mufasa off).
+- [ ] Lead for the corpus authority review: `Implementation Guide ISO 27001.pdf` is a machine translation that renames the policy "guideline" (263 chunks).
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
 - [ ] Next pre-registration: split "new error, source changed" from "new error, source unchanged"; say whether omissions count.

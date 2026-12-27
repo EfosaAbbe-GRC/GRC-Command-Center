@@ -1,3 +1,24 @@
+# Session Log — 2026-12-26 (Saturday; no Groq used): v15 drafted, and "#12 invented it" corrected
+
+Cold start: PR #25 found merged (12-19), `main` CI green, dev stack up on `891ca4c5…`. The queue said
+"v15: list-only instruction". Measuring before drafting changed it: #12's "information security
+guideline (5.2 e)", called invented in the v9 to v13 records, is in the retrieved context every time,
+from a machine-translated ISACA Germany guide that calls the 5.2 policy a "guideline". "Don't add
+what isn't in the context" was already in the prompt, so the queued wording would probably have
+failed. The draft tells the model that a verified card wins on the points it covers, and that rules
+keep their scope in summaries. Since that gives the label real power, the draft also strips it from
+retrieved text and questions (0 of 16,993 chunks and 0 of 50 questions carry it today).
+
+Today's contexts were rebuilt from the live index and compared with `audit_logs`: the answers already
+on file for #12, #17, #24, #33 and #49 were made from exactly today's context, so they count as
+"before" samples at no Groq cost. Two of Claude's own drafting errors were caught by re-deriving:
+"43 questions unchanged since v12" (it is 39; v14 also changed #25, #26, #28, #33), and a loose
+definition of "promotion" that would have counted #33's faithfully copied TIA line. Prototype in
+scratch space: 14 of 14 cases, 50 of 50 contexts rebuilt byte for byte. Nothing in the app changed.
+Awaiting the owner's P1–P4 and EXECUTE.
+
+---
+
 # Session Log — 2026-12-19 (Saturday; Groq): v14.2 run, outcome A on the reading stated
 
 The owner: "i merged pr #24, Mufasa off, run v14.2." Pre-flight green (merge `9a74e13`, tree =
