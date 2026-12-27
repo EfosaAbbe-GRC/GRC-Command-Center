@@ -69,6 +69,7 @@ GRC_Command_Center/
 │   │   ├── models.py              # SQLAlchemy 2.0 Declarative Models
 │   │   ├── logger.py              # Structured JSON logging with Correlation IDs
 │   │   ├── rag.py                 # RAGEngine: Vector Indexing & LLM Orchestration
+│   │   ├── rag_prompt.py          # Prompt text, context assembly, trust-label guard (pure, v15)
 │   │   ├── tprm.py                # TPRM: 13-stage vendor egress/ingress assessment, risk acceptances
 │   │   ├── interview_sim.py       # TPRM Interview Simulator: mock-interview sessions grounded in real TPRM stage content, live-graded
 │   │   ├── risk_register.py       # Risk register (linked data model phase 1): entities, risks, hash-chained risk_events
