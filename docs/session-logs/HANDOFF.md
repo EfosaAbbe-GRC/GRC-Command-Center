@@ -1,13 +1,13 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-26 (Sat, no Groq used). **v14.2 is closed:** outcome A, card kept (W1 (a)), PR #25 merged
-2026-12-19 (`49cf323`); `main` = dev = test card hash `891ca4c5…` (test stack stopped). **v15 is DRAFTED**
-(`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): the first change to the prompt itself, so it reaches
-all 50 questions; revised the same day after a second look (its §10). **APPROVED 12-26: O1 (a), P1–P4, EXECUTE.** The
-`orjson` CVE that turned CI red is accepted until 2027-01-15 (T03, on PR #26; keep LangSmith tracing off). PR #26 is fully green.
-**▶ Next: owner merges PR #26; then, with Mufasa off (Sun 12-27): pre-flight → 11 before calls on dev → rebuild dev → PR from
-`rag/v15-prompt` (code ready, draft §11) → owner merges → 30 after calls. ⚠ Dev must keep the old prompt until the
-before calls are done: don't rebuild it earlier.** First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15.
+**Date:** 2026-12-27 (Sun, Groq used). **v15 is live on dev and on `main`** (PR #27 merged, `fdc33a3`; PR #26 merged,
+`c211ccd`): two new prompt lines and a guard on the "verified reference" label, `core/rag_prompt.py`. The 11 before and 30
+after calls ran the same day, 0 errors, passages identical on both sides (`audit_logs` 600–610 and 611–640).
+**▶ Next: (1) a fresh session reads the 61 answers blind; (2) the owner settles its borderline cases; (3) only then is the
+key opened and §6 of the draft scored; (4) full run (50 calls) Sat 2027-01-02, Mufasa off.** Row results are deliberately
+not written down here until (3). Rollback: `git revert` of `de57d9b`; the old image is kept as
+`grc_command_center-backend:pre-v15` until the verdict. The `test` stack is stopped.
+First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15 (T01, T03; keep LangSmith tracing off until then).
 What happened on earlier dates: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-26.
 **If this file starts accumulating update blocks again, rewrite it — do not append another.**
 
@@ -34,7 +34,7 @@ reports `pii_redaction`.
 | `smoke_test.py` (dev, `:8001`) | **47/47** (3 read-only risk-register checks added) | 2026-11-08 |
 | `test_pii.py` (in the container) | **23/23** on dev | 2026-10-31 |
 | `pytest` (from `backend/`) | **307 passed, 6 skipped** with `--ignore=tests/test_interview_sim.py` (its 12 Groq tests left out; v13.1's 2 new tests in). Last full run incl. Groq: 305/6 on 11-15 | 2026-11-22 |
-| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **240 passed, 1 skipped** (PII, run in the image job), 5 deselected (233 before v14.2's 7 card checks) | 2026-12-18 (local, v14.2 branch) |
+| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **260 passed, 1 skipped** (PII, run in the image job), 5 deselected (240 before v15's 20 prompt checks) | 2026-12-26 (local, v15 branch) |
 | `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** in CI on a fresh build; `test_pii.py` inside that image **23/23**, no network | 2026-11-30 (PR #12) |
 | RAG, citable | **42% → 92%** (v8, 46/50) | 2026-09-27 |
 | RAG, latest full run | v12: legacy 96% (48/50), graded 96% (48/50), identical to v11 — **not citable as accuracy**; 3-v-3 verdict final 11-15 | 2026-11-08 / 11-15 |
@@ -58,7 +58,7 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v15 APPROVED 2026-12-26, runs once PR #26 is merged and Mufasa is off
+## ▶ Benchmark: v15 merged and sampled 2026-12-27, blind reading next
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
@@ -68,6 +68,7 @@ weekdays. Weekdays are for drafting.
   guard so no document or question can forge the "verified reference" label. **Sequential:** EXECUTE →
   11 before calls (old prompt) → code + tests → owner merges → 30 after calls, same day → full run
   (50 calls) at least 24 h later. Mufasa off on both days. Proposed: Sun 12-27, then Sat 2027-01-02.
+  **Done 12-27:** everything up to the 30 after calls (draft §11). Reading kit and key are kept outside the repo.
   **Found while drafting:** #12's extra item was never invented; it is copied from a machine-translated
   ISACA Germany guide in the corpus (v9–v13 records corrected). The queued "list-only" wording would
   probably have failed. #17's Art. 6(3) error comes from our card (F1's edit), not the prompt.

@@ -313,3 +313,20 @@ written and dry-run: 31 before + 30 after = 61 answers, refuses an incomplete se
 
 **Changed order, no effect on the measurement:** §9 step 2 was done before step 1. The before calls go to
 the running dev container, which still has the old prompt. **Don't rebuild dev until they are done.**
+
+**2026-12-27 (Sunday, Mufasa off).** PR #26 merged (`c211ccd`). Pre-flight: running code = `main` (Windows line
+endings aside), card hash `891ca4c5…`, readiness 6/6, Groq 99 of 100 requests left.
+
+- **Before:** 11 of 11, 0 errors (`audit_logs` 600–610, 03:40–03:46 EST). #12, #33 and #49 got exactly the passages of
+  the samples already on file; #21's five share one context.
+- **Rebuild:** the first build ran on `main` by mistake (a failed worktree clean-up skipped the branch switch), so it
+  only reproduced the old prompt; caught at once, the before calls were already in. The second build is this change: 24 of 24
+  code and data files = the branch; the real `query()` on all 50 questions, offline, gives the latest logged passages
+  for 49 (all but #35, known since v14).
+- **PR #27:** all checks green, **merged by the owner** (`fdc33a3`); merged tree = tested tree.
+- **After:** 30 of 30, 0 errors (`audit_logs` 611–640, 04:07–04:21 EST). **Row 0 holds:** passages identical to the before
+  samples for all six questions, container files = repo.
+- **Blind sheet** built: 61 answers, 31 before and 30 after. The scoring script was written and tested (20 cases) before any
+  after answer existed. The reader gets the sheet, a form, instructions and the official texts, and nothing else.
+
+Row results aren't recorded here until the reading is finished and the key is opened.
