@@ -1,6 +1,7 @@
 # Prompt: verified references win, and rules keep their scope (v15)
 
-**Status: DRAFT 2026-12-26. Nothing in the app has changed. Awaiting the owner's P1–P4 and EXECUTE**
+**Status: APPROVED 2026-12-26 (P1–P4 as recommended, EXECUTE for Sunday 12-27, once PR #26 is merged and
+Mufasa is off). Nothing in the app has changed yet**
 (GOVERNANCE.md §4.A). **Revised the same day after a second look: §10 lists what changed.** Queued since 2026-10-12 as the "list-only instruction"; §1 explains why its
 wording changed. Evidence was measured first, without Groq, from the archives, `audit_logs` and the
 live index.

@@ -1,7 +1,7 @@
 # orjson: a CRITICAL vulnerability with no fix (CVE-2026-120506)
 
-**Status: DRAFT 2026-12-26. Nothing has changed. Awaiting the owner's O1** (GOVERNANCE.md §4.A;
-exceptions are the owner's decision, `accepted-findings.md`).
+**Status: O1 (a) APPROVED by the owner 2026-12-26 and applied the same day (register T03, expires
+2027-01-15).** Removal of `orjson` is still to do, with the PyJWT change. §1 to §5 are as approved.
 
 ## 0. In plain English
 

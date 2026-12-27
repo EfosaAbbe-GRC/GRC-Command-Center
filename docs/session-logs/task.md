@@ -26,8 +26,10 @@
 - [x] **v15 DRAFTED** 2026-12-26 (no Groq): `Prompt_Precedence_Scope_v15_refactor.md`. Two prompt instructions (verified cards take precedence; rules keep their scope) + a label guard. Baselines on today's exact context, from `audit_logs`: #12 4 of 4, #49 3 of 3, #33 2 of 3. Limits confirmed on Groq's page: 10 a minute, 100 a day, 200k tokens a day.
 - [x] **Record corrected:** #12's item isn't invented; it is copied from a machine-translated ISACA Germany guide (5.2 e = the policy, listed twice). Dated notes in the v9–v13 reports and the grader draft; grade unchanged. Code comments follow at v15's execution.
 - [x] **v15 second look** 2026-12-26 (owner's request, before approval): label guard beaten by a nested label, precedence wording too strong for abridged cards, row 2's limit too loose, no rule for failed calls. All fixed in the draft (§10); prototype 19 of 19, guard changes 0 of 16,993 chunks. Expected CI unit now 260.
-- [ ] **▶ Owner: O1, first** (`Orjson_CVE_refactor.md`): CVE-2026-120506, CRITICAL, no fix; CI red on every PR. Recommended (a): accept until 2027-01-15 (T03), remove `orjson` with the PyJWT change.
-- [ ] **▶ Owner: v15 P1–P4 + EXECUTE** (weekend, Mufasa off; needs O1).
+- [x] **Owner: O1 → (a), 2026-12-26** (`Orjson_CVE_refactor.md`): CVE-2026-120506 accepted until 2027-01-15 as T03, on PR #26. Condition: LangSmith tracing stays off.
+- [ ] **Remove `orjson` with the PyJWT change, by 2027-01-15** (T01 and T03 expire that day and CI goes red): drop the unused `langchain`, leave `orjson` out of the lock.
+- [x] **Owner: v15 P1–P4 as recommended + EXECUTE, 2026-12-26.** Conditions: PR #26 merged, Mufasa off.
+- [ ] **▶ v15, Sun 12-27:** pre-flight → 11 before calls → tests, code, rebuild → PR → owner merges → 30 after calls. Full run Sat 2027-01-02.
 - [ ] Lead for the corpus authority review: `Implementation Guide ISO 27001.pdf` is a machine translation that renames the policy "guideline" (263 chunks).
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.

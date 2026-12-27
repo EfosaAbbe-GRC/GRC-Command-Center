@@ -26,7 +26,10 @@ searched with the guard's own pattern, so they shared its blind spot); "don't ad
 another passage claims" would have suppressed correct law missing from an abridged card; row 2's limit
 could pass on noise at a lower before count; no rule for failed calls. While rewriting, a claim that
 #26's passages contain Art. 5(1)(d)'s erasure duty was checked and removed: the matches were vendor
-checklists. Awaiting the owner's O1, then P1–P4 and EXECUTE.
+checklists.
+
+**The owner: "Yes I approve"** (O1 (a), P1–P4 as recommended, EXECUTE v15 on Sunday once PR #26 is
+merged and Mufasa is off). T03 added to the register and `.trivyignore.yaml` on PR #26.
 
 ---
 

@@ -5,3 +5,6 @@ vulnerabilities:
   - id: CVE-2026-85394
     statement: "owner: Efosa; python-jose 3.5.0 JWT algorithm confusion, no fixed version; PyJWT draft (register T01)"
     expired_at: 2027-01-15
+  - id: CVE-2026-120506
+    statement: "owner: Efosa; orjson 3.13.0 heap overflow in dumps(), no fixed version; never called while LangSmith tracing is off (register T03)"
+    expired_at: 2027-01-15
