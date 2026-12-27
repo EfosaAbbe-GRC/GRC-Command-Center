@@ -1,7 +1,13 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-13/14 (Sun night): **v14 kept (M1 (a)); v14.1 Art. 22 card executed, run (#24: safeguards 5 of 5, but row 2a tripped → outcome C) and REVERTED per the rule (R1 (a)); PRs #20 (`6679328`) and #21 (`d7dffe4`) merged; main hash `a45ad960…`. 2026-12-14: **v14.2 card DRAFTED** (`GDPR_Art22_Card_v14_2_refactor.md`, PR #23 merged `a88cbe7`). **2026-12-18: v14.2 EXECUTED** (no Groq; hash `891ca4c5…` repo = dev = test, CI unit 240); PR #24 merged (`9a74e13`). **2026-12-19: v14.2 RUN**: row 1 5 of 5, E2/E3 0, E1 1 → outcome A on the reading stated; s4 borderline. **W1 decided (a): card kept.** ▶ Next: owner merges PR #25, then a v15 draft (weekday); first dated deadline PyJWT 2027-01-15** (reports `RAG_Benchmark_Report_v14.md`, `_v14.1.md`). 2026-12-05: **v13.1 run done, outcome A; PR #15 merged; F1 decided (a); register T02 closed** (nginx digest bumped, frontend rebuilt); **deny-list completed** (G03/G04/G08/G13/G14 → 2027-11-30; PR #18 merged `e54bb3b`). 2026-12-06: **startup account scan now tested, shown to fire, and fails closed** (K (a) after the pre-merge review; PR #19 merged 2026-12-06, `1a62b73`). Earlier dates and what happened on each: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-05; last full rewrite 2026-10-17. **If this file starts accumulating update
-blocks again, rewrite it — do not append another.**
+**Date:** 2026-12-26 (Sat, no Groq used). **v14.2 is closed:** outcome A, card kept (W1 (a)), PR #25 merged
+2026-12-19 (`49cf323`); `main` = dev = test card hash `891ca4c5…` (test stack stopped). **v15 is DRAFTED**
+(`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): the first change to the prompt itself, so it reaches
+all 50 questions; revised the same day after a second look (its §10). **APPROVED 12-26: O1 (a), P1–P4, EXECUTE.** The
+`orjson` CVE that turned CI red is accepted until 2027-01-15 (T03, on PR #26; keep LangSmith tracing off). **▶ Next: owner
+merges PR #26; then, with Mufasa off, v15 step 1 (Sun 12-27).** First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15.
+What happened on earlier dates: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-26.
+**If this file starts accumulating update blocks again, rewrite it — do not append another.**
 
 This is the **briefing**: current state and what to do first. The ledger with full history is
 `task.md`; the narrative is `SESSION.md`.
@@ -34,7 +40,7 @@ reports `pii_redaction`.
 | Index | curated; GDPR text layer clean since v14: **145 files / 16,993 chunks**; backups of the before/after index in `C:\Users\efosb\grc-backups\` | re-ingested 2026-12-13 |
 
 **How to quote the RAG figure:** *"42% → 92%"*. v11's 96% leaves 40 of 50 answers ungraded, and
-the legacy figure counts #12's **invented item** and #39's incomplete list as passes — see
+the legacy figure counts #12's **extra item** (copied from a secondary guide) and #39's incomplete list as passes — see
 `docs/reports/RAG_Benchmark_Report_v11.md`. v7's 90% was never valid. Never quote 90%.
 
 **The live index is the `grc-faiss` Docker volume.** The April decoy `faiss_index/` folder that
@@ -50,10 +56,20 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v14.2 RUN Sat 2026-12-19 → outcome A, kept (W1 (a)); next v15 draft
+## ▶ Benchmark: v15 APPROVED 2026-12-26, runs once PR #26 is merged and Mufasa is off
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
+
+- **▶ v15** (`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): two instructions added to the
+  prompt (verified cards win over other passages; rules keep their scope, summaries included), plus a
+  guard so no document or question can forge the "verified reference" label. **Sequential:** EXECUTE →
+  11 before calls (old prompt) → code + tests → owner merges → 30 after calls, same day → full run
+  (50 calls) at least 24 h later. Mufasa off on both days. Proposed: Sun 12-27, then Sat 2027-01-02.
+  **Found while drafting:** #12's extra item was never invented; it is copied from a machine-translated
+  ISACA Germany guide in the corpus (v9–v13 records corrected). The queued "list-only" wording would
+  probably have failed. #17's Art. 6(3) error comes from our card (F1's edit), not the prompt.
+  Rebuilding today's contexts from the index shows 39 of 50 unchanged since v12's full run.
 
 - **✅ v14 executed and run Sun 2026-12-13** (`docs/refactors/GDPR_Text_Layer_refactor.md`, report
   `docs/reports/RAG_Benchmark_Report_v14.md`). Copy of the official GDPR PDF with a clean text layer
@@ -95,8 +111,9 @@ weekdays. Weekdays are for drafting.
   E3 **0** (was 2), E1 **1** (was 3; s1); leads: 22(1) as objection 1, information exception
   miscited 1; row 3 0. **Outcome A on the reading stated; s4's summary is borderline E1 (counted:
   2 of 5 → C).** ~~▶ Owner: W1~~ **✅ W1 decided (a), 2026-12-19: s4 not E1, outcome A, card kept
-  (hash `891ca4c5…`).** **▶ Owner: merge PR #25** (docs only). Groq probe now reports a **100-request daily limit**
-  (1,000 before; tokens/min unchanged): check before v15's planning. Then v15 as queued.
+  (hash `891ca4c5…`).** ~~▶ Owner: merge PR #25~~ **merged 2026-12-19 (`49cf323`).** Groq probe now reports a **100-request daily limit**
+  (1,000 before; tokens/min unchanged); confirmed on Groq's public limits page 2026-12-26 (also 10
+  requests a minute, was 30).
 
 - **✅ v13.1 run Sat 2026-12-05** (`docs/reports/RAG_Benchmark_Report_v13.1.md`). 10/10, 0
   errors; the conformity-assessment error family **0 of 10** (was 2 of 6), #16 COMPLETE 5/5, no new
@@ -111,7 +128,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v15 (list-only instruction; E1 summary scope as a measured family), after W1.
+- **Next run:** v15 (top of this section).
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft
@@ -139,8 +156,7 @@ weekdays. Weekdays are for drafting.
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
 - **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → ~~**v14** GDPR
-  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → **v14.2** reworked card (drafted 12-14, awaiting EXECUTE) → **v15** list-only instruction (also measures v13's 1-of-3
-  elaborations and v13.1's inverted 6(3) summaries) → #21 penalties / #49 checkable grade (D3) /
+  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → ~~**v14.2** reworked card~~ (run 12-19, kept) → **v15** prompt: precedence + scope (drafted 12-26) → #21 penalties / #49 checkable grade (D3) /
   F1's 6(3) card edit if (a).
 
 ## ▶ Linked data model: Phase 1 (risk register) EXECUTED 2026-11-08
@@ -259,8 +275,8 @@ Each one still gets its own draft first and waits for EXECUTE (GOVERNANCE.md). T
   citable "42% → 92%" is v8's historical result and is unaffected.
 - **v13: re-extract or replace the damaged GDPR PDF** ("purpose" 0 intact / 261 broken; *corrected 2026-12-13: measured with the wrong pypdf; see `GDPR_Text_Layer_refactor.md` §1.2*), then
   re-ingest (~36.5 min). This affects every GDPR query, not just #26.
-- **v14: tell the model to list only what a golden mapping lists** (the cure for #12's invented
-  item; the grader only measures it).
+- **v14: tell the model to list only what a golden mapping lists** (the cure for #12's ~~invented~~
+  extra item; the grader only measures it). *Now v15, reworded: see the top of the benchmark section.*
 
 ---
 
@@ -323,7 +339,7 @@ The procedure that worked on 2026-09-27, first try:
    daily Groq spend at `GET localhost:8000/api/admin/costs` inside `mufasa_backend`; subtract it from
    200k for a rough "left today" (the only estimate available, as Groq has no TPD header). No other
    container has a Groq variable (re-checked 2026-09-28, 18 containers).
-2. **Pre-flight:** `x-ratelimit-remaining-requests` near 1,000 (a one-word probe from inside
+2. **Pre-flight:** `x-ratelimit-remaining-requests` near **100** (1,000 until 2026-12-19; a one-word probe from inside
    `grc-backend` costs ~80 tokens).
 3. **Launch detached:**
 

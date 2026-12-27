@@ -34,7 +34,7 @@ text, descriptions consistent with the mapping; every other grade unchanged.*
 | #18 OWASP Top 10 for LLMs | INSUFFICIENT_DATA / WRONG_REFUSAL | **ANSWERED / COMPLETE 6/6** | **Correct.** All ten LLM01–LLM10:2025 names, each with a "core risk" description that paraphrases the mapping's text closely (checked line by line), plus a one-line plain explanation per risk and an auditor takeaway. No `INSUFFICIENT_DATA` anywhere. The plain-explanation column is the model's own elaboration; it reads accurately and adds no claim that contradicts the mapping. |
 
 **Every other query:** outcome and grade identical to v9 (all 49). That includes #12, still
-`UNSUPPORTED_ITEM` with the same invented "information security guideline (5.2 e)" item, which is
+`UNSUPPORTED_ITEM` with the same ~~invented~~ (copied from a secondary guide; corrected 2026-12-26, see the v9 report) "information security guideline (5.2 e)" item, which is
 expected: nothing in v10 touched it (that is v14's variable). #36 and #50 remain correct refusals.
 For the 40 ungraded queries this only means each was answered again; their text was not compared
 for correctness.

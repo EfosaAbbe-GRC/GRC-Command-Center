@@ -74,8 +74,8 @@ errors come from the mapping, not from the model:
 inflated the score by matching benchmark wording. They didn't. But the mapping text is labelled
 **"verified reference"** in the model's context, and two of the three EU AI Act entries weren't
 verified against the Regulation. The model trusts it, so the error is reproduced confidently, with
-article numbers, and the ungraded scorer counts it as a pass. It's the same family as #12's invented
-item (v9 onward): an answer that reads authoritative and isn't.
+article numbers, and the ungraded scorer counts it as a pass. It's the same family as #12's ~~invented~~
+extra item (v9 onward; copied from a secondary guide, corrected 2026-12-26): an answer that reads authoritative and isn't.
 
 **Nothing is changed today.** The pre-registered rule holds: no retrieval, prompt, index or mapping
 change until the after samples (2026-11-14). The fix is a separate, one-variable change after that.

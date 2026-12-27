@@ -35,6 +35,7 @@ vulnerability ID and *Scope* where it was found.
 | G15 | gitleaks | `8758286` | `backend/tests/smoke_test.py` | Efosa | Password from before the 2026-10-25 rotation; every account was rotated that day and this value is on the startup deny-list (`KNOWN_PUBLIC_PASSWORDS`), so the backend refuses it. Public in history; rewriting history wouldn't un-publish it (lines 398; assigned-password) | 2027-11-30 |
 | G16 | gitleaks | `43cefc9` | `backend/tests/test_security_config.py` | Efosa | Password from before the 2026-10-25 rotation; every account was rotated that day and this value is on the startup deny-list (`KNOWN_PUBLIC_PASSWORDS`), so the backend refuses it. Public in history; rewriting history wouldn't un-publish it (lines 50; assigned-password) | 2027-11-30 |
 | T01 | trivy | `CVE-2026-85394` | `python-jose` 3.5.0 (backend lock and image) | Efosa | CRITICAL algorithm confusion in the JWT library; **no fixed version exists** (last release 2025-05-28). `auth.py` uses one HMAC secret and a fixed `algorithms` list, so likely not exploitable here; to be verified, and the library replaced with PyJWT, in its own draft (§12 row 36) | 2027-01-15 |
+| T03 | trivy | `CVE-2026-120506` | `orjson` 3.13.0 (backend lock and image) | Efosa | CRITICAL heap overflow in `orjson.dumps()`; **no fixed version exists**. Loaded by `langsmith` but never called in our chat chain (0 calls measured, 2026-12-26) while LangSmith tracing is off, which is a condition of this acceptance. To be removed with the PyJWT change (`Orjson_CVE_refactor.md`) | 2027-01-15 |
 
 ## Closed
 

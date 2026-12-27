@@ -79,8 +79,11 @@ do. Recitals are part of the Act; the card says "articles".
 
 **Pattern:** the pre-registered errors were faithful copies of the card. These are different: the
 model paraphrasing a correct card more broadly than the source, once per question, at temperature
-0.7. That is the same family as #12's invented item, and the queued **list-only / stay-within-source
-instruction (now v15)** is the matching fix, not another card edit.
+0.7. ~~That is the same family as #12's invented item, and~~ the queued **list-only / stay-within-source
+instruction (now v15)** is the matching fix, not another card edit. *(Corrected 2026-12-26: #12's item
+isn't an elaboration; it is copied from a retrieved guide, so it needs a different instruction. Also,
+#49 s1's summary has the same merge as s2 and s3 and should have been listed. See
+`Prompt_Precedence_Scope_v15_refactor.md` §1.)*
 
 ## D5 — owner decision: does the pre-registered revert apply? **Decided (a), 2026-11-21**
 
