@@ -1,3 +1,29 @@
+# Session Log — 2026-12-28 (Monday; no Groq): v15 read blind, outcome C, reverted
+
+The fresh reader session had saved its form, error list and 39 borderline questions; all 243 checkable quotes were found word
+for word. Working out without the key which questions could affect a row cut 39 to 20, and the owner ruled on those
+after asking for each in plain English with a recommendation. Marks frozen, key opened: #12 fixed, the second target
+missed (6 of 10 → 8 of 10), two new errors at 4 of 5. The outcome is C under any ruling of the borderline cases.
+The owner: "yes, put the old instructions back and open the pull request."
+
+Reverted and dev rebuilt the same night. Two things to keep: an instruction to the model can end up in the answer
+("that list is complete" became "no other documents are mandated"), and the blind reading caught a grader miss (a bullet)
+that Claude had already reported as "right 1 time in 6"; it was 0 of 6.
+
+---
+
+# Session Log — 2026-12-27 (Sunday; Groq): v15 merged and sampled, blind reading next
+
+The owner: "PR #26 merged, Mufasa off". 11 before calls on the old prompt, dev rebuilt from the v15 branch, PR #27 opened
+and merged by the owner, 30 after calls on the new prompt: 41 of 41 answered, 0 errors, identical passages on both
+sides. Details in the draft's §11. Two slips caught on the way: a hash mismatch between dev and the repo that turned out to
+be Windows line endings only, and a rebuild that ran on `main` because the branch switch before it had failed (no effect; the
+build now runs only if the branch check passes). The scoring script was written and tested before the after answers existed.
+
+Results are held back until a fresh session has read the 61 answers without knowing which prompt wrote them.
+
+---
+
 # Session Log — 2026-12-26 (Saturday; no Groq used): v15 drafted, and "#12 invented it" corrected
 
 Cold start: PR #25 found merged (12-19), `main` CI green, dev stack up on `891ca4c5…`. The queue said

@@ -1,13 +1,13 @@
 # GRC Command Center — Session Handoff (v1.5.0)
 
-**Date:** 2026-12-26 (Sat, no Groq used). **v14.2 is closed:** outcome A, card kept (W1 (a)), PR #25 merged
-2026-12-19 (`49cf323`); `main` = dev = test card hash `891ca4c5…` (test stack stopped). **v15 is DRAFTED**
-(`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): the first change to the prompt itself, so it reaches
-all 50 questions; revised the same day after a second look (its §10). **APPROVED 12-26: O1 (a), P1–P4, EXECUTE.** The
-`orjson` CVE that turned CI red is accepted until 2027-01-15 (T03, on PR #26; keep LangSmith tracing off). PR #26 is fully green.
-**▶ Next: owner merges PR #26; then, with Mufasa off (Sun 12-27): pre-flight → 11 before calls on dev → rebuild dev → PR from
-`rag/v15-prompt` (code ready, draft §11) → owner merges → 30 after calls. ⚠ Dev must keep the old prompt until the
-before calls are done: don't rebuild it earlier.** First dated deadline: PyJWT **and** `orjson` removal, 2027-01-15.
+**Date:** 2026-12-28 (Mon, no Groq). **v15 is closed: outcome C, reverted** (report `docs/reports/RAG_Benchmark_Report_v15.md`).
+It fixed #12 (0 of 6 → 5 of 5) but missed its second target and added two new errors. Dev already runs the old
+instructions again (rebuilt from `rag/v15-run`, card hash `891ca4c5…`, readiness 6/6); **`main` still has v15 until the
+owner merges the revert PR.** No Groq run is planned for Sat 2027-01-02.
+**▶ Next, in order: (1) owner merges the revert PR; (2) PyJWT + `orjson` removal draft (deadline 2027-01-15: T01 and T03
+expire and CI goes red; keep LangSmith tracing off until then); (3) v15.1 draft (independent of 2, no Groq to write).**
+After (1): remove the `grc_command_center-backend:pre-v15` image tag. The `test` stack is stopped and its image
+still has v15: rebuild it before using it.
 What happened on earlier dates: `SESSION.md` (newest first) and `task.md`. Date line compacted 2026-12-26.
 **If this file starts accumulating update blocks again, rewrite it — do not append another.**
 
@@ -34,7 +34,7 @@ reports `pii_redaction`.
 | `smoke_test.py` (dev, `:8001`) | **47/47** (3 read-only risk-register checks added) | 2026-11-08 |
 | `test_pii.py` (in the container) | **23/23** on dev | 2026-10-31 |
 | `pytest` (from `backend/`) | **307 passed, 6 skipped** with `--ignore=tests/test_interview_sim.py` (its 12 Groq tests left out; v13.1's 2 new tests in). Last full run incl. Groq: 305/6 on 11-15 | 2026-11-22 |
-| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **240 passed, 1 skipped** (PII, run in the image job), 5 deselected (233 before v14.2's 7 card checks) | 2026-12-18 (local, v14.2 branch) |
+| CI `unit` job (no stack, no secrets; `.github/workflows/security.yml`) | **240 passed, 1 skipped** (PII, run in the image job), 5 deselected (260 while v15 was in) | 2026-12-28 (local, revert branch) |
 | `test_image_hygiene.py` (`GRC_IMAGE=…`, `-m image`) | **5/5** in CI on a fresh build; `test_pii.py` inside that image **23/23**, no network | 2026-11-30 (PR #12) |
 | RAG, citable | **42% → 92%** (v8, 46/50) | 2026-09-27 |
 | RAG, latest full run | v12: legacy 96% (48/50), graded 96% (48/50), identical to v11 — **not citable as accuracy**; 3-v-3 verdict final 11-15 | 2026-11-08 / 11-15 |
@@ -58,20 +58,18 @@ fails loudly instead of silently snapshotting the wrong index.
 > "(corrected)" integration, then the second vendor. **Don't change TPRM code until it finishes.**
 > The agreed fix list and order are in `SESSION.md` 2026-10-12.
 
-## ▶ Benchmark: v15 APPROVED 2026-12-26, runs once PR #26 is merged and Mufasa is off
+## ▶ Benchmark: v15 reverted (outcome C, 2026-12-28), v15.1 to draft
 
 Groq is **weekend-only**: the owner's other project spends the shared organisation budget on
 weekdays. Weekdays are for drafting.
 
-- **▶ v15** (`docs/refactors/Prompt_Precedence_Scope_v15_refactor.md`): two instructions added to the
-  prompt (verified cards win over other passages; rules keep their scope, summaries included), plus a
-  guard so no document or question can forge the "verified reference" label. **Sequential:** EXECUTE →
-  11 before calls (old prompt) → code + tests → owner merges → 30 after calls, same day → full run
-  (50 calls) at least 24 h later. Mufasa off on both days. Proposed: Sun 12-27, then Sat 2027-01-02.
-  **Found while drafting:** #12's extra item was never invented; it is copied from a machine-translated
-  ISACA Germany guide in the corpus (v9–v13 records corrected). The queued "list-only" wording would
-  probably have failed. #17's Art. 6(3) error comes from our card (F1's edit), not the prompt.
-  Rebuilding today's contexts from the index shows 39 of 50 unchanged since v12's full run.
+- **✅ v15 run Sun 2026-12-27, read blind, reverted 2026-12-28** (`RAG_Benchmark_Report_v15.md`, draft
+  `Prompt_Precedence_Scope_v15_refactor.md`). 41 of 41 calls, 0 errors. Row 1 met, row 2 not (6 of 10 → 8 of 10, limit 1),
+  two regressions → **outcome C** whatever the borderline rulings. Answers grew 21–89 % on five of six questions;
+  errors per answer unchanged (2.4). Lesson: the model repeats an instruction ("that list is complete") to the reader.
+  **Also found:** the grader doesn't check bullets, so it passed one wrong #12 answer (`audit_logs` 608).
+- **▶ v15.1, to draft:** precedence instruction only, without "complete"; label guard back with it; no mention of
+  recitals; answer length as a measured row; new errors confirmed on fresh samples. Grader bullet fix first.
 
 - **✅ v14 executed and run Sun 2026-12-13** (`docs/refactors/GDPR_Text_Layer_refactor.md`, report
   `docs/reports/RAG_Benchmark_Report_v14.md`). Copy of the official GDPR PDF with a clean text layer
@@ -130,7 +128,7 @@ weekdays. Weekdays are for drafting.
   trip (2 of 5), but a revert wouldn't touch 6(3). Recommended **(a)**: keep v13.1, queue a
   one-variable 6(3) card edit after v14. (b): leave it for v15 to measure. (c): read row 4
   broadly and revert (not recommended).
-- **Next run:** v15 (top of this section).
+- **Next run:** v15.1, once drafted and approved (top of this section).
 
 - **✅ v12 final 2026-11-15** (outcome C, 3 of 3 both sides; `RAG_Benchmark_Report_v12.md`).
 - **✅ v13 run Sat 2026-11-21** (`docs/reports/RAG_Benchmark_Report_v13.md`; draft
@@ -158,7 +156,7 @@ weekdays. Weekdays are for drafting.
   as general fines in 9 of 9 samples since v12, and omits Art. 99(5) (€7.5M / 1 %). Not v13's
   variable; queued after v14.
 - **Then, sequential (one variable per run):** ~~**v13.1** run~~ (done 12-05) → ~~**v14** GDPR
-  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → ~~**v14.2** reworked card~~ (run 12-19, kept) → **v15** prompt: precedence + scope (drafted 12-26) → #21 penalties / #49 checkable grade (D3) /
+  PDF re-extract + re-ingest~~ (run 12-13, kept) → ~~**v14.1** Art. 22 card (#24)~~ (run 12-13, outcome C, reverted) → ~~**v14.2** reworked card~~ (run 12-19, kept) → ~~**v15** prompt: precedence + scope~~ (run 12-27, outcome C, reverted) → **v15.1** precedence only (to draft) → #21 penalties / #49 checkable grade (D3) /
   F1's 6(3) card edit if (a).
 
 ## ▶ Linked data model: Phase 1 (risk register) EXECUTED 2026-11-08

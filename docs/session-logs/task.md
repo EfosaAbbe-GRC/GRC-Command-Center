@@ -29,7 +29,13 @@
 - [x] **Owner: O1 → (a), 2026-12-26** (`Orjson_CVE_refactor.md`): CVE-2026-120506 accepted until 2027-01-15 as T03, on PR #26. Condition: LangSmith tracing stays off.
 - [ ] **Remove `orjson` with the PyJWT change, by 2027-01-15** (T01 and T03 expire that day and CI goes red): drop the unused `langchain`, leave `orjson` out of the lock.
 - [x] **Owner: v15 P1–P4 as recommended + EXECUTE, 2026-12-26.** Conditions: PR #26 merged, Mufasa off.
-- [ ] **▶ v15, Sun 12-27:** pre-flight → 11 before calls → tests, code, rebuild → PR → owner merges → 30 after calls. Full run Sat 2027-01-02.
+- [x] **v15, Sun 12-27:** PR #26 merged (`c211ccd`) → 11 before calls → dev rebuilt → PR #27 merged by the owner (`fdc33a3`) → 30 after calls. 41 of 41 answered, 0 errors, passages identical on both sides.
+- [x] **v15 blind reading** 2026-12-27/28: 61 answers, 20 borderline questions ruled by the owner, marks frozen, key opened → **outcome C** (row 1 met; row 2 6 → 8 of 10; two regressions). `RAG_Benchmark_Report_v15.md`.
+- [x] ~~v15 full run Sat 2027-01-02~~ cancelled: nothing left to test.
+- [x] **Owner: revert v15, 2026-12-28.** `005bb4e` on `rag/v15-run`; dev rebuilt, old instructions confirmed, CI unit 240.
+- [ ] **▶ Owner: merge the v15 revert PR** (`main` still has v15 until then). Then remove the `pre-v15` image tag.
+- [ ] **Grader:** check bullets as list items on #12 (it passed `audit_logs` 608, which lists the extra "guideline" as a bullet). Tests first; re-grade the archives and note any change.
+- [ ] **v15.1 draft:** precedence only, no "that list is complete", guard included, length as a row, new errors confirmed on fresh samples.
 - [ ] Lead for the corpus authority review: `Implementation Guide ISO 27001.pdf` is a machine translation that renames the policy "guideline" (263 chunks).
 - [ ] Art. 5 qualifiers (`GDPR_ART5_PRINCIPLES`, L3), own change.
 - [ ] Small: join line-end soft-hyphen breaks in the re-extract script (38 remain), re-ingest.
