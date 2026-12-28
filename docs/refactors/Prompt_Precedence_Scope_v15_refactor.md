@@ -1,8 +1,7 @@
 # Prompt: verified references win, and rules keep their scope (v15)
 
-**Status: APPROVED 2026-12-26 (P1–P4 as recommended, EXECUTE for Sunday 12-27, once PR #26 is merged and
-Mufasa is off). Nothing in the app has changed yet**
-(GOVERNANCE.md §4.A). **Revised the same day after a second look: §10 lists what changed.** Queued since 2026-10-12 as the "list-only instruction"; §1 explains why its
+**Status: RUN 2026-12-27, OUTCOME C, REVERTED 2026-12-28** (report: `docs/reports/RAG_Benchmark_Report_v15.md`).
+Approved 2026-12-26 (P1–P4 as recommended, EXECUTE; GOVERNANCE.md §4.A). **Revised the same day after a second look: §10 lists what changed.** Queued since 2026-10-12 as the "list-only instruction"; §1 explains why its
 wording changed. Evidence was measured first, without Groq, from the archives, `audit_logs` and the
 live index.
 
@@ -330,3 +329,10 @@ endings aside), card hash `891ca4c5…`, readiness 6/6, Groq 99 of 100 requests 
   after answer existed. The reader gets the sheet, a form, instructions and the official texts, and nothing else.
 
 Row results aren't recorded here until the reading is finished and the key is opened.
+
+**2026-12-28 (Monday, no Groq).** Blind reading finished in a fresh session; the owner ruled on the 20 borderline questions
+that could affect a row; marks frozen, then the key opened. **Row 1 met** (5 of 5), **row 2 not met** (6 of 10 before, 8 of 10
+after, limit 1), rows 3 and 4 fine, **row 5: two regressions** (#12 "no other documents are mandated" 0 of 6 → 4 of 5; #24's
+special-category limit widened to all profiling 0 of 5 → 4 of 5). **Outcome C.** The owner: "yes, put the old
+instructions back and open the pull request". Reverted (`005bb4e`), dev rebuilt and checked, CI unit 240. Rows 6 and 7
+not run. Report: `RAG_Benchmark_Report_v15.md`; next, a v15.1 draft.

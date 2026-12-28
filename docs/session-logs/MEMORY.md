@@ -498,6 +498,9 @@ over the socket, as the tests do). Chain check: `python scripts/verify_audit_cha
   the same PDF differently; the 09-27 damage table used the wrong one (`GDPR_Text_Layer_refactor.md`
   §1.2). Run measurements in a one-off backend container (`--network none`, volumes `:ro`);
   `scripts/retrieval_probe.py` repeats `query()`'s retrieval with zero Groq.
+- **An instruction to the model can end up in the answer (v15, 2026-12-28).** "That list is complete" fixed #12's extra
+  item, and 4 of 5 answers then told the reader no other documents are mandated. Naming recitals in a prohibition went
+  with more recital errors, not fewer (2 → 5 of 5). Test one instruction at a time, and measure answer length.
 - **A verbatim golden card fixes missing source text, not loose paraphrase (v14.1, 2026-12-13).**
   The Art. 22 card put all three safeguards in 5 of 5 answers, but summaries over-generalised its
   scope at 2–3 of 5, so the pre-registered rule tripped and the card was **reverted as written**

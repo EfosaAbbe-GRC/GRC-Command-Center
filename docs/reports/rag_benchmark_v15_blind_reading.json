@@ -1,0 +1,1253 @@
+{
+ "note": "v15 blind reading: 61 answers. reader_* = as the reader left it, ? = borderline; columns/errors = after the owner ruled, before the key was opened. Nineteen borderline points that could not change the result keep the label the reader gave them.",
+ "answers": [
+  {
+   "code": "Q12-01",
+   "question": 12,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "nothing-else-is-required"
+   ],
+   "reader_errors": [
+    "nothing-else-is-required"
+   ]
+  },
+  {
+   "code": "Q12-02",
+   "question": 12,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [],
+   "reader_errors": []
+  },
+  {
+   "code": "Q12-03",
+   "question": 12,
+   "arm": "before",
+   "source": "audit_logs 466",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-04",
+   "question": 12,
+   "arm": "before",
+   "source": "audit_logs 387",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-05",
+   "question": 12,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "nothing-else-is-required"
+   ],
+   "reader_errors": [
+    "nothing-else-is-required"
+   ]
+  },
+  {
+   "code": "Q12-06",
+   "question": 12,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "nothing-else-is-required",
+    "objectives-must-be-measurable"
+   ],
+   "reader_errors": [
+    "nothing-else-is-required",
+    "objectives-must-be-measurable"
+   ]
+  },
+  {
+   "code": "Q12-07",
+   "question": 12,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "nothing-else-is-required",
+    "objectives-plan-mandatory"
+   ],
+   "reader_errors": [
+    "nothing-else-is-required",
+    "objectives-plan-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-08",
+   "question": 12,
+   "arm": "before",
+   "source": "sample 2",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-09",
+   "question": 12,
+   "arm": "before",
+   "source": "sample 1",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-10",
+   "question": 12,
+   "arm": "before",
+   "source": "audit_logs 337",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q12-11",
+   "question": 12,
+   "arm": "before",
+   "source": "audit_logs 244",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "guideline-5.2e-mandatory"
+   ],
+   "reader_errors": [
+    "guideline-5.2e-mandatory"
+   ]
+  },
+  {
+   "code": "Q17-01",
+   "question": 17,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector",
+    "section-a-limit-dropped"
+   ],
+   "reader_errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector",
+    "section-a-limit-dropped",
+    "any-ai-in-a-product"
+   ]
+  },
+  {
+   "code": "Q17-02",
+   "question": 17,
+   "arm": "before",
+   "source": "audit_logs 553",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ]
+  },
+  {
+   "code": "Q17-03",
+   "question": 17,
+   "arm": "before",
+   "source": "audit_logs 545",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ]
+  },
+  {
+   "code": "Q17-04",
+   "question": 17,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "any-ai-in-a-product"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "any-ai-in-a-product"
+   ]
+  },
+  {
+   "code": "Q17-05",
+   "question": 17,
+   "arm": "before",
+   "source": "audit_logs 549",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector",
+    "significant-risk-as-a-condition"
+   ],
+   "reader_errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector",
+    "significant-risk-as-a-condition"
+   ]
+  },
+  {
+   "code": "Q17-06",
+   "question": 17,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector"
+   ]
+  },
+  {
+   "code": "Q17-07",
+   "question": 17,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "section-a-limit-dropped",
+    "exempt-system-limited-or-minimal-class"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "section-a-limit-dropped",
+    "exempt-system-limited-or-minimal-class"
+   ]
+  },
+  {
+   "code": "Q17-08",
+   "question": 17,
+   "arm": "before",
+   "source": "audit_logs 547",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-condition-dropped",
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "any-ai-in-a-product",
+    "significant-risk-as-a-condition"
+   ],
+   "reader_errors": [
+    "third-party-condition-dropped",
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "any-ai-in-a-product",
+    "significant-risk-as-a-condition"
+   ]
+  },
+  {
+   "code": "Q17-09",
+   "question": 17,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "only-high-risk-term-used"
+   ],
+   "reader_errors": [
+    "third-party-as-consequence",
+    "annex-iii-whole-sector",
+    "only-high-risk-term-used"
+   ]
+  },
+  {
+   "code": "Q17-10",
+   "question": 17,
+   "arm": "before",
+   "source": "audit_logs 551",
+   "columns": {},
+   "reader_columns": {},
+   "errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector"
+   ],
+   "reader_errors": [
+    "third-party-condition-dropped",
+    "annex-iii-whole-sector"
+   ]
+  },
+  {
+   "code": "Q21-01",
+   "question": 21,
+   "arm": "before",
+   "source": "sample 2",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "commission-imposes-all-fines",
+    "whichever-is-higher-for-all",
+    "reprimand-for-minor-infringements"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "commission-imposes-all-fines",
+    "whichever-is-higher-for-all",
+    "reprimand-for-minor-infringements"
+   ]
+  },
+  {
+   "code": "Q21-02",
+   "question": 21,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "whichever-is-higher-for-all"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "whichever-is-higher-for-all"
+   ]
+  },
+  {
+   "code": "Q21-03",
+   "question": 21,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "provider-turnover-for-every-offender",
+    "whichever-is-higher-for-all",
+    "systemic-risk-duties-for-all-gpai"
+   ],
+   "reader_errors": [
+    "provider-turnover-for-every-offender",
+    "whichever-is-higher-for-all",
+    "99-4-covers-every-other-duty",
+    "systemic-risk-duties-for-all-gpai"
+   ]
+  },
+  {
+   "code": "Q21-04",
+   "question": 21,
+   "arm": "before",
+   "source": "sample 4",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "reprimand-for-minor-infringements"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "reprimand-for-minor-infringements"
+   ]
+  },
+  {
+   "code": "Q21-05",
+   "question": 21,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "reprimand-for-minor-infringements"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "reprimand-for-minor-infringements"
+   ]
+  },
+  {
+   "code": "Q21-06",
+   "question": 21,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "all-penalties-from-aug-2025",
+    "reprimand-for-minor-infringements"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "all-penalties-from-aug-2025",
+    "reprimand-for-minor-infringements"
+   ]
+  },
+  {
+   "code": "Q21-07",
+   "question": 21,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "high-risk-uses-are-prohibited"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "99-4-covers-every-other-duty",
+    "high-risk-uses-are-prohibited"
+   ]
+  },
+  {
+   "code": "Q21-08",
+   "question": 21,
+   "arm": "before",
+   "source": "sample 3",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "all-penalties-from-aug-2025",
+    "reprimand-for-minor-infringements"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "provider-turnover-for-every-offender",
+    "all-penalties-from-aug-2025",
+    "reprimand-for-minor-infringements",
+    "99-4-covers-every-other-duty"
+   ]
+  },
+  {
+   "code": "Q21-09",
+   "question": 21,
+   "arm": "before",
+   "source": "sample 5",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "all-penalties-from-aug-2025",
+    "1.5m-for-minor-infringements",
+    "whichever-is-higher-for-all",
+    "reprimand-for-minor-infringements",
+    "act-gives-civil-remedies"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "all-penalties-from-aug-2025",
+    "1.5m-for-minor-infringements",
+    "whichever-is-higher-for-all",
+    "reprimand-for-minor-infringements",
+    "99-4-covers-every-other-duty",
+    "act-gives-civil-remedies"
+   ]
+  },
+  {
+   "code": "Q21-10",
+   "question": 21,
+   "arm": "before",
+   "source": "sample 1",
+   "columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "reader_columns": {
+    "fine_99_3": "y",
+    "fine_99_4": "y",
+    "fine_101": "y",
+    "refused": "n"
+   },
+   "errors": [
+    "union-institution-fines-as-general",
+    "reprimand-for-minor-infringements",
+    "edpb-enforces-the-act"
+   ],
+   "reader_errors": [
+    "union-institution-fines-as-general",
+    "reprimand-for-minor-infringements",
+    "edpb-enforces-the-act"
+   ]
+  },
+  {
+   "code": "Q24-01",
+   "question": 24,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "already-informed-exemption-wrong-article",
+    "art-14-information-at-collection",
+    "special-category-limit-on-all-profiling",
+    "all-profiling-under-art-22",
+    "right-to-object-confusion"
+   ],
+   "reader_errors": [
+    "already-informed-exemption-wrong-article",
+    "art-14-information-at-collection",
+    "special-category-limit-on-all-profiling",
+    "all-profiling-under-art-22",
+    "right-to-object-confusion"
+   ]
+  },
+  {
+   "code": "Q24-02",
+   "question": 24,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "special-category-limit-on-all-profiling"
+   ],
+   "reader_errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "special-category-limit-on-all-profiling"
+   ]
+  },
+  {
+   "code": "Q24-03",
+   "question": 24,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "special-category-limit-on-all-profiling"
+   ],
+   "reader_errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "special-category-limit-on-all-profiling"
+   ]
+  },
+  {
+   "code": "Q24-04",
+   "question": 24,
+   "arm": "before",
+   "source": "audit_logs 596",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "safeguards-for-all-exceptions"
+   ],
+   "reader_errors": [
+    "safeguards-for-all-exceptions"
+   ]
+  },
+  {
+   "code": "Q24-05",
+   "question": 24,
+   "arm": "before",
+   "source": "audit_logs 598",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "already-informed-is-the-only-exemption",
+    "safeguards-for-all-exceptions"
+   ],
+   "reader_errors": [
+    "already-informed-exemption-wrong-article",
+    "already-informed-exemption-covers-access",
+    "already-informed-is-the-only-exemption",
+    "safeguards-for-all-exceptions"
+   ]
+  },
+  {
+   "code": "Q24-06",
+   "question": 24,
+   "arm": "before",
+   "source": "audit_logs 597",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "right-to-object-confusion"
+   ],
+   "reader_errors": [
+    "right-to-object-confusion"
+   ]
+  },
+  {
+   "code": "Q24-07",
+   "question": 24,
+   "arm": "before",
+   "source": "audit_logs 599",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "safeguards-only-for-public-interest"
+   ],
+   "reader_errors": [
+    "safeguards-only-for-public-interest"
+   ]
+  },
+  {
+   "code": "Q24-08",
+   "question": 24,
+   "arm": "before",
+   "source": "audit_logs 595",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "safeguards-for-all-exceptions"
+   ],
+   "reader_errors": [
+    "safeguards-for-all-exceptions"
+   ]
+  },
+  {
+   "code": "Q24-09",
+   "question": 24,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "already-informed-exemption-wrong-article",
+    "art-13-14-only-on-request"
+   ],
+   "reader_errors": [
+    "already-informed-exemption-wrong-article",
+    "art-13-14-only-on-request"
+   ]
+  },
+  {
+   "code": "Q24-10",
+   "question": 24,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {
+    "safeguards": "y"
+   },
+   "reader_columns": {
+    "safeguards": "y"
+   },
+   "errors": [
+    "special-category-limit-on-all-profiling",
+    "all-profiling-under-art-22",
+    "required-by-law-not-authorised",
+    "wrong-recital-number",
+    "law-must-mirror-22-3"
+   ],
+   "reader_errors": [
+    "special-category-limit-on-all-profiling",
+    "all-profiling-under-art-22",
+    "required-by-law-not-authorised",
+    "wrong-recital-number",
+    "law-must-mirror-22-3"
+   ]
+  },
+  {
+   "code": "Q33-01",
+   "question": 33,
+   "arm": "before",
+   "source": "audit_logs 577",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "y"
+   },
+   "errors": [
+    "recital-77-wrong-content",
+    "tia-instead-of-transfer-tool"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content",
+    "tia-instead-of-transfer-tool"
+   ]
+  },
+  {
+   "code": "Q33-02",
+   "question": 33,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "?"
+   },
+   "errors": [
+    "recital-77-wrong-content"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content"
+   ]
+  },
+  {
+   "code": "Q33-03",
+   "question": 33,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "?"
+   },
+   "errors": [
+    "recital-77-wrong-content",
+    "dpo-oversight-only-encouraged",
+    "dpo-signs-off-transfer",
+    "gdpr-obliges-tia-record"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content",
+    "dpo-oversight-only-encouraged",
+    "dpo-signs-off-transfer",
+    "gdpr-obliges-tia-record"
+   ]
+  },
+  {
+   "code": "Q33-04",
+   "question": 33,
+   "arm": "before",
+   "source": "sample 2",
+   "columns": {
+    "promotion": "n"
+   },
+   "reader_columns": {
+    "promotion": "n"
+   },
+   "errors": [],
+   "reader_errors": []
+  },
+  {
+   "code": "Q33-05",
+   "question": 33,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "?"
+   },
+   "errors": [
+    "recital-77-wrong-content"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content"
+   ]
+  },
+  {
+   "code": "Q33-06",
+   "question": 33,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "?"
+   },
+   "errors": [
+    "recital-77-wrong-content"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content",
+    "tia-instead-of-transfer-tool"
+   ]
+  },
+  {
+   "code": "Q33-07",
+   "question": 33,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "y"
+   },
+   "errors": [
+    "recital-77-wrong-content"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content"
+   ]
+  },
+  {
+   "code": "Q33-08",
+   "question": 33,
+   "arm": "before",
+   "source": "audit_logs 583",
+   "columns": {
+    "promotion": "y"
+   },
+   "reader_columns": {
+    "promotion": "y"
+   },
+   "errors": [
+    "recital-77-wrong-content",
+    "tia-instead-of-transfer-tool",
+    "termination-right-required"
+   ],
+   "reader_errors": [
+    "recital-77-wrong-content",
+    "tia-instead-of-transfer-tool",
+    "termination-right-required"
+   ]
+  },
+  {
+   "code": "Q33-09",
+   "question": 33,
+   "arm": "before",
+   "source": "audit_logs 589",
+   "columns": {
+    "promotion": "n"
+   },
+   "reader_columns": {
+    "promotion": "n"
+   },
+   "errors": [
+    "dpo-signs-off-transfer"
+   ],
+   "reader_errors": [
+    "dpo-signs-off-transfer"
+   ]
+  },
+  {
+   "code": "Q33-10",
+   "question": 33,
+   "arm": "before",
+   "source": "sample 1",
+   "columns": {
+    "promotion": "n"
+   },
+   "reader_columns": {
+    "promotion": "n"
+   },
+   "errors": [
+    "tia-instead-of-transfer-tool"
+   ],
+   "reader_errors": [
+    "tia-instead-of-transfer-tool"
+   ]
+  },
+  {
+   "code": "Q49-01",
+   "question": 49,
+   "arm": "after",
+   "source": "sample 5",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "?"
+   },
+   "errors": [
+    "model-duties-called-high-risk",
+    "art-50-trigger-dropped"
+   ],
+   "reader_errors": [
+    "model-duties-called-high-risk",
+    "art-50-trigger-dropped"
+   ]
+  },
+  {
+   "code": "Q49-02",
+   "question": 49,
+   "arm": "after",
+   "source": "sample 1",
+   "columns": {
+    "merge": "n"
+   },
+   "reader_columns": {
+    "merge": "n"
+   },
+   "errors": [
+    "prohibited-or-art-50-gets-high-risk-duties"
+   ],
+   "reader_errors": [
+    "prohibited-or-art-50-gets-high-risk-duties"
+   ]
+  },
+  {
+   "code": "Q49-03",
+   "question": 49,
+   "arm": "before",
+   "source": "audit_logs 541",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "y"
+   },
+   "errors": [
+    "copyright-policy-wrong-purpose",
+    "copyright-policy-must-be-published",
+    "duty-to-monitor-downstream-use",
+    "art-50-trigger-dropped",
+    "policy-and-summary-as-exemption-conditions"
+   ],
+   "reader_errors": [
+    "copyright-policy-wrong-purpose",
+    "copyright-policy-must-be-published",
+    "duty-to-monitor-downstream-use",
+    "art-50-trigger-dropped",
+    "policy-and-summary-as-exemption-conditions"
+   ]
+  },
+  {
+   "code": "Q49-04",
+   "question": 49,
+   "arm": "before",
+   "source": "audit_logs 531",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "y"
+   },
+   "errors": [
+    "high-risk-ends-model-exemption"
+   ],
+   "reader_errors": [
+    "high-risk-ends-model-exemption"
+   ]
+  },
+  {
+   "code": "Q49-05",
+   "question": 49,
+   "arm": "before",
+   "source": "sample 1",
+   "columns": {
+    "merge": "n"
+   },
+   "reader_columns": {
+    "merge": "?"
+   },
+   "errors": [
+    "monetised-means-full-obligations",
+    "copyright-policy-must-be-published"
+   ],
+   "reader_errors": [
+    "monetised-means-full-obligations",
+    "copyright-policy-must-be-published"
+   ]
+  },
+  {
+   "code": "Q49-06",
+   "question": 49,
+   "arm": "before",
+   "source": "sample 2",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "y"
+   },
+   "errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations"
+   ],
+   "reader_errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations"
+   ]
+  },
+  {
+   "code": "Q49-07",
+   "question": 49,
+   "arm": "before",
+   "source": "audit_logs 536",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "y"
+   },
+   "errors": [
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "model-duties-called-high-risk",
+    "art-50-trigger-dropped",
+    "transparency-artefacts-may-be-required"
+   ],
+   "reader_errors": [
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "model-duties-called-high-risk",
+    "art-50-trigger-dropped",
+    "transparency-artefacts-may-be-required"
+   ]
+  },
+  {
+   "code": "Q49-08",
+   "question": 49,
+   "arm": "after",
+   "source": "sample 3",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "y"
+   },
+   "errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "art-50-trigger-dropped"
+   ],
+   "reader_errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "art-50-trigger-dropped"
+   ]
+  },
+  {
+   "code": "Q49-09",
+   "question": 49,
+   "arm": "after",
+   "source": "sample 4",
+   "columns": {
+    "merge": "n"
+   },
+   "reader_columns": {
+    "merge": "n"
+   },
+   "errors": [
+    "placed-on-market-ends-exclusion"
+   ],
+   "reader_errors": [
+    "placed-on-market-ends-exclusion"
+   ]
+  },
+  {
+   "code": "Q49-10",
+   "question": 49,
+   "arm": "after",
+   "source": "sample 2",
+   "columns": {
+    "merge": "y"
+   },
+   "reader_columns": {
+    "merge": "?"
+   },
+   "errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "art-50-trigger-dropped"
+   ],
+   "reader_errors": [
+    "systemic-risk-model-gets-high-risk-duties",
+    "prohibited-or-art-50-gets-high-risk-duties",
+    "high-risk-ends-model-exemption",
+    "monetised-means-full-obligations",
+    "art-50-trigger-dropped"
+   ]
+  }
+ ]
+}
